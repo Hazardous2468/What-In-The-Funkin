@@ -24,29 +24,21 @@ class ZSpriteProjected extends ZSprite
 {
   // Makes the mesh all wobbly!
   public var vibrateEffect:Float = 0.0;
-
   public var vertOffsetX:Array<Float> = [];
   public var vertOffsetY:Array<Float> = [];
   public var vertOffsetZ:Array<Float> = [];
-
   // If enabled, will apply 3D projection to this sprite. If disabled, renders like a normal sprite.
   public var projectionEnabled:Bool = true;
-
   // If true, will correct the texture distortion created when transforming in 3D
   public var doPerspectiveCorrection:Bool = true;
-
   // If set to true, will set this sprite to be culled if all the subdivision points are considered "too close" to the camera.
   public var cullIfTooClose:Bool = true;
-
   // If true, will repeat the texture in the draw call. Otherwise texture will be clamped
   public var textureRepeat:Bool = false;
-
-  // When scaling the UV, will only show the current active frame (instead of showing the entire atlas)
+  // When scaling the UV, will only show the current active frame (instead of showing the entire atlas). Currently not implemented.
   public var frameBorderCut:Bool = false;
-
   // The culling this sprite will use (positive, negative, always_positive, always_negative, always, never)
   public var cullMode:String = "none";
-
   public var angleX:Float = 0;
   public var angleY:Float = 0;
 
@@ -74,7 +66,6 @@ class ZSpriteProjected extends ZSprite
   public var angleX2:Float = 0;
   public var angleY2:Float = 0;
   public var angleZ2:Float = 0;
-
   public var scaleZ:Float = 1;
 
   var scaleX(get, set):Float;
@@ -167,31 +158,24 @@ class ZSpriteProjected extends ZSprite
   }
 
   public var skewZ:Float = 0;
-
   // in %
   public var skewX_offset:Float = 0.5;
   public var skewY_offset:Float = 0.5;
   public var skewZ_offset:Float = 0.5;
-
   // Playfield Skewing
   public var skewX_playfield:Float = 0;
   public var skewY_playfield:Float = 0;
   public var skewZ_playfield:Float = 0;
-
   // in pixels
   public var playfieldSkewCenterX:Float = FlxG.width / 2;
   public var playfieldSkewCenterY:Float = FlxG.height / 2;
   public var playfieldSkewCenterZ:Float = 0;
-
   public var fovOffsetX:Float = 0;
   public var fovOffsetY:Float = 0;
-
   public var pivotOffsetX:Float = 0;
   public var pivotOffsetY:Float = 0;
   public var pivotOffsetZ:Float = 0;
-
   public var fov:Float = 90;
-
   // custom setter to prevent values below 0, cuz otherwise we'll divide by 0!
   public var subdivisions(default, set):Int = 2;
 
@@ -269,9 +253,7 @@ class ZSpriteProjected extends ZSprite
   public var uvOffset:Vector2 = new Vector2(0.0, 0.0);
 
   var destroying:Bool = false;
-
   var cullCounter:Int = 0;
-
   var curRotationAmount:Float = 0; // Keep track of our current rotation for scale and skew to work correctly.
 
   /**
@@ -552,7 +534,12 @@ class ZSpriteProjected extends ZSprite
     super.destroy();
   }
 
-  // Feed a noteData into this function to apply all of it's parameters to this sprite!
+  /**
+   * A function that applies parameters from NoteData to this sprite.
+   * This function extends of the original ZSprite.hx function, adding support for angleX, angleY, scaleZ, skewZ, and playfield skewing.
+   * @param data The NoteData that will be used.
+   * @param applyFake3D If true, then this sprite will change it's scale based on angleX and angleY to try and mimic 3D.
+   */
   override public function applyNoteData(data:NoteData, applyFake3D:Bool = false):Void
   {
     super.applyNoteData(data, applyFake3D);
@@ -620,7 +607,6 @@ class ZSpriteProjected extends ZSprite
   }
 
   public var offsetBeforeRotation:FlxPoint = new FlxPoint(0, 0);
-
   public var preRotationMoveX:Float = 0;
   public var preRotationMoveY:Float = 0;
   public var preRotationMoveZ:Float = 0;
@@ -638,8 +624,11 @@ class ZSpriteProjected extends ZSprite
     skewPosY += (h) / 2;
 
     var rotateModPivotPoint:Vector2 = new Vector2(0.5, 0.5); // to skew from center
-    var thing:Vector2 = ModConstants.rotateAround(rotateModPivotPoint, new Vector2(xPercent, yPercent),
-      curRotationAmount); // to fix incorrect skew when rotated
+    var thing:Vector2 = ModConstants.rotateAround(
+      rotateModPivotPoint,
+      new Vector2(xPercent, yPercent),
+      curRotationAmount
+    ); // to fix incorrect skew when rotated
 
     // For some reason, we need a 0.5 offset for this for it to be centered???????????????????
     var xPercent_SkewOffset:Float = thing.x - skewY_offset - skewOffsetFix;

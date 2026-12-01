@@ -14,15 +14,17 @@ class ZSprite extends FunkinSkewedSprite
 {
   // This sprites z position. Used for perspective math.
   public var z:Float = 0.0;
-  // helpful additives for x,y,z
+  // helpful additives for x, y, z, and angle
   public var z2:Float = 0.0;
   public var y2:Float = 0.0;
   public var x2:Float = 0.0;
-  // Used for orient mod, but could be useful to use?
-  public var lastKnownPosition:Vector3D;
+  public var angle2:Float = 0.0;
+  public var lastKnownPosition:Vector3D; // Used for orient mod, but could be useful to use?
 
-  // Use this to get the current z value of this sprite!
-
+  /**
+   * Use this to get the current z value of this sprite!
+   * @return This sprite's current z value, combining the 'z' and 'z2' variables.
+   */
   public function getZ():Float
   {
     return z + z2;
@@ -76,7 +78,8 @@ class ZSprite extends FunkinSkewedSprite
 
   /*
    * Due to angle being overridden every frame (if the modchart system is using this sprite), angular velocity won't work properly.
-   * As such, angular velocity will instead add to this value, which is then used in the draw function to rotate this sprite
+   * As such, angular velocity will instead add to this value, which is then used in the draw function to rotate this sprite.
+   * Basically acts as another angle2 variable.
    */
   var angleAngularVelocityOffset:Float = 0.0;
 
@@ -104,7 +107,7 @@ class ZSprite extends FunkinSkewedSprite
 
   override public function draw():Void
   {
-    var angleOffset:Float = angleAngularVelocityOffset;
+    final angleOffset:Float = angleAngularVelocityOffset + angle2;
     this.angle += angleOffset;
     if (!autoCalculatePerspective || getZ() == 0) // Draw like a regular sprite if the z value is 0, or we have autoCalculate disabled
     {
@@ -139,6 +142,11 @@ class ZSprite extends FunkinSkewedSprite
 
   // Feed a noteData into this function to apply all of it's parameters to this sprite!
 
+  /**
+   * A function that applies parameters from NoteData to this sprite.
+   * @param data The NoteData that will be used.
+   * @param applyFake3D If true, then this sprite will change it's scale based on angleX and angleY to try and mimic 3D.
+   */
   public function applyNoteData(data:NoteData, applyFake3D:Bool = false):Void
   {
     this.x = data.x;
@@ -183,8 +191,9 @@ class ZSprite extends FunkinSkewedSprite
     this.lastKnownPosition = data.lastKnownPosition;
   }
 
-  // Call this to update the last known position variable
-
+  /**
+   * Call this to update the last known position variable
+   */
   public function updateLastKnownPos():Void
   {
     if (lastKnownPosition == null)

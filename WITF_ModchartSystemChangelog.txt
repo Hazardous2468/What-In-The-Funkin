@@ -22,6 +22,7 @@ Added 'onModchartPreTimeline' event that is fired before LUA so that you have a 
 Fixed sustain culling being inverted for upscroll.
 Updated modifiers to now use the strumLine's scrollSpeed and not the chart's scroll speed (so scroll speed events affect modifiers). This applies to: jump, drive, drive2, bounce, bumpy.
 Added a 'forceDisableDrive2' variable to ModHandler.hx to help combat any weirdness drive2 may cause.
+Added 'angle2' to ZSprite.hx.
 
 
 
