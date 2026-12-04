@@ -23,6 +23,8 @@ Fixed sustain culling being inverted for upscroll.
 Updated modifiers to now use the strumLine's scrollSpeed and not the chart's scroll speed (so scroll speed events affect modifiers). This applies to: jump, drive, drive2, bounce, bumpy.
 Added a 'forceDisableDrive2' variable to ModHandler.hx to help combat any weirdness drive2 may cause.
 Added 'angle2' to ZSprite.hx.
+Added 'droppable' variable to SustainTrail.hx to determine if the Sustain can be dropped / missed after being hit. Used for rolls for example to prevent them from being dropped when you let go.
+Added Rolls.
 
 
 

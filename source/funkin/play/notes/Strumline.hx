@@ -1255,7 +1255,7 @@ class Strumline extends FlxSpriteGroup
 
       if (conductorInUse.songPosition > holdNote.strumTime && holdNote.hitNote && !holdNote.missedNote)
       {
-        if ((isPlayerControlled && !PlayState.instance?.isBotPlayMode ?? false) && !isKeyHeld(holdNote.noteDirection))
+        if ((isPlayerControlled && !PlayState.instance?.isBotPlayMode ?? false) && !isKeyHeld(holdNote.noteDirection) && holdNote.droppable)
         {
           // Stopped pressing the hold note.
           playStatic(holdNote.noteDirection);
@@ -2147,6 +2147,9 @@ class Strumline extends FlxSpriteGroup
       holdNoteSprite.hitNote = false;
       holdNoteSprite.visible = true;
       holdNoteSprite.alpha = 1.0;
+
+      holdNoteSprite.hideOnMiss = true;
+      holdNoteSprite.droppable = true;
 
       @:privateAccess holdNoteSprite.noteModData.clearNoteMods();
 
