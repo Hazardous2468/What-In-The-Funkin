@@ -750,7 +750,7 @@ class ModHandler
   {
     /*
       Notes DO copy the strums: x, y, z, anglez
-      Notes DO NOT copy the strums: anglex, angley, scalex, scaley, skewx, skewy, skewz (any any other value outside what they do copy)
+      Notes DO NOT copy the strums: anglex, angley, scalex, scaley, skewx, skewy, skewz, and any other value not included above
      */
     if (!orientPass && (note.noteModData.orient2[0] != 0 || note.noteModData.orient2[1] != 0 || note.noteModData.orient2[2] != 0))
     {
@@ -764,6 +764,9 @@ class ModHandler
     note.noteModData.noteType = "note";
     note.noteModData.noteKind = note.kind;
     note.noteModData.noteStyleName = note.noteStyleName;
+    note.noteModData.rotateNotestyleOffsetX = note.rotateModOffsetX;
+    note.noteModData.noteStyleOffsets = note.noteStyleOffsets;
+
     note.noteModData.direction = note.direction;
     note.color = FlxColor.WHITE;
     note.noteModData.whichStrumNote = strum.getByIndex(note.noteModData.direction);
@@ -788,6 +791,7 @@ class ModHandler
     note.noteModData.curPos = strum.calculateNoteYPos(timmy) * note.noteModData.speedMod;
 
     note.scale.set(note.targetScale, note.targetScale);
+    note.updateHitbox();
     note.noteModData.scaleX = note.scale.x;
     note.noteModData.scaleY = note.scale.y;
 
@@ -954,6 +958,8 @@ class ModHandler
     note.noteModData.width = note.width;
     note.noteModData.height = note.height;
     note.noteModData.inOrientPass = false;
+    note.noteModData.rotateNotestyleOffsetX = note.rotateModOffsetX;
+    note.noteModData.noteStyleOffsets = note.noteStyleOffsets;
 
     note.noteModData.curPos = 0;
     note.noteModData.curPos_unscaled = 0;
@@ -979,6 +985,7 @@ class ModHandler
   {
     note.strumExtraModData.inDrive2Pass = false;
     note.noteModData.noteType = "receptor";
+    note.noteModData.rotateNotestyleOffsetX = note.rotateModOffsetX;
     // Move the strum notes like regular notes.
     if (!forceDisableDrive2 && (note.strumDistance != 0 || timeOffset != 0 || note.noteModData.inOrientPass))
     {

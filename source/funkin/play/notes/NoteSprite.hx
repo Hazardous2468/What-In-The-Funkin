@@ -215,6 +215,8 @@ class NoteSprite extends ZSpriteProjected
   }
 
   public var targetScale:Float = 0.7;
+  public var noteStyleOffsets:Array<Float> = [0, 0];
+  public var rotateModOffsetX:Float = 0;
 
   /**
    * Creates frames and animations
@@ -224,6 +226,8 @@ class NoteSprite extends ZSpriteProjected
   {
     noteStyle.buildNoteSprite(this);
 
+    noteStyleOffsets = noteStyle.getNoteOffsets();
+    rotateModOffsetX = noteStyle.getRotateModOffset_Note();
     noteStyleName = noteStyle.id;
 
     this.shader = hsvShader;

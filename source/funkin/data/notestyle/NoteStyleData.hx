@@ -35,6 +35,13 @@ typedef NoteStyleData =
   var fallback:Null<String>;
 
   /**
+   * Whether or not this notestyle is visible in drop down menu's.
+   * @default true
+   */
+  @:default(true) @:optional
+  var visible:Null<Bool>;
+
+  /**
    * Data for each of the assets in the note style.
    */
   var assets:NoteStyleAssetsData;
@@ -170,6 +177,14 @@ typedef NoteStyleAssetData<T> =
   var offsets:Null<Array<Float>>;
 
   /**
+   * Used by the rotate modifier to correct the note's sprite back properly.
+   * Should really not be needed but I can't fix the damn offset the rotate mod causes :(
+   * @default 0.0
+   */
+  @:default(0.0) @:optional
+  var rotateModOffsetX:Null<Float>;
+
+  /**
    * If true, the note is a pixel sprite, and will be rendered without anti-aliasing.
    */
   @:default(false) @:optional
@@ -211,13 +226,17 @@ typedef NoteStyleData_HoldNote =
    * If true, holds are rendered behind the strums / receptors!
    * @default Holds are rendered in front by default!
    */
-  @:optional
-  @:default(false)
+  @:optional @:default(false)
   var behindStrums:Bool;
 };
 
-typedef NoteStyleData_Judgement = {}
-typedef NoteStyleData_ComboNum = {}
+typedef NoteStyleData_Judgement =
+{
+}
+
+typedef NoteStyleData_ComboNum =
+{
+}
 
 /**
  * Data on animations for each direction of the strumline.
@@ -228,9 +247,16 @@ typedef NoteStyleData_NoteStrumline =
    * Offset the entire strumLine by this amount. WITF Exclusive!
    * @default [0, 0]
    */
-  @:default([0, 0])
-  @:optional
+  @:default([0, 0]) @:optional
   var initialOffsets:Null<Array<Float>>;
+
+  /**
+   * Used by the rotate modifier to correct the note's sprite back properly.
+   * Should really not be needed but I can't fix the damn offset the rotate mod causes :(
+   * @default 0.0
+   */
+  @:default(0.0) @:optional
+  var rotateModOffsetX:Null<Float>;
 
   var leftStatic:UnnamedAnimationData;
   var leftPress:UnnamedAnimationData;
@@ -263,20 +289,17 @@ typedef NoteStyleData_NoteSplash =
    * Use to adjust the width and height in the zPerspective Calcs. Note that this is a multiplier!
    * @default [1.0, 1.0]
    */
-  @:default([1.0, 1.0])
-  @:optional
+  @:default([1.0, 1.0]) @:optional
   var zCalcMult:Null<Array<Float>>;
 
   /**
    * If true, note splashes will copy the HSV shader values from the note that triggered them (if possible).
    * @default Default vanilla behaviour (in other words, doesn't copy the HSV values)
    */
-  @:optional
-  @:default(false)
+  @:optional @:default(false)
   var copyHSV:Bool;
 
-  @:optional
-  @:default(24)
+  @:optional @:default(24)
   var framerateDefault:Int;
   @:optional @:default(2)
   var framerateVariance:Int;
@@ -305,16 +328,14 @@ typedef NoteStyleData_HoldNoteCover =
    * If true, note splashes will copy the HSV shader values from the note that triggered them (if possible).
    * @default Default vanilla behaviour (in other words, doesn't copy the HSV values)
    */
-  @:optional
-  @:default(false)
+  @:optional @:default(false)
   var copyHSV:Bool;
 
   /**
    * If true, the cover is rendered behind the strums / receptors!
    * @default Covers are rendered in front by default!
    */
-  @:optional
-  @:default(false)
+  @:optional @:default(false)
   var behindStrums:Bool;
 
   /**
@@ -322,24 +343,21 @@ typedef NoteStyleData_HoldNoteCover =
    * If false, the cover is positioned at the very end of the hold note instead (where it is being clipped).
    * @default Default vanilla behaviour
    */
-  @:optional
-  @:default(false)
+  @:optional @:default(false)
   var holdPositioned:Bool;
 
   /**
    * Scale Multiplier on the x axis to stretch a hold cover for wider hold note sprites
    * @default 1.0
    */
-  @:default(1.0)
-  @:optional
+  @:default(1.0) @:optional
   var scaleX:Null<Float>;
 
   /**
    * Use to mark the origin point of the sprite (in pixels)
    * @default The 3rd slot refers to whether autoOrigin should be enabled or not. (origin[2] >= 1 means enabled)
    */
-  @:optional
-  @:default([0.0, 0.0, 1])
+  @:optional @:default([0.0, 0.0, 1])
   var origin:Null<Array<Float>>;
 
   /**
@@ -347,8 +365,7 @@ typedef NoteStyleData_HoldNoteCover =
    * Default values based on making funkin notestyle work.
    * @default [1.08, 0.75]
    */
-  @:default([1.08, 0.75])
-  @:optional
+  @:default([1.08, 0.75]) @:optional
   var zCalcMult:Null<Array<Float>>;
 
   @:optional

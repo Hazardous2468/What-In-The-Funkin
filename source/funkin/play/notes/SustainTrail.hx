@@ -152,6 +152,8 @@ class SustainTrail extends ZSprite
   // Makes the mesh all wobbly! Taken from ZProjectSprite_Note.hx
   public var vibrateEffect:Float = 0.0;
 
+  var rotateModOffsetX:Float = 0;
+
   /**
    * Normally you would take strumTime:Float, noteData:Int, sustainLength:Float, parentNote:Note (?)
    * @param NoteData
@@ -172,7 +174,6 @@ class SustainTrail extends ZSprite
     noteModData = new NoteData();
 
     setIndices(TRIANGLE_VERTEX_INDICES);
-    noteStyleOffsets = noteStyle.getHoldNoteOffsets();
     setupHoldNoteGraphic(noteStyle);
 
     this.active = true; // This NEEDS to be true for the note to be drawn!
@@ -241,6 +242,8 @@ class SustainTrail extends ZSprite
    */
   public function setupHoldNoteGraphic(noteStyle:NoteStyle):Void
   {
+    rotateModOffsetX = noteStyle.getRotateModOffset_Hold();
+    noteStyleOffsets = noteStyle.getHoldNoteOffsets();
     if (isArrowPath)
     {
       if (parentStrumline != null)
@@ -290,10 +293,10 @@ class SustainTrail extends ZSprite
       }
     }
 
-    flipY = Preferences.downscroll
-    #if mobile
-    || (Preferences.controlsScheme == FunkinHitboxControlSchemes.Arrows && !funkin.mobile.input.ControlsHandler.hasExternalInputDevice)
-    #end;
+    flipY = Preferences.downscroll #if mobile || (
+      Preferences.controlsScheme == FunkinHitboxControlSchemes.Arrows
+      && !funkin.mobile.input.ControlsHandler.hasExternalInputDevice
+    ) #end;
 
     // alpha = 0.6;
     alpha = 1.0;
@@ -598,6 +601,8 @@ class SustainTrail extends ZSprite
     noteModData.whichStrumNote = whichStrumNote;
     noteModData.noteType = isArrowPath ? "path" : "hold";
     noteModData.noteKind = isArrowPath ? "path" : (noteData?.kind ?? "default");
+    noteModData.rotateNotestyleOffsetX = isArrowPath ? parentStrumline.arrowPathRotateModOffsetX : rotateModOffsetX;
+
     noteModData.noteStyleName = noteStyleName;
     noteModData.width = graphicWidth;
     noteModData.height = 0;
@@ -667,8 +672,10 @@ class SustainTrail extends ZSprite
     // old3Dholds = (whichStrumNote.strumExtraModData?.old3Dholds ?? false);
     old3Dholds = noteModData?.old3Dholds ?? false;
 
-    noteModData.x -= noteStyleOffsets[0]; // apply notestyle offset here for z math reasons
+    // apply notestyle offset here for z math reasons
+    noteModData.x -= noteStyleOffsets[0];
     noteModData.y -= noteStyleOffsets[1];
+    noteModData.noteStyleOffsets = noteStyleOffsets;
 
     fakeNote.applyNoteData(noteModData, !is3D);
 

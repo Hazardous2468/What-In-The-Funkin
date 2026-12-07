@@ -25,6 +25,9 @@ Added a 'forceDisableDrive2' variable to ModHandler.hx to help combat any weirdn
 Added 'angle2' to ZSprite.hx.
 Added 'droppable' variable to SustainTrail.hx to determine if the Sustain can be dropped / missed after being hit. Used for rolls for example to prevent them from being dropped when you let go.
 Added Rolls.
+Fixed vanish modifier being wrong for holds.
+Updated the rotate modifier to be more accurate. If any inaccuracies remain for your notestyle, you can edit the notestyle.json to include a 'rotateModOffsetX' float value.
+Removed the 'rotateModNoteStyleFix.hxc' script from Essentials as it is no longer required. If you still need to change the rotate offset values, do it directly with the mod for your modchart, or in the notestyle.json.
 
 
 

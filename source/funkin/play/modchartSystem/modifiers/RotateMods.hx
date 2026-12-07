@@ -41,7 +41,7 @@ class RotateModBase extends Modifier
 
   function noteRotateFunc_GetPivotX(data:NoteData, strumLine:Strumline):Float
   {
-    var strumNote = data.whichStrumNote ?? strumLine.getByIndex(data.direction);
+    final strumNote = data.whichStrumNote ?? strumLine.getByIndex(data.direction);
 
     var r:Float = strumNote.x;
     if (data.noteType == "receptor")
@@ -54,12 +54,10 @@ class RotateModBase extends Modifier
 
   function noteRotateFunc_GetPivotY(data:NoteData, strumLine:Strumline):Float
   {
-    var r:Float = data.whichStrumNote.y;
-    if (data.noteType == "receptor")
-    {
-      r = data.strumPosWasHere.y;
-    }
-    else if (data.noteType == "hold" || data.noteType == "path")
+    final strumNote = data.whichStrumNote ?? strumLine.getByIndex(data.direction);
+    var r:Float = strumNote.y;
+
+    if (data.noteType == "hold" || data.noteType == "path")
     {
       if (Preferences.downscroll)
       {
@@ -69,12 +67,15 @@ class RotateModBase extends Modifier
       {
         r += (Strumline.STRUMLINE_SIZE / 2) - Strumline.INITIAL_OFFSET;
       }
-      r -= data.whichStrumNote.strumExtraModData.noteStyleOffsetY;
+      r -= strumNote.strumExtraModData.noteStyleOffsetY;
     }
     else
     {
-      r -= Strumline.INITIAL_OFFSET;
-      r -= data.whichStrumNote.strumExtraModData.noteStyleOffsetY;
+      if (data.noteType == "receptor")
+      {
+        r = data.strumPosWasHere.y;
+      }
+      r += strumNote.height * 0.5;
     }
     return r;
   }
@@ -98,28 +99,36 @@ class RotateModBase extends Modifier
         point.y = data.y;
 
         var xOffset:Float = 0;
+        var yOffset:Float = 0;
+
         if (data.noteType == "hold" || data.noteType == "path")
         {
-          xOffset += (data.width) / 2;
+          xOffset += data.width / 2;
+          xOffset -= data.noteStyleOffsets[0];
+          yOffset -= data.noteStyleOffsets[1];
           xOffset += adv_holdOffsetX.value;
         }
         else if (data.noteType == "receptor")
         {
-          xOffset += (data.width) / 2;
-          // xOffset += adv_holdOffsetX.value;
+          xOffset += data.width / 2;
+          yOffset += data.height / 2;
         }
         else
         {
-          xOffset += ((data.width * 2) - Strumline.STRUMLINE_SIZE) / 2;
-          xOffset += Strumline.NUDGE; // More accurate for groovin but makes funkin inaccurate
+          xOffset += data.width / 2;
+          yOffset += data.height / 2;
           xOffset += adv_noteOffsetX.value;
         }
+        xOffset += data.rotateNotestyleOffsetX;
         point.x += xOffset;
+        point.y += yOffset;
 
         var output:Vector2 = ModConstants.rotateAround(pivotPoint, point, angle);
         data.x = output.x;
         data.y = output.y;
         data.x -= xOffset;
+        data.y -= yOffset;
+
       case "y":
         pivotPoint.x = noteRotateFunc_GetPivotX(data, strumLine);
         pivotPoint.y = noteRotateFunc_GetPivotZ(data, strumLine);
@@ -129,34 +138,52 @@ class RotateModBase extends Modifier
         var xOffset:Float = 0;
         if (data.noteType == "hold" || data.noteType == "path")
         {
-          xOffset += (data.width) / 2;
+          xOffset += data.width / 2;
+          xOffset -= data.noteStyleOffsets[0];
           xOffset += adv_holdOffsetX.value;
         }
         else if (data.noteType == "receptor")
         {
-          xOffset += (data.width) / 2;
-          // xOffset += adv_holdOffsetX.value;
+          xOffset += data.width / 2;
         }
         else
         {
-          xOffset += ((data.width * 2) - Strumline.STRUMLINE_SIZE) / 2;
-          xOffset += Strumline.NUDGE; // More accurate for groovin but makes funkin inaccurate? tbh I dunno what I'm doing.
+          xOffset += data.width / 2;
           xOffset += adv_noteOffsetX.value;
         }
+        xOffset += data.rotateNotestyleOffsetX;
         point.x += xOffset;
 
         var output:Vector2 = ModConstants.rotateAround(pivotPoint, point, angle);
         data.x = output.x;
         data.z = output.y;
         data.x -= xOffset;
+
       case "x":
         pivotPoint.x = noteRotateFunc_GetPivotZ(data, strumLine);
         pivotPoint.y = noteRotateFunc_GetPivotY(data, strumLine);
         point.x = data.z;
         point.y = data.y;
+
+        var yOffset:Float = 0;
+        if (data.noteType == "hold" || data.noteType == "path")
+        {
+          yOffset -= data.noteStyleOffsets[1];
+        }
+        else if (data.noteType == "receptor")
+        {
+          yOffset += data.height / 2;
+        }
+        else
+        {
+          yOffset += data.height / 2;
+        }
+        point.y += yOffset;
+
         var output:Vector2 = ModConstants.rotateAround(pivotPoint, point, angle);
         data.z = output.x;
         data.y = output.y;
+        data.y -= yOffset;
     }
   }
 

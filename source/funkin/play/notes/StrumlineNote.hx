@@ -82,7 +82,6 @@ class StrumlineNote extends ZSpriteProjected
     this.hsvShader = new HSVNotesShader();
     this.shader = hsvShader;
 
-    noteStyleName = noteStyle.id;
     setup(noteStyle);
 
     this.animation.onFrameChange.add(onAnimationFrame);
@@ -174,7 +173,9 @@ class StrumlineNote extends ZSpriteProjected
     }
   }
 
+  public var rotateModOffsetX:Float = 0;
   public var targetScale:Float = 0.7;
+  public var noteStyleOffsets:Array<Float> = [0, 0];
 
   function setup(noteStyle:NoteStyle):Void
   {
@@ -185,6 +186,9 @@ class StrumlineNote extends ZSpriteProjected
       throw "FATAL ERROR: Attempted to initialize PlayState with an invalid NoteStyle.";
     }
 
+    noteStyleName = noteStyle.id;
+    rotateModOffsetX = noteStyle.getRotateModOffset_Strum();
+
     noteStyle.applyStrumlineFrames(this);
     noteStyle.applyStrumlineAnimations(this, this.direction);
 
@@ -192,6 +196,7 @@ class StrumlineNote extends ZSpriteProjected
     this.scale.set(scale, scale);
     this.updateHitbox();
     noteStyle.applyStrumlineOffsets(this);
+    noteStyleOffsets = noteStyle.getStrumlineOffsets();
 
     this.playStatic();
     targetScale = this.scale.x;

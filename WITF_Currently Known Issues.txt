@@ -1,14 +1,12 @@
-Note: Some reported problems are old and may have been already resolved.
+Fork specific issues (v1.2.0):
 
-Fork specific issues (V1.1.3):
-
-- Custom Mods are very laggy. Try to avoid using too many and opt for aux mods instead. Also use 'skipIfBaseValue' to skip the mod entirely when inactive.
+- Custom Mods are very laggy when using custom math. Try to avoid using too many and opt for aux mods instead. Also use 'skipIfBaseValue' to skip the mod entirely when inactive.
 
 - Inputs are broken / very inconsistent on Mobile with modcharts.
 
 - Orient modifier becomes inaccurate with drive2 modifier
 
-- Hold covers sometimes fail to appear and disappear
+- Hold covers sometimes fail to appear and disappear (easily seen with the 'inverse' chart modifier)
 
 - Metamods will not apply turn/chart modifiers unless you enter and exit the menu
 - The 'random' chart shuffle may take ages to load. Will be overhauled in a later fix
@@ -32,6 +30,12 @@ Fork specific issues (V1.1.3):
 
 - Sometimes holds / notes will be incorrectly layered when using zSort mod
   (v0.8.0a introduces a scuffed work around by adjusting zSortMod_SustainOffset and zSortMod_StrumNoteOffset in the PlayState instance.)
-Update: v1.0 may have brought back this issue, how fun!
+
 
 - Note Splashes will have a visual flicker / stutter when being hitting on the first frame sometimes.
+
+
+
+V-Slice / base game issues (v0.8.7):
+
+- You can still get 100% on a song even if you drop every hold note.

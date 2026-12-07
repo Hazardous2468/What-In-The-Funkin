@@ -114,12 +114,20 @@ class NoteData
    * Valid types: "note", "hold", "path", "receptor"
    */
   public var noteType:String = "note";
-  // What notekind is this note? Can be default, hurt, noAnim, etc
+  /*
+   * What notekind is this note?
+   * Can be default, hurt, noAnim, etc
+   */
   public var noteKind:String = "default";
   // That ID of the notestyle this note is using.
   public var noteStyleName:String = "funkin";
   // Lower number = more detailed holds
   public var holdGrain:Float = 82;
+  // Jank to make the rotate modifier not break / look nice (cuz if you rotate upside-down with funkin and it looks good, then the groovin notestyle will look off)
+  public var rotateNotestyleOffsetX:Float = 0;
+  // Offsets that were applied to this note from noteStyle.
+  public var noteStyleOffsets:Array<Float> = [0, 0];
+  // public var rotateNotestyleOffsetY:Float = 0;
 
   /**
    * Determines the hold render method:

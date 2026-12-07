@@ -100,6 +100,7 @@ class Strumline extends FlxSpriteGroup
 
   // The name of the arrowPath file name to use in shared.
   public var arrowPathFileName:String = "NOTE_ArrowPath";
+  public var arrowPathRotateModOffsetX:Float = 0;
   // If set to true, this strumline will just be set to do the bare minimum work for performance.
   public var asleep(default, set):Bool = false;
 
@@ -1214,7 +1215,7 @@ class Strumline extends FlxSpriteGroup
       // Set the note's position.
       if (mods != null)
       {
-        mods.setNotePos(note);
+        if (!customPositionData) mods.setNotePos(note);
 
         var drawDistanceBackkk:Float = 1;
         if (mods != null)
@@ -1326,8 +1327,11 @@ class Strumline extends FlxSpriteGroup
 
         if (mods != null)
         {
-          holdNote.x = ModConstants.holdNoteJankX;
-          holdNote.y = ModConstants.holdNoteJankY;
+          if (!customPositionData)
+          {
+            holdNote.x = ModConstants.holdNoteJankX;
+            holdNote.y = ModConstants.holdNoteJankY;
+          }
         }
         else
         {
@@ -1377,8 +1381,11 @@ class Strumline extends FlxSpriteGroup
           {
             holdNote.visible = false;
           }
-          holdNote.x = ModConstants.holdNoteJankX;
-          holdNote.y = ModConstants.holdNoteJankY;
+          if (!customPositionData)
+          {
+            holdNote.x = ModConstants.holdNoteJankX;
+            holdNote.y = ModConstants.holdNoteJankY;
+          }
         }
         else
         {
@@ -1405,8 +1412,11 @@ class Strumline extends FlxSpriteGroup
         holdNote.visible = true;
         if (mods != null)
         {
-          holdNote.x = ModConstants.holdNoteJankX;
-          holdNote.y = ModConstants.holdNoteJankY;
+          if (!customPositionData)
+          {
+            holdNote.x = ModConstants.holdNoteJankX;
+            holdNote.y = ModConstants.holdNoteJankY;
+          }
         }
         else
         {

@@ -1355,4 +1355,19 @@ class NoteStyle implements IRegistryEntry<NoteStyleData>
       return result;
     }
   }
+
+  public function getRotateModOffset_Note():Float
+  {
+    return _data?.assets?.note?.rotateModOffsetX ?? fallback?.getRotateModOffset_Note() ?? 0.0;
+  }
+
+  public function getRotateModOffset_Hold():Float
+  {
+    return _data?.assets?.holdNote?.rotateModOffsetX ?? fallback?.getRotateModOffset_Hold() ?? 0.0;
+  }
+
+  public function getRotateModOffset_Strum():Float
+  {
+    return _data?.assets?.noteStrumline?.rotateModOffsetX ?? fallback?.getRotateModOffset_Strum() ?? 0.0;
+  }
 }
