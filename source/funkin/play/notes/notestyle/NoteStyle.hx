@@ -292,7 +292,12 @@ class NoteStyle implements IRegistryEntry<NoteStyleData>
 
   public function applyStrumlineAnimations(target:StrumlineNote, dir:NoteDirection):Void
   {
-    FlxAnimationUtil.addAtlasAnimations(target, getStrumlineAnimationData(dir));
+    var animationData:Array<AnimationData> = getStrumlineAnimationData(dir);
+    FlxAnimationUtil.addAtlasAnimations(target, animationData);
+    for (anim in animationData)
+    {
+      if (anim.offsets != null) target.animationOffsets.set(anim.name, anim.offsets);
+    }
   }
 
   /**

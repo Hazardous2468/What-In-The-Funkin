@@ -28,6 +28,7 @@ Added Rolls.
 Fixed vanish modifier being wrong for holds.
 Updated the rotate modifier to be more accurate. If any inaccuracies remain for your notestyle, you can edit the notestyle.json to include a 'rotateModOffsetX' float value.
 Removed the 'rotateModNoteStyleFix.hxc' script from Essentials as it is no longer required. If you still need to change the rotate offset values, do it directly with the mod for your modchart, or in the notestyle.json.
+Speaking about offsets, 'noteStrumline' animations now support offsets in the same way character animations support them.
 
 
 

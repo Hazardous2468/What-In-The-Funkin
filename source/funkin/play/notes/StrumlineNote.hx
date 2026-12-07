@@ -207,20 +207,21 @@ class StrumlineNote extends ZSpriteProjected
   {
     this.animation.play(name, force, reversed, startFrame);
 
-    centerOffsets();
-    centerOrigin();
+    fixOffsetsWITF();
   }
 
   public function playStatic():Void
   {
     this.active = (forceActive || isAnimationDynamic('static'));
     this.playAnimation('static', true);
+    fixOffsetsWITF();
   }
 
   public function playPress():Void
   {
     this.active = (forceActive || isAnimationDynamic('press'));
     this.playAnimation('press', true);
+    fixOffsetsWITF();
   }
 
   public function playConfirm():Void
@@ -231,6 +232,7 @@ class StrumlineNote extends ZSpriteProjected
     // On opponent, run a timer to stop playing the confirm animation.
     // On player, stop the timer to avoid stopping the confirm animation earlier.
     confirmHoldTimer = isPlayer ? -1 : 0;
+    fixOffsetsWITF();
   }
 
   public function isConfirm():Bool
@@ -252,11 +254,13 @@ class StrumlineNote extends ZSpriteProjected
       {
         this.confirmHoldTimer = -1;
         this.playAnimation('confirm-hold', false, false);
+        fixOffsetsWITF();
       }
     }
     else
     {
       this.playAnimation('confirm', false, false);
+      fixOffsetsWITF();
     }
   }
 
@@ -281,5 +285,28 @@ class StrumlineNote extends ZSpriteProjected
     {
       this.centerOrigin();
     }
+    trace("holy shit, this function actually gets used??? where?");
   }
+
+  /**
+   * Adjusts the position of the sprite's graphic relative to the hitbox.
+   */
+  function fixOffsetsWITF():Void
+  {
+    centerOffsets();
+    centerOrigin();
+
+    if (animationOffsets.exists(getCurrentAnimation()))
+    {
+      var curAnimOffsets = animationOffsets.get(getCurrentAnimation());
+      this.offset.x -= curAnimOffsets[0];
+      this.offset.y -= curAnimOffsets[1];
+    }
+  }
+
+  /**
+   * Offset the character's sprite by this much when playing each animation.
+   * I'm tired of my receptors shifting around when playing different animations, so I'm adding this here! -Hazard24
+   */
+  public var animationOffsets:Map<String, Array<Float>> = new Map<String, Array<Float>>();
 }
