@@ -347,7 +347,7 @@ class CustomPathMod extends Modifier
     loadPath();
   }
 
-  override function noteMath(data:NoteData, strumLine:Strumline, ?isHoldNote = false, ?isArrowPath:Bool = false):Void
+  override function noteMath(data:NoteData, strumLine:Strumline):Void
   {
     if (customArrowPathModTest == null || currentValue == 0) return;
 
@@ -620,8 +620,9 @@ class OldCustomPathMod extends Modifier
     loadPath();
   }
 
-  override function noteMath(data:NoteData, strumLine:Strumline, ?isHoldNote = false, ?isArrowPath:Bool = false):Void
+  override function noteMath(data:NoteData, strumLine:Strumline):Void
   {
+    final isHoldNote:Bool = (data.noteType == "hold" || data.noteType == "path");
     var path = customArrowPathModTest;
     var whichStrumNote = data.whichStrumNote;
     if (path == null || currentValue == 0 || whichStrumNote == null) return;

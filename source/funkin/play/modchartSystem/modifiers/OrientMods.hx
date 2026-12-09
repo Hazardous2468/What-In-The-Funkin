@@ -68,13 +68,13 @@ class OrientModBase extends Modifier
 
   var strumResult:Array<Float> = [0, 0, 0, 0];
 
-  override function noteMath(data:NoteData, strumLine:Strumline, ?isHoldNote = false, ?isArrowPath:Bool = false):Void
+  override function noteMath(data:NoteData, strumLine:Strumline):Void
   {
     if (index >= 3)
     {
       data.orient2[index - 3] = currentValue;
     }
-    if (currentValue == 0 || isArrowPath || data.noteType == "receptor") return;
+    if (currentValue == 0 || data.noteType == "path" || data.noteType == "receptor") return;
 
     switch (index % 3)
     {

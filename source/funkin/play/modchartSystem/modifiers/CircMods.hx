@@ -42,7 +42,7 @@ class CircXMod extends CircModBase
     invertForDad = true;
   }
 
-  override function noteMath(data:NoteData, strumLine:Strumline, ?isHoldNote = false, ?isArrowPath:Bool = false):Void
+  override function noteMath(data:NoteData, strumLine:Strumline):Void
   {
     if (currentValue == 0 || data.noteType == "receptor") return;
     data.x -= strumResult[data.direction];
@@ -73,7 +73,7 @@ class CircYMod extends CircModBase
 
   public var flipForDownscroll:Bool = true;
 
-  override function noteMath(data:NoteData, strumLine:Strumline, ?isHoldNote = false, ?isArrowPath:Bool = false):Void
+  override function noteMath(data:NoteData, strumLine:Strumline):Void
   {
     if (currentValue == 0 || data.noteType == "receptor") return;
     data.y -= strumResult[data.direction];
@@ -102,7 +102,7 @@ class CircZMod extends CircModBase
     displayName = "CircZ";
   }
 
-  override function noteMath(data:NoteData, strumLine:Strumline, ?isHoldNote = false, ?isArrowPath:Bool = false):Void
+  override function noteMath(data:NoteData, strumLine:Strumline):Void
   {
     if (currentValue == 0 || data.noteType == "receptor") return;
     data.z -= strumResult[data.direction];
@@ -132,7 +132,7 @@ class CircAngleMod extends CircModBase
     invertForDad = true;
   }
 
-  override function noteMath(data:NoteData, strumLine:Strumline, ?isHoldNote = false, ?isArrowPath:Bool = false):Void
+  override function noteMath(data:NoteData, strumLine:Strumline):Void
   {
     if (currentValue == 0 || data.noteType == "receptor" || data.inOrientPass) return;
     data.angleZ -= strumResult[data.direction];
@@ -162,7 +162,7 @@ class CircAngleYMod extends CircModBase
     invertForDad = true;
   }
 
-  override function noteMath(data:NoteData, strumLine:Strumline, ?isHoldNote = false, ?isArrowPath:Bool = false):Void
+  override function noteMath(data:NoteData, strumLine:Strumline):Void
   {
     if (currentValue == 0 || data.noteType == "receptor" || data.inOrientPass) return;
     data.angleY += daMath(useUnscaledCurpos ? data.curPos_unscaled : data.curPos);
@@ -190,7 +190,7 @@ class CircAngleXMod extends CircModBase
     displayName = "CircAngleX";
   }
 
-  override function noteMath(data:NoteData, strumLine:Strumline, ?isHoldNote = false, ?isArrowPath:Bool = false):Void
+  override function noteMath(data:NoteData, strumLine:Strumline):Void
   {
     if (currentValue == 0 || data.noteType == "receptor" || data.inOrientPass) return;
     data.angleX += daMath(useUnscaledCurpos ? data.curPos_unscaled : data.curPos);
@@ -218,7 +218,7 @@ class CircScaleMod extends CircModBase
     displayName = "CircScale";
   }
 
-  override function noteMath(data:NoteData, strumLine:Strumline, ?isHoldNote = false, ?isArrowPath:Bool = false):Void
+  override function noteMath(data:NoteData, strumLine:Strumline):Void
   {
     if (currentValue == 0 || data.noteType == "receptor" || data.inOrientPass) return;
     final r:Float = daMath(useUnscaledCurpos ? data.curPos_unscaled : data.curPos) * -0.01;
@@ -251,7 +251,7 @@ class CircScaleXMod extends CircModBase
     displayName = "CircScaleX";
   }
 
-  override function noteMath(data:NoteData, strumLine:Strumline, ?isHoldNote = false, ?isArrowPath:Bool = false):Void
+  override function noteMath(data:NoteData, strumLine:Strumline):Void
   {
     if (currentValue == 0 || data.noteType == "receptor" || data.inOrientPass) return;
     data.scaleX += daMath(useUnscaledCurpos ? data.curPos_unscaled : data.curPos) * -0.01;
@@ -279,7 +279,7 @@ class CircScaleYMod extends CircModBase
     displayName = "CircScaleY";
   }
 
-  override function noteMath(data:NoteData, strumLine:Strumline, ?isHoldNote = false, ?isArrowPath:Bool = false):Void
+  override function noteMath(data:NoteData, strumLine:Strumline):Void
   {
     if (currentValue == 0 || data.noteType == "receptor" || data.inOrientPass) return;
     data.scaleY += daMath(useUnscaledCurpos ? data.curPos_unscaled : data.curPos) * -0.01;
@@ -308,7 +308,7 @@ class CircSkewXMod extends CircModBase
     displayName = "CircSkewX";
   }
 
-  override function noteMath(data:NoteData, strumLine:Strumline, ?isHoldNote = false, ?isArrowPath:Bool = false):Void
+  override function noteMath(data:NoteData, strumLine:Strumline):Void
   {
     if (currentValue == 0 || data.noteType == "receptor" || data.inOrientPass) return;
     data.skewX += daMath(useUnscaledCurpos ? data.curPos_unscaled : data.curPos);
@@ -337,7 +337,7 @@ class CircSkewYMod extends CircModBase
     invertForDad = true;
   }
 
-  override function noteMath(data:NoteData, strumLine:Strumline, ?isHoldNote = false, ?isArrowPath:Bool = false):Void
+  override function noteMath(data:NoteData, strumLine:Strumline):Void
   {
     if (currentValue == 0 || data.noteType == "receptor" || data.inOrientPass) return;
     data.skewY += daMath(useUnscaledCurpos ? data.curPos_unscaled : data.curPos);

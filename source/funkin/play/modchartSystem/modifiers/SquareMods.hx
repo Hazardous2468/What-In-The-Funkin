@@ -50,7 +50,7 @@ class SquareXMod extends SquareModBase
     displayName = "Square";
   }
 
-  override function noteMath(data:NoteData, strumLine:Strumline, ?isHoldNote = false, ?isArrowPath:Bool = false):Void
+  override function noteMath(data:NoteData, strumLine:Strumline):Void
   {
     if (currentValue == 0 || data.noteType == "receptor") return; // skip math if mod is 0
     data.x -= strumResult[data.direction];
@@ -84,7 +84,7 @@ class SquareYMod extends SquareModBase
     pathMod = true;
   }
 
-  override function noteMath(data:NoteData, strumLine:Strumline, ?isHoldNote = false, ?isArrowPath:Bool = false):Void
+  override function noteMath(data:NoteData, strumLine:Strumline):Void
   {
     if (currentValue == 0 || data.noteType == "receptor") return; // skip math if mod is 0
     data.y -= strumResult[data.direction];
@@ -118,7 +118,7 @@ class SquareZMod extends SquareModBase
     displayName = "SquareZ";
   }
 
-  override function noteMath(data:NoteData, strumLine:Strumline, ?isHoldNote = false, ?isArrowPath:Bool = false):Void
+  override function noteMath(data:NoteData, strumLine:Strumline):Void
   {
     if (currentValue == 0 || data.noteType == "receptor") return; // skip math if mod is 0
     data.z -= strumResult[data.direction];
@@ -153,7 +153,7 @@ class SquareAngleMod extends SquareModBase
     pathMod = false;
   }
 
-  override function noteMath(data:NoteData, strumLine:Strumline, ?isHoldNote = false, ?isArrowPath:Bool = false):Void
+  override function noteMath(data:NoteData, strumLine:Strumline):Void
   {
     if (currentValue == 0 || data.noteType == "receptor" || data.inOrientPass) return;
     data.angleZ -= strumResult[data.direction];
@@ -187,7 +187,7 @@ class SquareAngleXMod extends SquareModBase
     displayName = "SquareAngleX";
   }
 
-  override function noteMath(data:NoteData, strumLine:Strumline, ?isHoldNote = false, ?isArrowPath:Bool = false):Void
+  override function noteMath(data:NoteData, strumLine:Strumline):Void
   {
     if (currentValue == 0 || data.noteType == "receptor" || data.inOrientPass) return;
     data.angleX += squareMath(data.curPos) * currentValue;
@@ -221,7 +221,7 @@ class SquareAngleYMod extends SquareModBase
     displayName = "SquareAngleY";
   }
 
-  override function noteMath(data:NoteData, strumLine:Strumline, ?isHoldNote = false, ?isArrowPath:Bool = false):Void
+  override function noteMath(data:NoteData, strumLine:Strumline):Void
   {
     if (currentValue == 0 || data.noteType == "receptor" || data.inOrientPass) return;
     data.angleY += squareMath(data.curPos) * currentValue;
@@ -250,7 +250,7 @@ class SquareScaleMod extends SquareModBase
     displayName = "SquareScale";
   }
 
-  override function noteMath(data:NoteData, strumLine:Strumline, ?isHoldNote = false, ?isArrowPath:Bool = false):Void
+  override function noteMath(data:NoteData, strumLine:Strumline):Void
   {
     if (currentValue == 0 || data.noteType == "receptor" || data.inOrientPass) return;
     final r:Float = squareMath(data.curPos) * currentValue * 0.01;
@@ -284,7 +284,7 @@ class SquareScaleXMod extends SquareModBase
     displayName = "SquareScaleX";
   }
 
-  override function noteMath(data:NoteData, strumLine:Strumline, ?isHoldNote = false, ?isArrowPath:Bool = false):Void
+  override function noteMath(data:NoteData, strumLine:Strumline):Void
   {
     if (currentValue == 0 || data.noteType == "receptor" || data.inOrientPass) return;
     data.scaleX += squareMath(data.curPos) * currentValue * 0.01;
@@ -313,7 +313,7 @@ class SquareScaleYMod extends SquareModBase
     displayName = "SquareScaleY";
   }
 
-  override function noteMath(data:NoteData, strumLine:Strumline, ?isHoldNote = false, ?isArrowPath:Bool = false):Void
+  override function noteMath(data:NoteData, strumLine:Strumline):Void
   {
     if (currentValue == 0 || data.noteType == "receptor" || data.inOrientPass) return;
     data.scaleY += squareMath(data.curPos) * currentValue * 0.01;
@@ -342,7 +342,7 @@ class SquareSkewXMod extends SquareModBase
     displayName = "SquareSkewX";
   }
 
-  override function noteMath(data:NoteData, strumLine:Strumline, ?isHoldNote = false, ?isArrowPath:Bool = false):Void
+  override function noteMath(data:NoteData, strumLine:Strumline):Void
   {
     if (currentValue == 0 || data.noteType == "receptor" || data.inOrientPass) return;
     data.skewX += squareMath(data.curPos) * currentValue;
@@ -371,7 +371,7 @@ class SquareSkewYMod extends SquareModBase
     displayName = "SquareSkewY";
   }
 
-  override function noteMath(data:NoteData, strumLine:Strumline, ?isHoldNote = false, ?isArrowPath:Bool = false):Void
+  override function noteMath(data:NoteData, strumLine:Strumline):Void
   {
     if (currentValue == 0 || data.noteType == "receptor" || data.inOrientPass) return;
     data.skewY += squareMath(data.curPos) * currentValue;

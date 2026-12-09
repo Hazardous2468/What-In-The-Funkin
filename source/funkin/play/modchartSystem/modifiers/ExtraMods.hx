@@ -46,7 +46,7 @@ class AntiNegativeScaleMod extends Modifier
     return FlxMath.lerp(daValue, returnValue, currentValue); // % blend
   }
 
-  override function noteMath(data:NoteData, strumLine:Strumline, ?isHoldNote = false, ?isArrowPath:Bool = false):Void
+  override function noteMath(data:NoteData, strumLine:Strumline):Void
   {
     if (currentValue == 0) return;
     data.scaleX = clamp(data.scaleX);
@@ -78,7 +78,7 @@ class BangarangMod extends Modifier
     displayName = "Bangarang";
   }
 
-  override function noteMath(data:NoteData, strumLine:Strumline, ?isHoldNote = false, ?isArrowPath:Bool = false):Void
+  override function noteMath(data:NoteData, strumLine:Strumline):Void
   {
     if (currentValue == 0) return;
 

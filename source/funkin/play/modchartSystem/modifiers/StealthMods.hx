@@ -45,7 +45,7 @@ class StealthGlowRedMod extends Modifier
     displayName = "StealthGlowRed";
   }
 
-  override function noteMath(data:NoteData, strumLine:Strumline, ?isHoldNote = false, ?isArrowPath:Bool = false):Void
+  override function noteMath(data:NoteData, strumLine:Strumline):Void
   {
     strumMath(data, strumLine);
   }
@@ -67,7 +67,7 @@ class StealthGlowGreenMod extends Modifier
     displayName = "StealthGlowGreen";
   }
 
-  override function noteMath(data:NoteData, strumLine:Strumline, ?isHoldNote = false, ?isArrowPath:Bool = false):Void
+  override function noteMath(data:NoteData, strumLine:Strumline):Void
   {
     strumMath(data, strumLine);
   }
@@ -89,7 +89,7 @@ class StealthGlowBlueMod extends Modifier
     displayName = "StealthGlowBlue";
   }
 
-  override function noteMath(data:NoteData, strumLine:Strumline, ?isHoldNote = false, ?isArrowPath:Bool = false):Void
+  override function noteMath(data:NoteData, strumLine:Strumline):Void
   {
     strumMath(data, strumLine);
   }
@@ -171,7 +171,7 @@ class StealthMod extends Modifier
     this.skipIfBaseValue = true;
   }
 
-  override function noteMath(data:NoteData, strumLine:Strumline, ?isHoldNote = false, ?isArrowPath:Bool = false):Void
+  override function noteMath(data:NoteData, strumLine:Strumline):Void
   {
     if (data.inOrientPass) return;
     if (!(data.noteType == "receptor" || data.noteType == "path"))
@@ -248,11 +248,11 @@ class SuddenMod extends Modifier
     whichStrum.strumExtraModData.sudden_noGlow = noGlowSubmod.value;
   }
 
-  override function noteMath(data:NoteData, strumLine:Strumline, ?isHoldNote = false, ?isArrowPath:Bool = false):Void
+  override function noteMath(data:NoteData, strumLine:Strumline):Void
   {
     if (data.inOrientPass) return;
     var useOldStealthGlowStyle:Bool = data.whichStrumNote.strumExtraModData.useOldStealthGlowStyle;
-    if (isArrowPath || data.noteType == "receptor" || (isHoldNote && !useOldStealthGlowStyle)) return;
+    if (data.noteType == "path" || data.noteType == "receptor" || (data.noteType == "hold" && !useOldStealthGlowStyle)) return;
 
     var curPos2:Float = data.curPos_unscaled - (data.whichStrumNote?.noteModData?.curPos_unscaled ?? 0);
     curPos2 *= Preferences.downscroll ? -1 : 1;
@@ -326,11 +326,11 @@ class HiddenMod extends Modifier
     whichStrum.strumExtraModData.hidden_noGlow = noGlowSubmod.value;
   }
 
-  override function noteMath(data:NoteData, strumLine:Strumline, ?isHoldNote = false, ?isArrowPath:Bool = false):Void
+  override function noteMath(data:NoteData, strumLine:Strumline):Void
   {
     if (data.inOrientPass) return;
     final useOldStealthGlowStyle:Bool = data.whichStrumNote.strumExtraModData.useOldStealthGlowStyle;
-    if (isArrowPath || data.noteType == "receptor" || (isHoldNote && !useOldStealthGlowStyle)) return;
+    if (data.noteType == "path" || data.noteType == "receptor" || (data.noteType == "hold" && !useOldStealthGlowStyle)) return;
 
     var curPos2:Float = data.curPos_unscaled - (data.whichStrumNote?.noteModData?.curPos_unscaled ?? 0);
     curPos2 *= Preferences.downscroll ? -1 : 1;
@@ -414,11 +414,11 @@ class VanishMod extends Modifier
     whichStrum.strumExtraModData.vanish_noGlow = noGlowSubmod.value;
   }
 
-  override function noteMath(data:NoteData, strumLine:Strumline, ?isHoldNote = false, ?isArrowPath:Bool = false):Void
+  override function noteMath(data:NoteData, strumLine:Strumline):Void
   {
     if (data.inOrientPass) return;
     final useOldStealthGlowStyle:Bool = data.whichStrumNote.strumExtraModData.useOldStealthGlowStyle;
-    if (isArrowPath || data.noteType == "receptor" || (isHoldNote && !useOldStealthGlowStyle)) return;
+    if (data.noteType == "path" || data.noteType == "receptor" || (data.noteType == "hold" && !useOldStealthGlowStyle)) return;
 
     var curPos2:Float = data.curPos_unscaled - (data.whichStrumNote?.noteModData?.curPos_unscaled ?? 0);
     curPos2 *= Preferences.downscroll ? -1 : 1;
@@ -490,9 +490,9 @@ class BlinkMod extends Modifier
     displayName = "Blink";
   }
 
-  override function noteMath(data:NoteData, strumLine:Strumline, ?isHoldNote = false, ?isArrowPath:Bool = false):Void
+  override function noteMath(data:NoteData, strumLine:Strumline):Void
   {
-    if (isArrowPath || data.noteType == "receptor" || data.inOrientPass || currentValue == 0) return;
+    if (data.noteType == "path" || data.noteType == "receptor" || data.inOrientPass || currentValue == 0) return;
     // Don't do anything if we're past receptors!
     if (stealthPastSubmod.value <= 0)
     {
@@ -547,10 +547,10 @@ class StealthHoldsMod extends Modifier
     displayName = "StealthHolds";
   }
 
-  override function noteMath(data:NoteData, strumLine:Strumline, ?isHoldNote = false, ?isArrowPath:Bool = false):Void
+  override function noteMath(data:NoteData, strumLine:Strumline):Void
   {
     if (data.inOrientPass || currentValue == 0) return;
-    if (!isArrowPath && isHoldNote)
+    if (data.noteType == "hold")
     {
       var curPos2:Float = data.curPos_unscaled;
       curPos2 *= Preferences.downscroll ? -1 : 1;
@@ -602,7 +602,7 @@ class AlphaModifier extends Modifier
     data.alpha -= currentValue;
   }
 
-  override function noteMath(data:NoteData, strumLine:Strumline, ?isHoldNote = false, ?isArrowPath:Bool = false):Void
+  override function noteMath(data:NoteData, strumLine:Strumline):Void
   {
     if (data.inOrientPass || currentValue == 0) return;
     if (!(data.noteType == "receptor" || data.noteType == "path"))
@@ -621,9 +621,9 @@ class AlphaNotesModifier extends Modifier
     this.skipIfBaseValue = true;
   }
 
-  override function noteMath(data:NoteData, strumLine:Strumline, ?isHoldNote = false, ?isArrowPath:Bool = false):Void
+  override function noteMath(data:NoteData, strumLine:Strumline):Void
   {
-    if (isArrowPath || isHoldNote || data.noteType == "receptor" || data.inOrientPass) return;
+    if (data.noteType == "path" || data.noteType == "hold" || data.noteType == "receptor" || data.inOrientPass) return;
     data.alpha -= currentValue;
   }
 }
@@ -637,10 +637,13 @@ class AlphaHoldsModifier extends Modifier
     this.skipIfBaseValue = true;
   }
 
-  override function noteMath(data:NoteData, strumLine:Strumline, ?isHoldNote = false, ?isArrowPath:Bool = false):Void
+  override function noteMath(data:NoteData, strumLine:Strumline):Void
   {
-    if (isArrowPath || !isHoldNote || data.noteType == "receptor" || data.inOrientPass) return;
-    data.alpha -= currentValue;
+    if (data.noteType == "path" || data.noteType == "receptor" || data.inOrientPass) return;
+    if (data.noteType == "hold")
+    {
+      data.alpha -= currentValue;
+    }
   }
 }
 

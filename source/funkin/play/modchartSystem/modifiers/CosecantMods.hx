@@ -59,7 +59,7 @@ class CosecantXMod extends CosecantModifierBase
     displayName = "CosecantX";
   }
 
-  override function noteMath(data:NoteData, strumLine:Strumline, ?isHoldNote = false, ?isArrowPath:Bool = false):Void
+  override function noteMath(data:NoteData, strumLine:Strumline):Void
   {
     if (currentValue == 0 || data.noteType == "receptor") return; // skip math if mod is 0
     data.x -= strumResult[data.direction]; // undo the strum  movement.
@@ -88,7 +88,7 @@ class CosecantYMod extends CosecantModifierBase
     displayName = "CosecantY";
   }
 
-  override function noteMath(data:NoteData, strumLine:Strumline, ?isHoldNote = false, ?isArrowPath:Bool = false):Void
+  override function noteMath(data:NoteData, strumLine:Strumline):Void
   {
     if (currentValue == 0 || data.noteType == "receptor") return; // skip math if mod is 0
     data.y -= strumResult[data.direction]; // undo the strum  movement.
@@ -117,7 +117,7 @@ class CosecantZMod extends CosecantModifierBase
     displayName = "CosecantZ";
   }
 
-  override function noteMath(data:NoteData, strumLine:Strumline, ?isHoldNote = false, ?isArrowPath:Bool = false):Void
+  override function noteMath(data:NoteData, strumLine:Strumline):Void
   {
     if (currentValue == 0 || data.noteType == "receptor") return; // skip math if mod is 0
     data.z -= strumResult[data.direction]; // undo the strum  movement.
@@ -146,7 +146,7 @@ class CosecantAngleMod extends CosecantModifierBase
     displayName = "CosecantAngle";
   }
 
-  override function noteMath(data:NoteData, strumLine:Strumline, ?isHoldNote = false, ?isArrowPath:Bool = false):Void
+  override function noteMath(data:NoteData, strumLine:Strumline):Void
   {
     if (currentValue == 0 || data.noteType == "receptor" || data.inOrientPass) return; // skip math if mod is 0
     data.angleZ -= strumResult[data.direction]; // undo the strum  movement.
@@ -175,7 +175,7 @@ class CosecantScaleMod extends CosecantModifierBase
     displayName = "CosecantScale";
   }
 
-  override function noteMath(data:NoteData, strumLine:Strumline, ?isHoldNote = false, ?isArrowPath:Bool = false):Void
+  override function noteMath(data:NoteData, strumLine:Strumline):Void
   {
     if (currentValue == 0 || data.noteType == "receptor" || data.inOrientPass) return; // skip math if mod is 0
     final s:Float = drunkMath(data.direction, data.curPos) * 0.01;
@@ -208,7 +208,7 @@ class CosecantScaleXMod extends CosecantModifierBase
     displayName = "CosecantScaleX";
   }
 
-  override function noteMath(data:NoteData, strumLine:Strumline, ?isHoldNote = false, ?isArrowPath:Bool = false):Void
+  override function noteMath(data:NoteData, strumLine:Strumline):Void
   {
     if (currentValue == 0 || data.noteType == "receptor" || data.inOrientPass) return; // skip math if mod is 0
     data.scaleX += drunkMath(data.direction, data.curPos) * 0.01; // re apply but now with notePos
@@ -236,7 +236,7 @@ class CosecantScaleYMod extends CosecantModifierBase
     displayName = "CosecantScaleY";
   }
 
-  override function noteMath(data:NoteData, strumLine:Strumline, ?isHoldNote = false, ?isArrowPath:Bool = false):Void
+  override function noteMath(data:NoteData, strumLine:Strumline):Void
   {
     if (currentValue == 0 || data.noteType == "receptor" || data.inOrientPass) return; // skip math if mod is 0
     data.scaleY += drunkMath(data.direction, data.curPos) * 0.01; // re apply but now with notePos
@@ -264,7 +264,7 @@ class CosecantSkewXMod extends CosecantModifierBase
     displayName = "CosecantSkewX";
   }
 
-  override function noteMath(data:NoteData, strumLine:Strumline, ?isHoldNote = false, ?isArrowPath:Bool = false):Void
+  override function noteMath(data:NoteData, strumLine:Strumline):Void
   {
     if (currentValue == 0 || data.noteType == "receptor" || data.inOrientPass) return; // skip math if mod is 0
     data.skewX += drunkMath(data.direction, data.curPos) * 0.01; // re apply but now with notePos
@@ -292,7 +292,7 @@ class CosecantSkewYMod extends CosecantModifierBase
     displayName = "CosecantSkewY";
   }
 
-  override function noteMath(data:NoteData, strumLine:Strumline, ?isHoldNote = false, ?isArrowPath:Bool = false):Void
+  override function noteMath(data:NoteData, strumLine:Strumline):Void
   {
     if (currentValue == 0 || data.noteType == "receptor" || data.inOrientPass) return; // skip math if mod is 0
     data.skewY += drunkMath(data.direction, data.curPos) * 0.01; // re apply but now with notePos

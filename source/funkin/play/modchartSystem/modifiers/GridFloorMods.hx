@@ -36,7 +36,7 @@ class GridXYZModifier extends GridModBase
     displayName = "Grid";
   }
 
-  override function noteMath(data:NoteData, strumLine:Strumline, ?isHoldNote = false, ?isArrowPath:Bool = false):Void
+  override function noteMath(data:NoteData, strumLine:Strumline):Void
   {
     if (currentValue == 0) return; // skip math if mod is 0
     data.x = toGrid(data.x);
@@ -61,7 +61,7 @@ class GridXModifier extends GridModBase
     displayName = "GridX";
   }
 
-  override function noteMath(data:NoteData, strumLine:Strumline, ?isHoldNote = false, ?isArrowPath:Bool = false):Void
+  override function noteMath(data:NoteData, strumLine:Strumline):Void
   {
     if (currentValue == 0) return; // skip math if mod is 0
     data.x = toGrid(data.x);
@@ -82,7 +82,7 @@ class GridYModifier extends GridModBase
     displayName = "GridY";
   }
 
-  override function noteMath(data:NoteData, strumLine:Strumline, ?isHoldNote = false, ?isArrowPath:Bool = false):Void
+  override function noteMath(data:NoteData, strumLine:Strumline):Void
   {
     if (currentValue == 0) return; // skip math if mod is 0
     data.y = toGrid(data.y);
@@ -103,7 +103,7 @@ class GridZModifier extends GridModBase
     displayName = "GridZ";
   }
 
-  override function noteMath(data:NoteData, strumLine:Strumline, ?isHoldNote = false, ?isArrowPath:Bool = false):Void
+  override function noteMath(data:NoteData, strumLine:Strumline):Void
   {
     if (currentValue == 0) return; // skip math if mod is 0
     data.z = toGrid(data.z);
@@ -140,7 +140,7 @@ class GridAngleModifier extends GridModBase
     displayName = "GridAngle";
   }
 
-  override function noteMath(data:NoteData, strumLine:Strumline, ?isHoldNote = false, ?isArrowPath:Bool = false):Void
+  override function noteMath(data:NoteData, strumLine:Strumline):Void
   {
     if (currentValue == 0 || data.inOrientPass) return; // skip math if mod is 0
     data.angleZ = toGrid(data.angleZ);

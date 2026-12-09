@@ -92,7 +92,7 @@ class BeatXMod extends BeatModBase
     displayName = "Beat";
   }
 
-  override function noteMath(data:NoteData, strumLine:Strumline, ?isHoldNote = false, ?isArrowPath:Bool = false):Void
+  override function noteMath(data:NoteData, strumLine:Strumline):Void
   {
     if (currentValue == 0 || data.noteType == "receptor") return; // skip math if mod is 0
     data.x -= strumResult[data.direction]; // undo the strum  movement.
@@ -121,7 +121,7 @@ class BeatYMod extends BeatModBase
     displayName = "BeatY";
   }
 
-  override function noteMath(data:NoteData, strumLine:Strumline, ?isHoldNote = false, ?isArrowPath:Bool = false):Void
+  override function noteMath(data:NoteData, strumLine:Strumline):Void
   {
     if (currentValue == 0 || data.noteType == "receptor") return; // skip math if mod is 0
     data.y -= strumResult[data.direction]; // undo the strum  movement.
@@ -150,7 +150,7 @@ class BeatZMod extends BeatModBase
     displayName = "BeatZ";
   }
 
-  override function noteMath(data:NoteData, strumLine:Strumline, ?isHoldNote = false, ?isArrowPath:Bool = false):Void
+  override function noteMath(data:NoteData, strumLine:Strumline):Void
   {
     if (currentValue == 0 || data.noteType == "receptor") return; // skip math if mod is 0
     data.z -= strumResult[data.direction]; // undo the strum  movement.
@@ -179,7 +179,7 @@ class BeatAngleMod extends BeatModBase
     displayName = "BeatAngle";
   }
 
-  override function noteMath(data:NoteData, strumLine:Strumline, ?isHoldNote = false, ?isArrowPath:Bool = false):Void
+  override function noteMath(data:NoteData, strumLine:Strumline):Void
   {
     if (data.inOrientPass || currentValue == 0 || data.noteType == "receptor") return; // skip math if mod is 0
     data.angleZ -= strumResult[data.direction]; // undo the strum  movement.
@@ -208,7 +208,7 @@ class BeatAngleXMod extends BeatModBase
     displayName = "BeatAngleX";
   }
 
-  override function noteMath(data:NoteData, strumLine:Strumline, ?isHoldNote = false, ?isArrowPath:Bool = false):Void
+  override function noteMath(data:NoteData, strumLine:Strumline):Void
   {
     if (currentValue == 0 || data.noteType == "receptor" || data.inOrientPass) return; // skip math if mod is 0
     data.angleX += beatMath(useUnscaledCurpos ? data.curPos_unscaled : data.curPos);
@@ -236,7 +236,7 @@ class BeatAngleYMod extends BeatModBase
     displayName = "BeatAngleY";
   }
 
-  override function noteMath(data:NoteData, strumLine:Strumline, ?isHoldNote = false, ?isArrowPath:Bool = false):Void
+  override function noteMath(data:NoteData, strumLine:Strumline):Void
   {
     if (currentValue == 0 || data.noteType == "receptor" || data.inOrientPass) return; // skip math if mod is 0
     data.angleY += beatMath(useUnscaledCurpos ? data.curPos_unscaled : data.curPos);
@@ -264,7 +264,7 @@ class BeatScaleMod extends BeatModBase
     displayName = "BeatScale";
   }
 
-  override function noteMath(data:NoteData, strumLine:Strumline, ?isHoldNote = false, ?isArrowPath:Bool = false):Void
+  override function noteMath(data:NoteData, strumLine:Strumline):Void
   {
     if (currentValue == 0 || data.inOrientPass || data.noteType == "receptor") return; // skip math if mod is 0
     final s:Float = beatMath(useUnscaledCurpos ? data.curPos_unscaled : data.curPos) * 0.01;
@@ -297,7 +297,7 @@ class BeatScaleXMod extends BeatModBase
     displayName = "BeatScaleX";
   }
 
-  override function noteMath(data:NoteData, strumLine:Strumline, ?isHoldNote = false, ?isArrowPath:Bool = false):Void
+  override function noteMath(data:NoteData, strumLine:Strumline):Void
   {
     if (currentValue == 0 || data.inOrientPass || data.noteType == "receptor") return; // skip math if mod is 0
     data.scaleX += beatMath(useUnscaledCurpos ? data.curPos_unscaled : data.curPos) * 0.01;
@@ -325,7 +325,7 @@ class BeatScaleYMod extends BeatModBase
     displayName = "BeatScaleY";
   }
 
-  override function noteMath(data:NoteData, strumLine:Strumline, ?isHoldNote = false, ?isArrowPath:Bool = false):Void
+  override function noteMath(data:NoteData, strumLine:Strumline):Void
   {
     if (currentValue == 0 || data.inOrientPass || data.noteType == "receptor") return; // skip math if mod is 0
     data.scaleY += beatMath(useUnscaledCurpos ? data.curPos_unscaled : data.curPos) * 0.01;
@@ -353,7 +353,7 @@ class BeatSkewXMod extends BeatModBase
     displayName = "BeatSkewX";
   }
 
-  override function noteMath(data:NoteData, strumLine:Strumline, ?isHoldNote = false, ?isArrowPath:Bool = false):Void
+  override function noteMath(data:NoteData, strumLine:Strumline):Void
   {
     if (currentValue == 0 || data.inOrientPass || data.noteType == "receptor") return; // skip math if mod is 0
     data.skewX += beatMath(useUnscaledCurpos ? data.curPos_unscaled : data.curPos);
@@ -381,7 +381,7 @@ class BeatSkewYMod extends BeatModBase
     displayName = "BeatSkewY";
   }
 
-  override function noteMath(data:NoteData, strumLine:Strumline, ?isHoldNote = false, ?isArrowPath:Bool = false):Void
+  override function noteMath(data:NoteData, strumLine:Strumline):Void
   {
     if (currentValue == 0 || data.inOrientPass || data.noteType == "receptor") return; // skip math if mod is 0
     data.skewY += beatMath(useUnscaledCurpos ? data.curPos_unscaled : data.curPos);

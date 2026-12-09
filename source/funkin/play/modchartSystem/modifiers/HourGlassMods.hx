@@ -56,7 +56,7 @@ class HourGlassX extends HourGlassModBase
     displayName = "Hourglass";
   }
 
-  override function noteMath(data:NoteData, strumLine:Strumline, ?isHoldNote = false, ?isArrowPath:Bool = false):Void
+  override function noteMath(data:NoteData, strumLine:Strumline):Void
   {
     final c:Float = hourGlassMath(data);
     data.x += ModConstants.strumSize * c * (data.direction - 1.5) * -2 * currentValue;
@@ -71,7 +71,7 @@ class HourGlassY extends HourGlassModBase
     displayName = "HourglassY";
   }
 
-  override function noteMath(data:NoteData, strumLine:Strumline, ?isHoldNote = false, ?isArrowPath:Bool = false):Void
+  override function noteMath(data:NoteData, strumLine:Strumline):Void
   {
     final c:Float = hourGlassMath(data);
     data.y += ModConstants.strumSize * c * (data.direction - 1.5) * -2 * currentValue;
@@ -86,7 +86,7 @@ class HourGlassZ extends HourGlassModBase
     displayName = "HourglassZ";
   }
 
-  override function noteMath(data:NoteData, strumLine:Strumline, ?isHoldNote = false, ?isArrowPath:Bool = false):Void
+  override function noteMath(data:NoteData, strumLine:Strumline):Void
   {
     final c:Float = hourGlassMath(data);
     data.z += ModConstants.strumSize * c * (data.direction - 1.5) * -2 * currentValue;
@@ -103,7 +103,7 @@ class HourGlassAngleZ extends HourGlassModBase
 
   var strumResult:Array<Float> = [0, 0, 0, 0];
 
-  override function noteMath(data:NoteData, strumLine:Strumline, ?isHoldNote = false, ?isArrowPath:Bool = false):Void
+  override function noteMath(data:NoteData, strumLine:Strumline):Void
   {
     if (data.inOrientPass || data.noteType == "receptor" || currentValue == 0) return;
     data.angleZ -= strumResult[data.direction];
@@ -132,7 +132,7 @@ class HourGlassAngleX extends HourGlassModBase
     displayName = "HourglassAngleX";
   }
 
-  override function noteMath(data:NoteData, strumLine:Strumline, ?isHoldNote = false, ?isArrowPath:Bool = false):Void
+  override function noteMath(data:NoteData, strumLine:Strumline):Void
   {
     if (data.inOrientPass || currentValue == 0) return;
     final c:Float = hourGlassMath(data);
@@ -148,7 +148,7 @@ class HourGlassAngleY extends HourGlassModBase
     displayName = "HourglassAngleY";
   }
 
-  override function noteMath(data:NoteData, strumLine:Strumline, ?isHoldNote = false, ?isArrowPath:Bool = false):Void
+  override function noteMath(data:NoteData, strumLine:Strumline):Void
   {
     if (data.inOrientPass || currentValue == 0) return;
     final c:Float = hourGlassMath(data);
@@ -164,7 +164,7 @@ class HourGlassSkewX extends HourGlassModBase
     displayName = "HourglassSkewX";
   }
 
-  override function noteMath(data:NoteData, strumLine:Strumline, ?isHoldNote = false, ?isArrowPath:Bool = false):Void
+  override function noteMath(data:NoteData, strumLine:Strumline):Void
   {
     if (data.inOrientPass || currentValue == 0) return;
     final c:Float = hourGlassMath(data);
@@ -180,7 +180,7 @@ class HourGlassSkewY extends HourGlassModBase
     displayName = "HourglassSkewY";
   }
 
-  override function noteMath(data:NoteData, strumLine:Strumline, ?isHoldNote = false, ?isArrowPath:Bool = false):Void
+  override function noteMath(data:NoteData, strumLine:Strumline):Void
   {
     if (data.inOrientPass || currentValue == 0) return;
     final c:Float = hourGlassMath(data);
@@ -196,7 +196,7 @@ class HourGlassScaleX extends HourGlassModBase
     displayName = "HourglassScaleX";
   }
 
-  override function noteMath(data:NoteData, strumLine:Strumline, ?isHoldNote = false, ?isArrowPath:Bool = false):Void
+  override function noteMath(data:NoteData, strumLine:Strumline):Void
   {
     if (data.inOrientPass || currentValue == 0) return;
     data.scaleX += hourGlassMath(data) * currentValue;
@@ -211,7 +211,7 @@ class HourGlassScaleY extends HourGlassModBase
     displayName = "HourglassScaleY";
   }
 
-  override function noteMath(data:NoteData, strumLine:Strumline, ?isHoldNote = false, ?isArrowPath:Bool = false):Void
+  override function noteMath(data:NoteData, strumLine:Strumline):Void
   {
     if (data.inOrientPass || currentValue == 0) return;
     data.scaleY += hourGlassMath(data) * currentValue;
@@ -226,7 +226,7 @@ class HourGlassScale extends HourGlassModBase
     displayName = "HourglassScale";
   }
 
-  override function noteMath(data:NoteData, strumLine:Strumline, ?isHoldNote = false, ?isArrowPath:Bool = false):Void
+  override function noteMath(data:NoteData, strumLine:Strumline):Void
   {
     if (data.inOrientPass || currentValue == 0) return;
     final c:Float = hourGlassMath(data);

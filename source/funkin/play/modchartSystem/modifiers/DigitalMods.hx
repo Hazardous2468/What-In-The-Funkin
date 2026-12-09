@@ -51,7 +51,7 @@ class DigitalXMod extends DigitalModBase
     invertForDad = true;
     displayName = "Digital";
   }
-  override function noteMath(data:NoteData, strumLine:Strumline, ?isHoldNote = false, ?isArrowPath:Bool = false):Void
+  override function noteMath(data:NoteData, strumLine:Strumline):Void
   {
     if (currentValue == 0 || data.noteType == "receptor") return;
     data.x -= strumResult[data.direction];
@@ -79,7 +79,7 @@ class DigitalYMod extends DigitalModBase
     super(name);
     displayName = "DigitalY";
   }
-  override function noteMath(data:NoteData, strumLine:Strumline, ?isHoldNote = false, ?isArrowPath:Bool = false):Void
+  override function noteMath(data:NoteData, strumLine:Strumline):Void
   {
     if (currentValue == 0 || data.noteType == "receptor") return;
     data.y -= strumResult[data.direction];
@@ -107,7 +107,7 @@ class DigitalZMod extends DigitalModBase
     super(name);
     displayName = "DigitalZ";
   }
-  override function noteMath(data:NoteData, strumLine:Strumline, ?isHoldNote = false, ?isArrowPath:Bool = false):Void
+  override function noteMath(data:NoteData, strumLine:Strumline):Void
   {
     if (currentValue == 0 || data.noteType == "receptor") return;
     data.z -= strumResult[data.direction];
@@ -136,7 +136,7 @@ class DigitalAngleMod extends DigitalModBase
     invertForDad = true;
     displayName = "DigitalAngle";
   }
-  override function noteMath(data:NoteData, strumLine:Strumline, ?isHoldNote = false, ?isArrowPath:Bool = false):Void
+  override function noteMath(data:NoteData, strumLine:Strumline):Void
   {
     if (data.inOrientPass || currentValue == 0 || data.noteType == "receptor") return;
     data.angleZ -= strumResult[data.direction];
@@ -164,7 +164,7 @@ class DigitalAngleXMod extends DigitalModBase
     super(name);
     displayName = "DigitalAngleX";
   }
-  override function noteMath(data:NoteData, strumLine:Strumline, ?isHoldNote = false, ?isArrowPath:Bool = false):Void
+  override function noteMath(data:NoteData, strumLine:Strumline):Void
   {
     if (data.inOrientPass || currentValue == 0 || data.noteType == "receptor") return;
     data.angleX += digitalMath(data.curPos);
@@ -192,7 +192,7 @@ class DigitalAngleYMod extends DigitalModBase
     invertForDad = true;
     displayName = "DigitalAngleY";
   }
-  override function noteMath(data:NoteData, strumLine:Strumline, ?isHoldNote = false, ?isArrowPath:Bool = false):Void
+  override function noteMath(data:NoteData, strumLine:Strumline):Void
   {
     if (data.inOrientPass || currentValue == 0 || data.noteType == "receptor") return;
     data.angleY += digitalMath(data.curPos);
@@ -219,7 +219,7 @@ class DigitalScaleMod extends DigitalModBase
     super(name);
     displayName = "DigitalScale";
   }
-  override function noteMath(data:NoteData, strumLine:Strumline, ?isHoldNote = false, ?isArrowPath:Bool = false):Void
+  override function noteMath(data:NoteData, strumLine:Strumline):Void
   {
     if (data.inOrientPass || currentValue == 0 || data.noteType == "receptor") return;
     final r:Float = digitalMath(data.curPos) * 0.01;
@@ -251,7 +251,7 @@ class DigitalScaleXMod extends DigitalModBase
     super(name);
     displayName = "DigitalScaleX";
   }
-  override function noteMath(data:NoteData, strumLine:Strumline, ?isHoldNote = false, ?isArrowPath:Bool = false):Void
+  override function noteMath(data:NoteData, strumLine:Strumline):Void
   {
     if (data.inOrientPass || currentValue == 0 || data.noteType == "receptor") return;
     data.scaleX += digitalMath(data.curPos) * 0.01;
@@ -278,7 +278,7 @@ class DigitalScaleYMod extends DigitalModBase
     super(name);
     displayName = "DigitalScaleY";
   }
-  override function noteMath(data:NoteData, strumLine:Strumline, ?isHoldNote = false, ?isArrowPath:Bool = false):Void
+  override function noteMath(data:NoteData, strumLine:Strumline):Void
   {
     if (data.inOrientPass || currentValue == 0 || data.noteType == "receptor") return;
     data.scaleY += digitalMath(data.curPos) * 0.01;
@@ -306,7 +306,7 @@ class DigitalSkewXMod extends DigitalModBase
     invertForDad = true;
     displayName = "DigitalSkewX";
   }
-  override function noteMath(data:NoteData, strumLine:Strumline, ?isHoldNote = false, ?isArrowPath:Bool = false):Void
+  override function noteMath(data:NoteData, strumLine:Strumline):Void
   {
     if (data.inOrientPass || currentValue == 0 || data.noteType == "receptor") return;
     data.skewX += digitalMath(data.curPos);
@@ -334,7 +334,7 @@ class DigitalSkewYMod extends DigitalModBase
     invertForDad = true;
     displayName = "DigitalSkewY";
   }
-  override function noteMath(data:NoteData, strumLine:Strumline, ?isHoldNote = false, ?isArrowPath:Bool = false):Void
+  override function noteMath(data:NoteData, strumLine:Strumline):Void
   {
     if (data.inOrientPass || currentValue == 0 || data.noteType == "receptor") return;
     data.skewY += digitalMath(data.curPos);

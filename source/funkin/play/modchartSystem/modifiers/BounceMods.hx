@@ -73,7 +73,7 @@ class CosBounceXMod extends BounceModBase
     displayName = "CosBounceX";
   }
 
-  override function noteMath(data:NoteData, strumLine:Strumline, ?isHoldNote = false, ?isArrowPath:Bool = false):Void
+  override function noteMath(data:NoteData, strumLine:Strumline):Void
   {
     if (currentValue == 0 || data.noteType == "receptor") return;
     data.x -= strumResult[data.direction];
@@ -102,7 +102,7 @@ class CosBounceYMod extends BounceModBase
     displayName = "CosBounceY";
   }
 
-  override function noteMath(data:NoteData, strumLine:Strumline, ?isHoldNote = false, ?isArrowPath:Bool = false):Void
+  override function noteMath(data:NoteData, strumLine:Strumline):Void
   {
     if (currentValue == 0 || data.noteType == "receptor") return;
     data.y -= strumResult[data.direction];
@@ -131,7 +131,7 @@ class CosBounceZMod extends BounceModBase
     displayName = "CosBounceZ";
   }
 
-  override function noteMath(data:NoteData, strumLine:Strumline, ?isHoldNote = false, ?isArrowPath:Bool = false):Void
+  override function noteMath(data:NoteData, strumLine:Strumline):Void
   {
     if (currentValue == 0 || data.noteType == "receptor") return;
     data.z -= strumResult[data.direction];
@@ -161,7 +161,7 @@ class CosBounceAngleMod extends BounceModBase
     displayName = "CosBounceAngle";
   }
 
-  override function noteMath(data:NoteData, strumLine:Strumline, ?isHoldNote = false, ?isArrowPath:Bool = false):Void
+  override function noteMath(data:NoteData, strumLine:Strumline):Void
   {
     if (currentValue == 0 || data.noteType == "receptor" || data.inOrientPass) return;
     data.angleZ -= strumResult[data.direction];
@@ -190,7 +190,7 @@ class CosBounceAngleXMod extends BounceModBase
     displayName = "CosBounceAngleX";
   }
 
-  override function noteMath(data:NoteData, strumLine:Strumline, ?isHoldNote = false, ?isArrowPath:Bool = false):Void
+  override function noteMath(data:NoteData, strumLine:Strumline):Void
   {
     if (currentValue == 0 || data.noteType == "receptor" || data.inOrientPass) return;
     data.angleX += cosBumpyMath(useUnscaledCurpos ? data.curPos_unscaled : data.curPos);
@@ -219,7 +219,7 @@ class CosBounceAngleYMod extends BounceModBase
     displayName = "CosBounceAngleY";
   }
 
-  override function noteMath(data:NoteData, strumLine:Strumline, ?isHoldNote = false, ?isArrowPath:Bool = false):Void
+  override function noteMath(data:NoteData, strumLine:Strumline):Void
   {
     if (currentValue == 0 || data.noteType == "receptor" || data.inOrientPass) return;
     data.angleY += cosBumpyMath(useUnscaledCurpos ? data.curPos_unscaled : data.curPos);
@@ -247,7 +247,7 @@ class CosBounceScaleMod extends BounceModBase
     displayName = "CosBounceScale";
   }
 
-  override function noteMath(data:NoteData, strumLine:Strumline, ?isHoldNote = false, ?isArrowPath:Bool = false):Void
+  override function noteMath(data:NoteData, strumLine:Strumline):Void
   {
     if (currentValue == 0 || data.noteType == "receptor" || data.inOrientPass) return;
     final s:Float = cosBumpyMath(useUnscaledCurpos ? data.curPos_unscaled : data.curPos) * 0.01;
@@ -280,7 +280,7 @@ class CosBounceScaleXMod extends BounceModBase
     displayName = "CosBounceScaleX";
   }
 
-  override function noteMath(data:NoteData, strumLine:Strumline, ?isHoldNote = false, ?isArrowPath:Bool = false):Void
+  override function noteMath(data:NoteData, strumLine:Strumline):Void
   {
     if (currentValue == 0 || data.noteType == "receptor" || data.inOrientPass) return;
     data.scaleX += cosBumpyMath(useUnscaledCurpos ? data.curPos_unscaled : data.curPos) * 0.01;
@@ -308,7 +308,7 @@ class CosBounceScaleYMod extends BounceModBase
     displayName = "CosBounceScaleY";
   }
 
-  override function noteMath(data:NoteData, strumLine:Strumline, ?isHoldNote = false, ?isArrowPath:Bool = false):Void
+  override function noteMath(data:NoteData, strumLine:Strumline):Void
   {
     if (currentValue == 0 || data.noteType == "receptor" || data.inOrientPass) return;
     data.scaleY += cosBumpyMath(useUnscaledCurpos ? data.curPos_unscaled : data.curPos) * 0.01;
@@ -337,7 +337,7 @@ class CosBounceSkewXMod extends BounceModBase
     displayName = "CosBounceSkewX";
   }
 
-  override function noteMath(data:NoteData, strumLine:Strumline, ?isHoldNote = false, ?isArrowPath:Bool = false):Void
+  override function noteMath(data:NoteData, strumLine:Strumline):Void
   {
     if (currentValue == 0 || data.noteType == "receptor" || data.inOrientPass) return;
     data.skewX += cosBumpyMath(useUnscaledCurpos ? data.curPos_unscaled : data.curPos);
@@ -366,7 +366,7 @@ class CosBounceSkewYMod extends BounceModBase
     displayName = "CosBounceSkewY";
   }
 
-  override function noteMath(data:NoteData, strumLine:Strumline, ?isHoldNote = false, ?isArrowPath:Bool = false):Void
+  override function noteMath(data:NoteData, strumLine:Strumline):Void
   {
     if (currentValue == 0 || data.noteType == "receptor" || data.inOrientPass) return;
     data.skewY += cosBumpyMath(useUnscaledCurpos ? data.curPos_unscaled : data.curPos);
@@ -395,7 +395,7 @@ class BounceXMod extends BounceModBase
     displayName = "BounceX";
   }
 
-  override function noteMath(data:NoteData, strumLine:Strumline, ?isHoldNote = false, ?isArrowPath:Bool = false):Void
+  override function noteMath(data:NoteData, strumLine:Strumline):Void
   {
     if (currentValue == 0 || data.noteType == "receptor") return;
     data.x -= strumResult[data.direction];
@@ -424,7 +424,7 @@ class BounceYMod extends BounceModBase
     displayName = "BounceY";
   }
 
-  override function noteMath(data:NoteData, strumLine:Strumline, ?isHoldNote = false, ?isArrowPath:Bool = false):Void
+  override function noteMath(data:NoteData, strumLine:Strumline):Void
   {
     if (currentValue == 0 || data.noteType == "receptor") return;
     data.y -= strumResult[data.direction];
@@ -453,7 +453,7 @@ class BounceZMod extends BounceModBase
     displayName = "BounceZ";
   }
 
-  override function noteMath(data:NoteData, strumLine:Strumline, ?isHoldNote = false, ?isArrowPath:Bool = false):Void
+  override function noteMath(data:NoteData, strumLine:Strumline):Void
   {
     if (currentValue == 0 || data.noteType == "receptor") return;
     data.z -= strumResult[data.direction];
@@ -503,7 +503,7 @@ class BounceAngleMod extends BounceModBase
     displayName = "BounceAngle";
   }
 
-  override function noteMath(data:NoteData, strumLine:Strumline, ?isHoldNote = false, ?isArrowPath:Bool = false):Void
+  override function noteMath(data:NoteData, strumLine:Strumline):Void
   {
     if (currentValue == 0 || data.noteType == "receptor" || data.inOrientPass) return;
     data.angleZ -= strumResult[data.direction];
@@ -532,7 +532,7 @@ class BounceAngleXMod extends BounceModBase
     displayName = "BounceAngleX";
   }
 
-  override function noteMath(data:NoteData, strumLine:Strumline, ?isHoldNote = false, ?isArrowPath:Bool = false):Void
+  override function noteMath(data:NoteData, strumLine:Strumline):Void
   {
     if (currentValue == 0 || data.noteType == "receptor" || data.inOrientPass) return;
     data.angleX += bumpyMath(useUnscaledCurpos ? data.curPos_unscaled : data.curPos);
@@ -561,7 +561,7 @@ class BounceAngleYMod extends BounceModBase
     displayName = "BounceAngleY";
   }
 
-  override function noteMath(data:NoteData, strumLine:Strumline, ?isHoldNote = false, ?isArrowPath:Bool = false):Void
+  override function noteMath(data:NoteData, strumLine:Strumline):Void
   {
     if (currentValue == 0 || data.noteType == "receptor" || data.inOrientPass) return;
     data.angleY += bumpyMath(useUnscaledCurpos ? data.curPos_unscaled : data.curPos);
@@ -589,7 +589,7 @@ class BounceScaleMod extends BounceModBase
     displayName = "BounceScale";
   }
 
-  override function noteMath(data:NoteData, strumLine:Strumline, ?isHoldNote = false, ?isArrowPath:Bool = false):Void
+  override function noteMath(data:NoteData, strumLine:Strumline):Void
   {
     if (data.inOrientPass || currentValue == 0 || data.noteType == "receptor") return;
     final s:Float = bumpyMath(useUnscaledCurpos ? data.curPos_unscaled : data.curPos) * 0.01;
@@ -622,7 +622,7 @@ class BounceScaleXMod extends BounceModBase
     displayName = "BounceScaleX";
   }
 
-  override function noteMath(data:NoteData, strumLine:Strumline, ?isHoldNote = false, ?isArrowPath:Bool = false):Void
+  override function noteMath(data:NoteData, strumLine:Strumline):Void
   {
     if (currentValue == 0 || data.noteType == "receptor" || data.inOrientPass) return;
     data.scaleX += bumpyMath(useUnscaledCurpos ? data.curPos_unscaled : data.curPos) * 0.01;
@@ -650,7 +650,7 @@ class BounceScaleYMod extends BounceModBase
     displayName = "BounceScaleY";
   }
 
-  override function noteMath(data:NoteData, strumLine:Strumline, ?isHoldNote = false, ?isArrowPath:Bool = false):Void
+  override function noteMath(data:NoteData, strumLine:Strumline):Void
   {
     if (currentValue == 0 || data.noteType == "receptor" || data.inOrientPass) return;
     data.scaleY += bumpyMath(useUnscaledCurpos ? data.curPos_unscaled : data.curPos) * 0.01;
@@ -679,7 +679,7 @@ class BounceSkewXMod extends BounceModBase
     displayName = "BounceSkewX";
   }
 
-  override function noteMath(data:NoteData, strumLine:Strumline, ?isHoldNote = false, ?isArrowPath:Bool = false):Void
+  override function noteMath(data:NoteData, strumLine:Strumline):Void
   {
     if (currentValue == 0 || data.noteType == "receptor" || data.inOrientPass) return;
     data.skewX += bumpyMath(useUnscaledCurpos ? data.curPos_unscaled : data.curPos);
@@ -708,7 +708,7 @@ class BounceSkewYMod extends BounceModBase
     displayName = "BounceSkewY";
   }
 
-  override function noteMath(data:NoteData, strumLine:Strumline, ?isHoldNote = false, ?isArrowPath:Bool = false):Void
+  override function noteMath(data:NoteData, strumLine:Strumline):Void
   {
     if (currentValue == 0 || data.noteType == "receptor" || data.inOrientPass) return;
     data.skewY += bumpyMath(useUnscaledCurpos ? data.curPos_unscaled : data.curPos);
@@ -737,7 +737,7 @@ class TanBounceXMod extends BounceModBase
     displayName = "TanBounceX";
   }
 
-  override function noteMath(data:NoteData, strumLine:Strumline, ?isHoldNote = false, ?isArrowPath:Bool = false):Void
+  override function noteMath(data:NoteData, strumLine:Strumline):Void
   {
     if (currentValue == 0 || data.noteType == "receptor") return;
     data.x -= strumResult[data.direction];
@@ -766,7 +766,7 @@ class TanBounceYMod extends BounceModBase
     displayName = "TanBounceY";
   }
 
-  override function noteMath(data:NoteData, strumLine:Strumline, ?isHoldNote = false, ?isArrowPath:Bool = false):Void
+  override function noteMath(data:NoteData, strumLine:Strumline):Void
   {
     if (currentValue == 0 || data.noteType == "receptor") return;
     data.y -= strumResult[data.direction];
@@ -794,7 +794,7 @@ class TanBounceZMod extends BounceModBase
     super(name);
   }
 
-  override function noteMath(data:NoteData, strumLine:Strumline, ?isHoldNote = false, ?isArrowPath:Bool = false):Void
+  override function noteMath(data:NoteData, strumLine:Strumline):Void
   {
     if (currentValue == 0 || data.noteType == "receptor") return;
     data.z -= strumResult[data.direction];
@@ -823,7 +823,7 @@ class TanBounceAngleMod extends BounceModBase
     invertForDad = true;
   }
 
-  override function noteMath(data:NoteData, strumLine:Strumline, ?isHoldNote = false, ?isArrowPath:Bool = false):Void
+  override function noteMath(data:NoteData, strumLine:Strumline):Void
   {
     if (currentValue == 0 || data.noteType == "receptor" || data.inOrientPass) return;
     data.angleZ -= strumResult[data.direction];
@@ -852,7 +852,7 @@ class TanBounceAngleXMod extends BounceModBase
     invertForDad = false;
   }
 
-  override function noteMath(data:NoteData, strumLine:Strumline, ?isHoldNote = false, ?isArrowPath:Bool = false):Void
+  override function noteMath(data:NoteData, strumLine:Strumline):Void
   {
     if (currentValue == 0 || data.noteType == "receptor" || data.inOrientPass) return;
     data.angleX += tanBumpyMath(useUnscaledCurpos ? data.curPos_unscaled : data.curPos);
@@ -880,7 +880,7 @@ class TanBounceAngleYMod extends BounceModBase
     invertForDad = true;
   }
 
-  override function noteMath(data:NoteData, strumLine:Strumline, ?isHoldNote = false, ?isArrowPath:Bool = false):Void
+  override function noteMath(data:NoteData, strumLine:Strumline):Void
   {
     if (currentValue == 0 || data.noteType == "receptor" || data.inOrientPass) return;
     data.angleY += tanBumpyMath(useUnscaledCurpos ? data.curPos_unscaled : data.curPos);
@@ -907,7 +907,7 @@ class TanBounceScaleMod extends BounceModBase
     super(name);
   }
 
-  override function noteMath(data:NoteData, strumLine:Strumline, ?isHoldNote = false, ?isArrowPath:Bool = false):Void
+  override function noteMath(data:NoteData, strumLine:Strumline):Void
   {
     if (currentValue == 0 || data.noteType == "receptor" || data.inOrientPass) return;
     final s:Float = tanBumpyMath(useUnscaledCurpos ? data.curPos_unscaled : data.curPos) * 0.01;
@@ -940,7 +940,7 @@ class TanBounceSkewXMod extends BounceModBase
     invertForDad = true;
   }
 
-  override function noteMath(data:NoteData, strumLine:Strumline, ?isHoldNote = false, ?isArrowPath:Bool = false):Void
+  override function noteMath(data:NoteData, strumLine:Strumline):Void
   {
     if (currentValue == 0 || data.noteType == "receptor" || data.inOrientPass) return;
     data.skewX += tanBumpyMath(useUnscaledCurpos ? data.curPos_unscaled : data.curPos);
@@ -968,7 +968,7 @@ class TanBounceSkewYMod extends BounceModBase
     invertForDad = true;
   }
 
-  override function noteMath(data:NoteData, strumLine:Strumline, ?isHoldNote = false, ?isArrowPath:Bool = false):Void
+  override function noteMath(data:NoteData, strumLine:Strumline):Void
   {
     if (currentValue == 0 || data.noteType == "receptor" || data.inOrientPass) return;
     data.skewY += tanBumpyMath(useUnscaledCurpos ? data.curPos_unscaled : data.curPos);

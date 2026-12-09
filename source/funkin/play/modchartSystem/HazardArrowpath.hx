@@ -87,11 +87,12 @@ class HazardArrowpath
     fakeNoteData.curPos_unscaled = notePosUnscaled;
     fakeNoteData.strumTime = strumTime;
     fakeNoteData.whichStrumNote = whichStrumNote;
+    fakeNoteData.noteType = "path";
 
     for (mod in strum.mods.mods_arrowpath)
     {
       if (mod.targetLane != -1 && fakeNoteData.direction != mod.targetLane) continue;
-      mod.noteMath(fakeNoteData, strum, true, true);
+      mod.noteMath(fakeNoteData, strum);
     }
 
     fakeNoteData.funnyOffMyself();

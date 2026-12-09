@@ -24,7 +24,7 @@ class PlayFieldSkewXMod extends Modifier
 
   var strumSkew:Float = 0;
 
-  override function noteMath(data:NoteData, strumLine:Strumline, ?isHoldNote = false, ?isArrowPath:Bool = false):Void
+  override function noteMath(data:NoteData, strumLine:Strumline):Void
   {
     if (currentValue == 0 || data.noteType == "receptor") return;
     if (data.whichStrumNote?.strumExtraModData?.threeD ?? false)
@@ -81,7 +81,7 @@ class PlayFieldSkewYMod extends Modifier
     this.skipIfBaseValue = true;
   }
 
-  override function noteMath(data:NoteData, strumLine:Strumline, ?isHoldNote = false, ?isArrowPath:Bool = false):Void
+  override function noteMath(data:NoteData, strumLine:Strumline):Void
   {
     if (currentValue == 0 || data.noteType == "receptor") return;
     data.skewY_playfield += currentValue;
@@ -108,7 +108,7 @@ class PlayFieldSkewZMod extends Modifier
     this.skipIfBaseValue = true;
   }
 
-  override function noteMath(data:NoteData, strumLine:Strumline, ?isHoldNote = false, ?isArrowPath:Bool = false):Void
+  override function noteMath(data:NoteData, strumLine:Strumline):Void
   {
     if (currentValue == 0 || data.noteType == "receptor") return;
     data.skewZ_playfield += currentValue;
@@ -136,7 +136,7 @@ class NotesSkewXMod extends Modifier
     this.skipIfBaseValue = true;
   }
 
-  override function noteMath(data:NoteData, strumLine:Strumline, ?isHoldNote = false, ?isArrowPath:Bool = false):Void
+  override function noteMath(data:NoteData, strumLine:Strumline):Void
   {
     if (currentValue == 0 || data.noteType == "receptor" || data.inOrientPass) return;
     data.skewX += currentValue;
@@ -165,7 +165,7 @@ class NotesSkewYMod extends Modifier
     this.skipIfBaseValue = true;
   }
 
-  override function noteMath(data:NoteData, strumLine:Strumline, ?isHoldNote = false, ?isArrowPath:Bool = false):Void
+  override function noteMath(data:NoteData, strumLine:Strumline):Void
   {
     if (currentValue == 0 || data.noteType == "receptor" || data.inOrientPass) return;
     data.skewY += currentValue;
@@ -193,7 +193,7 @@ class NotesSkewZMod extends Modifier
     this.skipIfBaseValue = true;
   }
 
-  override function noteMath(data:NoteData, strumLine:Strumline, ?isHoldNote = false, ?isArrowPath:Bool = false):Void
+  override function noteMath(data:NoteData, strumLine:Strumline):Void
   {
     if (currentValue == 0 || data.noteType == "receptor" || data.inOrientPass) return;
     data.skewZ += currentValue;
@@ -220,7 +220,7 @@ class HoldsSkewYMod extends Modifier
     this.skipIfBaseValue = true;
   }
 
-  override function noteMath(data:NoteData, strumLine:Strumline, ?isHoldNote = false, ?isArrowPath:Bool = false):Void
+  override function noteMath(data:NoteData, strumLine:Strumline):Void
   {
     data.skewY += currentValue;
   }

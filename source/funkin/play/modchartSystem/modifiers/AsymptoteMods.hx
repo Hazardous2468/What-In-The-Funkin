@@ -71,7 +71,7 @@ class AsymptoteXMod extends AsymptoteModBase
     displayName = "Asymptote";
   }
 
-  override function noteMath(data:NoteData, strumLine:Strumline, ?isHoldNote = false, ?isArrowPath:Bool = false):Void
+  override function noteMath(data:NoteData, strumLine:Strumline):Void
   {
     data.x -= strumResult[data.direction];
     data.x += daMath(data);
@@ -100,7 +100,7 @@ class AsymptoteYMod extends AsymptoteModBase
     doLaneOffset.baseValue = 0;
   }
 
-  override function noteMath(data:NoteData, strumLine:Strumline, ?isHoldNote = false, ?isArrowPath:Bool = false):Void
+  override function noteMath(data:NoteData, strumLine:Strumline):Void
   {
     data.y -= strumResult[data.direction];
     data.y += daMath(data);
@@ -128,7 +128,7 @@ class AsymptoteZMod extends AsymptoteModBase
     displayName = "AsymptoteZ";
   }
 
-  override function noteMath(data:NoteData, strumLine:Strumline, ?isHoldNote = false, ?isArrowPath:Bool = false):Void
+  override function noteMath(data:NoteData, strumLine:Strumline):Void
   {
     data.z -= strumResult[data.direction];
     data.z += daMath(data);
@@ -161,7 +161,7 @@ class AsymptoteAngleXMod extends AsymptoteModBase
     strumsMod = true;
   }
 
-  override function noteMath(data:NoteData, strumLine:Strumline, ?isHoldNote = false, ?isArrowPath:Bool = false):Void
+  override function noteMath(data:NoteData, strumLine:Strumline):Void
   {
     data.angleX += daMath(data);
   }
@@ -185,7 +185,7 @@ class AsymptoteAngleYMod extends AsymptoteModBase
     strumsMod = true;
   }
 
-  override function noteMath(data:NoteData, strumLine:Strumline, ?isHoldNote = false, ?isArrowPath:Bool = false):Void
+  override function noteMath(data:NoteData, strumLine:Strumline):Void
   {
     data.angleY += daMath(data);
   }
@@ -209,7 +209,7 @@ class AsymptoteAngleZMod extends AsymptoteModBase
     strumsMod = true;
   }
 
-  override function noteMath(data:NoteData, strumLine:Strumline, ?isHoldNote = false, ?isArrowPath:Bool = false):Void
+  override function noteMath(data:NoteData, strumLine:Strumline):Void
   {
     data.angleZ -= strumResult[data.direction];
     data.angleZ += daMath(data);
@@ -242,7 +242,7 @@ class AsymptoteScaleMod extends AsymptoteModBase
     strumsMod = true;
   }
 
-  override function noteMath(data:NoteData, strumLine:Strumline, ?isHoldNote = false, ?isArrowPath:Bool = false):Void
+  override function noteMath(data:NoteData, strumLine:Strumline):Void
   {
     strumMath(data, strumLine);
   }
@@ -269,7 +269,7 @@ class AsymptoteScaleXMod extends AsymptoteModBase
     displayName = "AsymptoteScaleX";
   }
 
-  override function noteMath(data:NoteData, strumLine:Strumline, ?isHoldNote = false, ?isArrowPath:Bool = false):Void
+  override function noteMath(data:NoteData, strumLine:Strumline):Void
   {
     data.scaleX += daMath(data);
   }
@@ -293,7 +293,7 @@ class AsymptoteScaleYMod extends AsymptoteModBase
     displayName = "AsymptoteScaleY";
   }
 
-  override function noteMath(data:NoteData, strumLine:Strumline, ?isHoldNote = false, ?isArrowPath:Bool = false):Void
+  override function noteMath(data:NoteData, strumLine:Strumline):Void
   {
     data.scaleY += daMath(data);
   }
@@ -317,7 +317,7 @@ class AsymptoteSkewYMod extends AsymptoteModBase
     displayName = "AsymptoteSkewY";
   }
 
-  override function noteMath(data:NoteData, strumLine:Strumline, ?isHoldNote = false, ?isArrowPath:Bool = false):Void
+  override function noteMath(data:NoteData, strumLine:Strumline):Void
   {
     data.skewY += daMath(data);
   }
@@ -341,7 +341,7 @@ class AsymptoteSkewXMod extends AsymptoteModBase
     displayName = "AsymptoteSkewX";
   }
 
-  override function noteMath(data:NoteData, strumLine:Strumline, ?isHoldNote = false, ?isArrowPath:Bool = false):Void
+  override function noteMath(data:NoteData, strumLine:Strumline):Void
   {
     data.skewX += daMath(data);
   }

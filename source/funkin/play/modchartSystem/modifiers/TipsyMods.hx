@@ -126,7 +126,7 @@ class TipsyAngleXMod extends TipsyModBase
     strumsMod = true;
   }
 
-  override function noteMath(data:NoteData, strumLine:Strumline, ?isHoldNote = false, ?isArrowPath:Bool = false):Void
+  override function noteMath(data:NoteData, strumLine:Strumline):Void
   {
     strumMath(data, strumLine);
   }
@@ -152,7 +152,7 @@ class TipsyAngleYMod extends TipsyModBase
     strumsMod = true;
   }
 
-  override function noteMath(data:NoteData, strumLine:Strumline, ?isHoldNote = false, ?isArrowPath:Bool = false):Void
+  override function noteMath(data:NoteData, strumLine:Strumline):Void
   {
     strumMath(data, strumLine);
   }
@@ -177,7 +177,7 @@ class TipsyScaleMod extends TipsyModBase
     displayName = "TipsyScale";
   }
 
-  override function noteMath(data:NoteData, strumLine:Strumline, ?isHoldNote = false, ?isArrowPath:Bool = false):Void
+  override function noteMath(data:NoteData, strumLine:Strumline):Void
   {
     strumMath(data, strumLine);
   }
@@ -205,7 +205,7 @@ class TipsyScaleXMod extends TipsyModBase
     displayName = "TipsyScaleX";
   }
 
-  override function noteMath(data:NoteData, strumLine:Strumline, ?isHoldNote = false, ?isArrowPath:Bool = false):Void
+  override function noteMath(data:NoteData, strumLine:Strumline):Void
   {
     strumMath(data, strumLine);
   }
@@ -231,7 +231,7 @@ class TipsyScaleYMod extends TipsyModBase
     displayName = "TipsyScaleY";
   }
 
-  override function noteMath(data:NoteData, strumLine:Strumline, ?isHoldNote = false, ?isArrowPath:Bool = false):Void
+  override function noteMath(data:NoteData, strumLine:Strumline):Void
   {
     strumMath(data, strumLine);
   }
@@ -258,7 +258,7 @@ class TipsySkewXMod extends TipsyModBase
     displayName = "TipsySkewX";
   }
 
-  override function noteMath(data:NoteData, strumLine:Strumline, ?isHoldNote = false, ?isArrowPath:Bool = false):Void
+  override function noteMath(data:NoteData, strumLine:Strumline):Void
   {
     strumMath(data, strumLine);
   }
@@ -284,7 +284,7 @@ class TipsySkewYMod extends TipsyModBase
     displayName = "TipsySkewY";
   }
 
-  override function noteMath(data:NoteData, strumLine:Strumline, ?isHoldNote = false, ?isArrowPath:Bool = false):Void
+  override function noteMath(data:NoteData, strumLine:Strumline):Void
   {
     strumMath(data, strumLine);
   }
@@ -373,7 +373,7 @@ class TanTipsyAngleXMod extends TipsyModBase
     displayName = "TanTipsyAngleX";
   }
 
-  override function noteMath(data:NoteData, strumLine:Strumline, ?isHoldNote = false, ?isArrowPath:Bool = false):Void
+  override function noteMath(data:NoteData, strumLine:Strumline):Void
   {
     strumMath(data, strumLine);
   }
@@ -399,7 +399,7 @@ class TanTipsyAngleYMod extends TipsyModBase
     displayName = "TanTipsyAngleY";
   }
 
-  override function noteMath(data:NoteData, strumLine:Strumline, ?isHoldNote = false, ?isArrowPath:Bool = false):Void
+  override function noteMath(data:NoteData, strumLine:Strumline):Void
   {
     strumMath(data, strumLine);
   }
@@ -424,7 +424,7 @@ class TanTipsyScaleMod extends TipsyModBase
     displayName = "TanTipsyScale";
   }
 
-  override function noteMath(data:NoteData, strumLine:Strumline, ?isHoldNote = false, ?isArrowPath:Bool = false):Void
+  override function noteMath(data:NoteData, strumLine:Strumline):Void
   {
     strumMath(data, strumLine);
   }
@@ -452,7 +452,7 @@ class TanTipsyScaleXMod extends TipsyModBase
     displayName = "TanTipsyScaleX";
   }
 
-  override function noteMath(data:NoteData, strumLine:Strumline, ?isHoldNote = false, ?isArrowPath:Bool = false):Void
+  override function noteMath(data:NoteData, strumLine:Strumline):Void
   {
     strumMath(data, strumLine);
   }
@@ -478,7 +478,7 @@ class TanTipsyScaleYMod extends TipsyModBase
     displayName = "TanTipsyScaleX";
   }
 
-  override function noteMath(data:NoteData, strumLine:Strumline, ?isHoldNote = false, ?isArrowPath:Bool = false):Void
+  override function noteMath(data:NoteData, strumLine:Strumline):Void
   {
     strumMath(data, strumLine);
   }
@@ -504,7 +504,7 @@ class TanTipsySkewXMod extends TipsyModBase
     displayName = "TanTipsySkewX";
   }
 
-  override function noteMath(data:NoteData, strumLine:Strumline, ?isHoldNote = false, ?isArrowPath:Bool = false):Void
+  override function noteMath(data:NoteData, strumLine:Strumline):Void
   {
     strumMath(data, strumLine);
   }
@@ -529,7 +529,7 @@ class TanTipsySkewYMod extends TipsyModBase
     displayName = "TanTipsySkewY";
   }
 
-  override function noteMath(data:NoteData, strumLine:Strumline, ?isHoldNote = false, ?isArrowPath:Bool = false):Void
+  override function noteMath(data:NoteData, strumLine:Strumline):Void
   {
     strumMath(data, strumLine);
   }

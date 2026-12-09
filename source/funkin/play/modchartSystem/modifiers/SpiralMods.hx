@@ -87,7 +87,7 @@ class SpiralXMod extends SpiralModBase
     displayName = (isCos ? "Cos" : "") + "SpiralX";
   }
 
-  override function noteMath(data:NoteData, strumLine:Strumline, ?isHoldNote = false, ?isArrowPath:Bool = false):Void
+  override function noteMath(data:NoteData, strumLine:Strumline):Void
   {
     if (currentValue == 0) return;
     data.x += spiralMath((useUnscaledCurpos ? data.curPos_unscaled : data.curPos));
@@ -102,7 +102,7 @@ class SpiralYMod extends SpiralModBase
     displayName = (isCos ? "Cos" : "") + "SpiralY";
   }
 
-  override function noteMath(data:NoteData, strumLine:Strumline, ?isHoldNote = false, ?isArrowPath:Bool = false):Void
+  override function noteMath(data:NoteData, strumLine:Strumline):Void
   {
     if (currentValue == 0) return;
     data.y -= spiralMath((useUnscaledCurpos ? data.curPos_unscaled : data.curPos) * (Preferences.downscroll ? -1 : 1));
@@ -117,7 +117,7 @@ class SpiralZMod extends SpiralModBase
     displayName = (isCos ? "Cos" : "") + "SpiralZ";
   }
 
-  override function noteMath(data:NoteData, strumLine:Strumline, ?isHoldNote = false, ?isArrowPath:Bool = false):Void
+  override function noteMath(data:NoteData, strumLine:Strumline):Void
   {
     if (currentValue == 0) return;
     data.z += spiralMath((useUnscaledCurpos ? data.curPos_unscaled : data.curPos));
@@ -135,7 +135,7 @@ class SpiralAngleZMod extends SpiralModBase
     displayName = (isCos ? "Cos" : "") + "SpiralAngle";
   }
 
-  override function noteMath(data:NoteData, strumLine:Strumline, ?isHoldNote = false, ?isArrowPath:Bool = false):Void
+  override function noteMath(data:NoteData, strumLine:Strumline):Void
   {
     if (currentValue == 0 || data.inOrientPass) return;
     data.angleZ += spiralMath((useUnscaledCurpos ? data.curPos_unscaled : data.curPos));
@@ -153,7 +153,7 @@ class SpiralAngleYMod extends SpiralModBase
     displayName = (isCos ? "Cos" : "") + "SpiralAngleY";
   }
 
-  override function noteMath(data:NoteData, strumLine:Strumline, ?isHoldNote = false, ?isArrowPath:Bool = false):Void
+  override function noteMath(data:NoteData, strumLine:Strumline):Void
   {
     if (currentValue == 0 || data.inOrientPass) return;
     data.angleY += spiralMath((useUnscaledCurpos ? data.curPos_unscaled : data.curPos));
@@ -170,7 +170,7 @@ class SpiralAngleXMod extends SpiralModBase
     displayName = (isCos ? "Cos" : "") + "SpiralAngleX";
   }
 
-  override function noteMath(data:NoteData, strumLine:Strumline, ?isHoldNote = false, ?isArrowPath:Bool = false):Void
+  override function noteMath(data:NoteData, strumLine:Strumline):Void
   {
     if (currentValue == 0 || data.inOrientPass) return;
     data.angleX += spiralMath((useUnscaledCurpos ? data.curPos_unscaled : data.curPos));
@@ -187,7 +187,7 @@ class SpiralSkewXMod extends SpiralModBase
     displayName = (isCos ? "Cos" : "") + "SpiralSkewX";
   }
 
-  override function noteMath(data:NoteData, strumLine:Strumline, ?isHoldNote = false, ?isArrowPath:Bool = false):Void
+  override function noteMath(data:NoteData, strumLine:Strumline):Void
   {
     if (currentValue == 0 || data.inOrientPass) return;
     data.skewX += spiralMath((useUnscaledCurpos ? data.curPos_unscaled : data.curPos));
@@ -204,7 +204,7 @@ class SpiralSkewYMod extends SpiralModBase
     displayName = (isCos ? "Cos" : "") + "SpiralSkewY";
   }
 
-  override function noteMath(data:NoteData, strumLine:Strumline, ?isHoldNote = false, ?isArrowPath:Bool = false):Void
+  override function noteMath(data:NoteData, strumLine:Strumline):Void
   {
     if (currentValue == 0 || data.inOrientPass) return;
     data.skewY += spiralMath((useUnscaledCurpos ? data.curPos_unscaled : data.curPos));
@@ -220,7 +220,7 @@ class SpiralScaleMod extends SpiralModBase
     displayName = (isCos ? "Cos" : "") + "SpiralScale";
   }
 
-  override function noteMath(data:NoteData, strumLine:Strumline, ?isHoldNote = false, ?isArrowPath:Bool = false):Void
+  override function noteMath(data:NoteData, strumLine:Strumline):Void
   {
     if (currentValue == 0 || data.inOrientPass) return;
     final modMathResult:Float = spiralMath((useUnscaledCurpos ? data.curPos_unscaled : data.curPos)) * 0.01;
@@ -239,7 +239,7 @@ class SpiralScaleXMod extends SpiralModBase
     displayName = (isCos ? "Cos" : "") + "SpiralScaleX";
   }
 
-  override function noteMath(data:NoteData, strumLine:Strumline, ?isHoldNote = false, ?isArrowPath:Bool = false):Void
+  override function noteMath(data:NoteData, strumLine:Strumline):Void
   {
     if (currentValue == 0 || data.inOrientPass) return;
     final modMathResult:Float = spiralMath((useUnscaledCurpos ? data.curPos_unscaled : data.curPos)) * 0.01;
@@ -256,7 +256,7 @@ class SpiralScaleYMod extends SpiralModBase
     displayName = (isCos ? "Cos" : "") + "SpiralScaleY";
   }
 
-  override function noteMath(data:NoteData, strumLine:Strumline, ?isHoldNote = false, ?isArrowPath:Bool = false):Void
+  override function noteMath(data:NoteData, strumLine:Strumline):Void
   {
     if (currentValue == 0 || data.inOrientPass) return;
     final modMathResult:Float = spiralMath((useUnscaledCurpos ? data.curPos_unscaled : data.curPos)) * 0.01;

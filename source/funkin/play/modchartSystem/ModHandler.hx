@@ -501,11 +501,11 @@ class ModHandler
           switch (type)
           {
             case "note":
-              m.noteMath(fakeNote, this.strum, false);
+              m.noteMath(fakeNote, this.strum);
             case "hold":
-              m.noteMath(fakeNote, this.strum, true);
+              m.noteMath(fakeNote, this.strum);
             case "arrowpath":
-              m.noteMath(fakeNote, this.strum, true, true);
+              m.noteMath(fakeNote, this.strum);
             case "strum":
               fakeNote.x = 50; // TEMP
               // m.strumMath(fakeNote, lane, this.strum);
@@ -732,7 +732,7 @@ class ModHandler
 
     for (mod in (isArrowpath ? mods_arrowpath : mods_notes))
     {
-      mod.noteMath(fakeNote, strumLine, hold, isArrowpath);
+      mod.noteMath(fakeNote, strumLine);
     }
     susFakeNote.applyNoteData(fakeNote);
 
@@ -1018,7 +1018,7 @@ class ModHandler
         {
           if (mod.skipIfBaseValue && mod.currentValue == mod.defaultBaseValue) continue;
           if (mod.targetLane != -1 && note.noteModData.direction != mod.targetLane) continue;
-          mod.noteMath(note.noteModData, strum, false);
+          mod.noteMath(note.noteModData, strum);
         }
       }
       note.noteModData.strumPosOffsetThingy.x = note.noteModData.strumPosWasHere.x - note.noteModData.x;

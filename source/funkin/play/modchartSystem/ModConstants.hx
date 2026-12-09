@@ -361,12 +361,14 @@ class ModConstants
     modName = StringTools.replace(modName, "coverscalecopy", "holdcoverscalecopy");
 
     // Scale
+    modName = StringTools.replace(modName, "scalepaths", "scalepath");
     modName = StringTools.replace(modName, "scaleholds", "scalehold");
     modName = StringTools.replace(modName, "scalestrums", "scalestrum");
     modName = StringTools.replace(modName, "scalenotes", "scalenote");
 
     modName = StringTools.replace(modName, "small", "tiny");
     modName = StringTools.replace(modName, "tinyholds", "tinyhold");
+    modName = StringTools.replace(modName, "tinypaths", "tinypath");
 
     // Sawtooth
     modName = StringTools.replace(modName, "sawtooth", "saw");
@@ -1493,6 +1495,11 @@ class ModConstants
         newMod = new TinyYModifier(tag);
       case "tinyz":
         newMod = new TinyZModifier(tag);
+
+      case "tinypath":
+        newMod = new TinyPathsModifier(tag);
+      case "scalepath":
+        newMod = new ScalePathsModifier(tag);
 
       // confusion mods
       case "confusion":

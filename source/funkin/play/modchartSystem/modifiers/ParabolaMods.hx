@@ -42,7 +42,7 @@ class ParabolaXMod extends ParabolaModBase
     displayName = "ParabolaX";
   }
 
-  override function noteMath(data:NoteData, strumLine:Strumline, ?isHoldNote = false, ?isArrowPath:Bool = false):Void
+  override function noteMath(data:NoteData, strumLine:Strumline):Void
   {
     if (currentValue == 0 || data.noteType == "receptor") return;
     data.x -= strumResult[data.direction];
@@ -71,7 +71,7 @@ class ParabolaYMod extends ParabolaModBase
     displayName = "ParabolaY";
   }
 
-  override function noteMath(data:NoteData, strumLine:Strumline, ?isHoldNote = false, ?isArrowPath:Bool = false):Void
+  override function noteMath(data:NoteData, strumLine:Strumline):Void
   {
     if (currentValue == 0 || data.noteType == "receptor") return;
     data.y -= strumResult[data.direction];
@@ -100,7 +100,7 @@ class ParabolaZMod extends ParabolaModBase
     displayName = "ParabolaZ";
   }
 
-  override function noteMath(data:NoteData, strumLine:Strumline, ?isHoldNote = false, ?isArrowPath:Bool = false):Void
+  override function noteMath(data:NoteData, strumLine:Strumline):Void
   {
     if (currentValue == 0 || data.noteType == "receptor") return;
     data.z -= strumResult[data.direction];
@@ -135,7 +135,7 @@ class ParabolaAngleZMod extends ParabolaModBase
     displayName = "ParabolaAngle";
   }
 
-  override function noteMath(data:NoteData, strumLine:Strumline, ?isHoldNote = false, ?isArrowPath:Bool = false):Void
+  override function noteMath(data:NoteData, strumLine:Strumline):Void
   {
     if (currentValue == 0 || data.noteType == "receptor" || data.inOrientPass) return;
     data.angleZ -= strumResult[data.direction];
@@ -170,7 +170,7 @@ class ParabolaAngleYMod extends ParabolaModBase
     invertForDad = true;
   }
 
-  override function noteMath(data:NoteData, strumLine:Strumline, ?isHoldNote = false, ?isArrowPath:Bool = false):Void
+  override function noteMath(data:NoteData, strumLine:Strumline):Void
   {
     if (currentValue == 0 || data.noteType == "receptor" || data.inOrientPass) return;
     data.angleY += daMath(useUnscaledCurpos ? data.curPos_unscaled : data.curPos);
@@ -203,7 +203,7 @@ class ParabolaAngleXMod extends ParabolaModBase
     displayName = "ParabolaAngleX";
   }
 
-  override function noteMath(data:NoteData, strumLine:Strumline, ?isHoldNote = false, ?isArrowPath:Bool = false):Void
+  override function noteMath(data:NoteData, strumLine:Strumline):Void
   {
     if (currentValue == 0 || data.noteType == "receptor" || data.inOrientPass) return;
     data.angleX += daMath(useUnscaledCurpos ? data.curPos_unscaled : data.curPos);
@@ -237,7 +237,7 @@ class ParabolaSkewXMod extends ParabolaModBase
     displayName = "ParabolaSkewX";
   }
 
-  override function noteMath(data:NoteData, strumLine:Strumline, ?isHoldNote = false, ?isArrowPath:Bool = false):Void
+  override function noteMath(data:NoteData, strumLine:Strumline):Void
   {
     if (currentValue == 0 || data.noteType == "receptor" || data.inOrientPass) return;
     data.skewX += daMath(useUnscaledCurpos ? data.curPos_unscaled : data.curPos);
@@ -271,7 +271,7 @@ class ParabolaSkewYMod extends ParabolaModBase
     displayName = "ParabolaSkewY";
   }
 
-  override function noteMath(data:NoteData, strumLine:Strumline, ?isHoldNote = false, ?isArrowPath:Bool = false):Void
+  override function noteMath(data:NoteData, strumLine:Strumline):Void
   {
     if (currentValue == 0 || data.noteType == "receptor" || data.inOrientPass) return;
     data.skewY += daMath(useUnscaledCurpos ? data.curPos_unscaled : data.curPos);
@@ -304,7 +304,7 @@ class ParabolaScaleXMod extends ParabolaModBase
     displayName = "ParabolaScaleX";
   }
 
-  override function noteMath(data:NoteData, strumLine:Strumline, ?isHoldNote = false, ?isArrowPath:Bool = false):Void
+  override function noteMath(data:NoteData, strumLine:Strumline):Void
   {
     if (currentValue == 0 || data.noteType == "receptor" || data.inOrientPass) return;
     data.scaleX += daMath(useUnscaledCurpos ? data.curPos_unscaled : data.curPos);
@@ -337,7 +337,7 @@ class ParabolaScaleYMod extends ParabolaModBase
     displayName = "ParabolaScaleY";
   }
 
-  override function noteMath(data:NoteData, strumLine:Strumline, ?isHoldNote = false, ?isArrowPath:Bool = false):Void
+  override function noteMath(data:NoteData, strumLine:Strumline):Void
   {
     if (currentValue == 0 || data.noteType == "receptor" || data.inOrientPass) return;
     data.scaleY += daMath(useUnscaledCurpos ? data.curPos_unscaled : data.curPos);
@@ -370,7 +370,7 @@ class ParabolaScaleMod extends ParabolaModBase
     displayName = "ParabolaScale";
   }
 
-  override function noteMath(data:NoteData, strumLine:Strumline, ?isHoldNote = false, ?isArrowPath:Bool = false):Void
+  override function noteMath(data:NoteData, strumLine:Strumline):Void
   {
     if (currentValue == 0 || data.noteType == "receptor" || data.inOrientPass) return;
     final s:Float = daMath(useUnscaledCurpos ? data.curPos_unscaled : data.curPos);

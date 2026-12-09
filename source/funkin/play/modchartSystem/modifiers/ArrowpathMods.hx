@@ -26,9 +26,9 @@ class ArrowpathMod extends Modifier
     whichStrum.strumExtraModData.arrowPathAlpha = currentValue;
   }
 
-  override function noteMath(data:NoteData, strumLine:Strumline, ?isHoldNote = false, ?isArrowPath:Bool = false):Void
+  override function noteMath(data:NoteData, strumLine:Strumline):Void
   {
-    if (isArrowPath) data.alpha += currentValue;
+    if (data.noteType == "path") data.alpha += currentValue;
   }
 }
 
@@ -43,7 +43,7 @@ class SpiralPathsMod extends Modifier
     displayName = "SpiralPaths";
   }
 
-  override function noteMath(data:NoteData, strumLine:Strumline, ?isHoldNote = false, ?isArrowPath:Bool = false):Void
+  override function noteMath(data:NoteData, strumLine:Strumline):Void
   {
     data.holdType = currentValue;
   }
@@ -77,13 +77,13 @@ class ArrowpathWidthMod extends Modifier
     displayName = "PathWidth";
   }
 
-  override function noteMath(data:NoteData, strumLine:Strumline, ?isHoldNote = false, ?isArrowPath:Bool = false):Void
+  override function noteMath(data:NoteData, strumLine:Strumline):Void
   {
-    if (!isArrowPath) return;
-    final scaleX:Float = currentValue * 0.25; // make it 0.25 smaller then a regular hold
-    data.scaleX = scaleX;
-    data.scaleY = scaleX; // ?
-    data.scaleZ = scaleX;
+    if (data.noteType != "path") return;
+    final scale:Float = currentValue * 0.25; // make it 0.25 smaller then a regular hold
+    data.scaleX = scale;
+    data.scaleY = scale;
+    data.scaleZ = scale;
   }
 }
 
@@ -98,9 +98,9 @@ class ArrowpathRedMod extends Modifier
     displayName = "PathRed";
   }
 
-  override function noteMath(data:NoteData, strumLine:Strumline, ?isHoldNote = false, ?isArrowPath:Bool = false):Void
+  override function noteMath(data:NoteData, strumLine:Strumline):Void
   {
-    if (isArrowPath)
+    if (data.noteType == "path")
     {
       data.red = currentValue;
     }
@@ -118,9 +118,9 @@ class ArrowpathGreenMod extends Modifier
     utility = true;
   }
 
-  override function noteMath(data:NoteData, strumLine:Strumline, ?isHoldNote = false, ?isArrowPath:Bool = false):Void
+  override function noteMath(data:NoteData, strumLine:Strumline):Void
   {
-    if (isArrowPath)
+    if (data.noteType == "path")
     {
       data.green = currentValue;
     }
@@ -138,9 +138,9 @@ class ArrowpathBlueMod extends Modifier
     utility = true;
   }
 
-  override function noteMath(data:NoteData, strumLine:Strumline, ?isHoldNote = false, ?isArrowPath:Bool = false):Void
+  override function noteMath(data:NoteData, strumLine:Strumline):Void
   {
-    if (isArrowPath)
+    if (data.noteType == "path")
     {
       data.blue = currentValue;
     }
@@ -195,7 +195,7 @@ class ArrowpathStraightHoldMod extends Modifier
     displayName = "StraightPaths";
   }
 
-  override function noteMath(data:NoteData, strumLine:Strumline, ?isHoldNote = false, ?isArrowPath:Bool = false):Void
+  override function noteMath(data:NoteData, strumLine:Strumline):Void
   {
     data.straightHolds += currentValue;
   }
@@ -213,7 +213,7 @@ class ArrowpathGrainMod extends Modifier
     utility = true;
   }
 
-  override function noteMath(data:NoteData, strumLine:Strumline, ?isHoldNote = false, ?isArrowPath:Bool = false):Void
+  override function noteMath(data:NoteData, strumLine:Strumline):Void
   {
     data.holdGrain = currentValue;
   }

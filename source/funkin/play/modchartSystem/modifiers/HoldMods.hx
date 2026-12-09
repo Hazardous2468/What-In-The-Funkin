@@ -18,7 +18,7 @@ class Old3DHoldsMod extends Modifier
     displayName = "Old 3D holds";
   }
 
-  override function noteMath(data:NoteData, strumLine:Strumline, ?isHoldNote = false, ?isArrowPath:Bool = false):Void
+  override function noteMath(data:NoteData, strumLine:Strumline):Void
   {
     data.old3Dholds = (currentValue > 0.5 ? true : false);
   }
@@ -35,7 +35,7 @@ class HoldTypeMod extends Modifier
     displayName = "HoldType";
   }
 
-  override function noteMath(data:NoteData, strumLine:Strumline, ?isHoldNote = false, ?isArrowPath:Bool = false):Void
+  override function noteMath(data:NoteData, strumLine:Strumline):Void
   {
     data.holdType = currentValue;
   }
@@ -53,7 +53,7 @@ class HoldGrainMod extends Modifier
     displayName = "HoldGrain";
   }
 
-  override function noteMath(data:NoteData, strumLine:Strumline, ?isHoldNote = false, ?isArrowPath:Bool = false):Void
+  override function noteMath(data:NoteData, strumLine:Strumline):Void
   {
     data.holdGrain = currentValue;
   }
@@ -69,7 +69,7 @@ class LongHoldsMod extends Modifier
     displayName = "LongHolds";
   }
 
-  override function noteMath(data:NoteData, strumLine:Strumline, ?isHoldNote = false, ?isArrowPath:Bool = false):Void
+  override function noteMath(data:NoteData, strumLine:Strumline):Void
   {
     data.longHolds += currentValue;
   }
@@ -85,7 +85,7 @@ class StraightHoldsMod extends Modifier
     displayName = "StraightHolds";
   }
 
-  override function noteMath(data:NoteData, strumLine:Strumline, ?isHoldNote = false, ?isArrowPath:Bool = false):Void
+  override function noteMath(data:NoteData, strumLine:Strumline):Void
   {
     data.straightHolds += currentValue;
   }

@@ -78,7 +78,7 @@ class DrunkXMod extends DrunkModBase
     displayName = "Drunk";
   }
 
-  override function noteMath(data:NoteData, strumLine:Strumline, ?isHoldNote = false, ?isArrowPath:Bool = false):Void
+  override function noteMath(data:NoteData, strumLine:Strumline):Void
   {
     if (currentValue == 0 || data.noteType == "receptor") return; // skip math if mod is 0
     data.x -= strumResult[data.direction]; // undo the strum  movement.
@@ -107,7 +107,7 @@ class DrunkYMod extends DrunkModBase
     displayName = "DrunkY";
   }
 
-  override function noteMath(data:NoteData, strumLine:Strumline, ?isHoldNote = false, ?isArrowPath:Bool = false):Void
+  override function noteMath(data:NoteData, strumLine:Strumline):Void
   {
     if (currentValue == 0 || data.noteType == "receptor") return; // skip math if mod is 0
     data.y -= strumResult[data.direction]; // undo the strum  movement.
@@ -136,7 +136,7 @@ class DrunkZMod extends DrunkModBase
     displayName = "DrunkZ";
   }
 
-  override function noteMath(data:NoteData, strumLine:Strumline, ?isHoldNote = false, ?isArrowPath:Bool = false):Void
+  override function noteMath(data:NoteData, strumLine:Strumline):Void
   {
     if (currentValue == 0 || data.noteType == "receptor") return; // skip math if mod is 0
     data.z -= strumResult[data.direction]; // undo the strum  movement.
@@ -166,7 +166,7 @@ class DrunkAngleMod extends DrunkModBase
     displayName = "DrunkAngle";
   }
 
-  override function noteMath(data:NoteData, strumLine:Strumline, ?isHoldNote = false, ?isArrowPath:Bool = false):Void
+  override function noteMath(data:NoteData, strumLine:Strumline):Void
   {
     if (currentValue == 0 || data.noteType == "receptor" || data.inOrientPass) return; // skip math if mod is 0
     data.angleZ -= strumResult[data.direction]; // undo the strum  movement.
@@ -196,7 +196,7 @@ class DrunkAngleYMod extends DrunkModBase
     displayName = "DrunkAngleY";
   }
 
-  override function noteMath(data:NoteData, strumLine:Strumline, ?isHoldNote = false, ?isArrowPath:Bool = false):Void
+  override function noteMath(data:NoteData, strumLine:Strumline):Void
   {
     if (currentValue == 0 || data.noteType == "receptor" || data.inOrientPass) return; // skip math if mod is 0
     data.angleY += drunkMath(data.direction, data.curPos); // re apply but now with notePos
@@ -224,7 +224,7 @@ class DrunkAngleXMod extends DrunkModBase
     displayName = "DrunkAngleX";
   }
 
-  override function noteMath(data:NoteData, strumLine:Strumline, ?isHoldNote = false, ?isArrowPath:Bool = false):Void
+  override function noteMath(data:NoteData, strumLine:Strumline):Void
   {
     if (currentValue == 0 || data.noteType == "receptor" || data.inOrientPass) return; // skip math if mod is 0
     data.angleX += drunkMath(data.direction, data.curPos); // re apply but now with notePos
@@ -252,7 +252,7 @@ class DrunkScaleMod extends DrunkModBase
     displayName = "DrunkScale";
   }
 
-  override function noteMath(data:NoteData, strumLine:Strumline, ?isHoldNote = false, ?isArrowPath:Bool = false):Void
+  override function noteMath(data:NoteData, strumLine:Strumline):Void
   {
     if (currentValue == 0 || data.noteType == "receptor" || data.inOrientPass) return; // skip math if mod is 0
     strumMath(data, strumLine);
@@ -276,7 +276,7 @@ class DrunkScaleXMod extends DrunkModBase
     displayName = "DrunkScaleX";
   }
 
-  override function noteMath(data:NoteData, strumLine:Strumline, ?isHoldNote = false, ?isArrowPath:Bool = false):Void
+  override function noteMath(data:NoteData, strumLine:Strumline):Void
   {
     if (currentValue == 0 || data.noteType == "receptor" || data.inOrientPass) return; // skip math if mod is 0
     strumMath(data, strumLine);
@@ -297,7 +297,7 @@ class DrunkScaleYMod extends DrunkModBase
     displayName = "DrunkScaleY";
   }
 
-  override function noteMath(data:NoteData, strumLine:Strumline, ?isHoldNote = false, ?isArrowPath:Bool = false):Void
+  override function noteMath(data:NoteData, strumLine:Strumline):Void
   {
     if (currentValue == 0 || data.noteType == "receptor" || data.inOrientPass) return; // skip math if mod is 0
     strumMath(data, strumLine);
@@ -319,7 +319,7 @@ class DrunkSkewXMod extends DrunkModBase
     displayName = "DrunkSkewX";
   }
 
-  override function noteMath(data:NoteData, strumLine:Strumline, ?isHoldNote = false, ?isArrowPath:Bool = false):Void
+  override function noteMath(data:NoteData, strumLine:Strumline):Void
   {
     if (currentValue == 0 || data.noteType == "receptor" || data.inOrientPass) return; // skip math if mod is 0
     strumMath(data, strumLine);
@@ -341,7 +341,7 @@ class DrunkSkewYMod extends DrunkModBase
     displayName = "DrunkSkewY";
   }
 
-  override function noteMath(data:NoteData, strumLine:Strumline, ?isHoldNote = false, ?isArrowPath:Bool = false):Void
+  override function noteMath(data:NoteData, strumLine:Strumline):Void
   {
     if (currentValue == 0 || data.noteType == "receptor" || data.inOrientPass) return; // skip math if mod is 0
     strumMath(data, strumLine);
@@ -380,7 +380,7 @@ class TanDrunkXMod extends DrunkModBase
     displayName = "TanDrunk";
   }
 
-  override function noteMath(data:NoteData, strumLine:Strumline, ?isHoldNote = false, ?isArrowPath:Bool = false):Void
+  override function noteMath(data:NoteData, strumLine:Strumline):Void
   {
     if (currentValue == 0 || data.noteType == "receptor") return; // skip math if mod is 0
     data.x -= strumResult[data.direction]; // undo the strum  movement.
@@ -409,7 +409,7 @@ class TanDrunkYMod extends DrunkModBase
     displayName = "TanDrunkY";
   }
 
-  override function noteMath(data:NoteData, strumLine:Strumline, ?isHoldNote = false, ?isArrowPath:Bool = false):Void
+  override function noteMath(data:NoteData, strumLine:Strumline):Void
   {
     if (currentValue == 0 || data.noteType == "receptor") return; // skip math if mod is 0
     data.y -= strumResult[data.direction]; // undo the strum  movement.
@@ -438,7 +438,7 @@ class TanDrunkZMod extends DrunkModBase
     displayName = "TanDrunkZ";
   }
 
-  override function noteMath(data:NoteData, strumLine:Strumline, ?isHoldNote = false, ?isArrowPath:Bool = false):Void
+  override function noteMath(data:NoteData, strumLine:Strumline):Void
   {
     if (currentValue == 0 || data.noteType == "receptor") return; // skip math if mod is 0
     data.z -= strumResult[data.direction]; // undo the strum  movement.
@@ -468,7 +468,7 @@ class TanDrunkAngleMod extends DrunkModBase
     displayName = "TanDrunkAngle";
   }
 
-  override function noteMath(data:NoteData, strumLine:Strumline, ?isHoldNote = false, ?isArrowPath:Bool = false):Void
+  override function noteMath(data:NoteData, strumLine:Strumline):Void
   {
     if (currentValue == 0 || data.noteType == "receptor" || data.inOrientPass) return; // skip math if mod is 0
     data.angleZ -= strumResult[data.direction]; // undo the strum  movement.
@@ -498,7 +498,7 @@ class TanDrunkAngleXMod extends DrunkModBase
     displayName = "TanDrunkAngleX";
   }
 
-  override function noteMath(data:NoteData, strumLine:Strumline, ?isHoldNote = false, ?isArrowPath:Bool = false):Void
+  override function noteMath(data:NoteData, strumLine:Strumline):Void
   {
     if (currentValue == 0 || data.noteType == "receptor" || data.inOrientPass) return; // skip math if mod is 0
     data.angleX += tanDrunkMath(data.direction, data.curPos); // re apply but now with notePos
@@ -527,7 +527,7 @@ class TanDrunkAngleYMod extends DrunkModBase
     displayName = "TanDrunkAngleY";
   }
 
-  override function noteMath(data:NoteData, strumLine:Strumline, ?isHoldNote = false, ?isArrowPath:Bool = false):Void
+  override function noteMath(data:NoteData, strumLine:Strumline):Void
   {
     if (currentValue == 0 || data.noteType == "receptor" || data.inOrientPass) return; // skip math if mod is 0
     data.angleY += tanDrunkMath(data.direction, data.curPos); // re apply but now with notePos
@@ -555,7 +555,7 @@ class TanDrunkScaleMod extends DrunkModBase
     displayName = "TanDrunkScale";
   }
 
-  override function noteMath(data:NoteData, strumLine:Strumline, ?isHoldNote = false, ?isArrowPath:Bool = false):Void
+  override function noteMath(data:NoteData, strumLine:Strumline):Void
   {
     if (currentValue == 0 || data.noteType == "receptor" || data.inOrientPass) return; // skip math if mod is 0
     final s:Float = tanDrunkMath(data.direction, data.curPos);
@@ -589,7 +589,7 @@ class TanDrunkScaleYMod extends DrunkModBase
     displayName = "TanDrunkScaleY";
   }
 
-  override function noteMath(data:NoteData, strumLine:Strumline, ?isHoldNote = false, ?isArrowPath:Bool = false):Void
+  override function noteMath(data:NoteData, strumLine:Strumline):Void
   {
     if (currentValue == 0 || data.noteType == "receptor" || data.inOrientPass) return; // skip math if mod is 0
     data.scaleY += tanDrunkMath(data.direction, data.curPos) * 0.01;
@@ -617,7 +617,7 @@ class TanDrunkScaleXMod extends DrunkModBase
     displayName = "TanDrunkScaleX";
   }
 
-  override function noteMath(data:NoteData, strumLine:Strumline, ?isHoldNote = false, ?isArrowPath:Bool = false):Void
+  override function noteMath(data:NoteData, strumLine:Strumline):Void
   {
     if (currentValue == 0 || data.noteType == "receptor" || data.inOrientPass) return; // skip math if mod is 0
     data.scaleX += tanDrunkMath(data.direction, data.curPos) * 0.01;
@@ -645,7 +645,7 @@ class TanDrunkSkewXMod extends DrunkModBase
     displayName = "TanDrunkSkewX";
   }
 
-  override function noteMath(data:NoteData, strumLine:Strumline, ?isHoldNote = false, ?isArrowPath:Bool = false):Void
+  override function noteMath(data:NoteData, strumLine:Strumline):Void
   {
     if (currentValue == 0 || data.noteType == "receptor" || data.inOrientPass) return; // skip math if mod is 0
     data.skewX += tanDrunkMath(data.direction, data.curPos);
@@ -673,7 +673,7 @@ class TanDrunkSkewYMod extends DrunkModBase
     displayName = "TanDrunkSkewY";
   }
 
-  override function noteMath(data:NoteData, strumLine:Strumline, ?isHoldNote = false, ?isArrowPath:Bool = false):Void
+  override function noteMath(data:NoteData, strumLine:Strumline):Void
   {
     if (currentValue == 0 || data.noteType == "receptor" || data.inOrientPass) return; // skip math if mod is 0
     data.skewY += tanDrunkMath(data.direction, data.curPos);

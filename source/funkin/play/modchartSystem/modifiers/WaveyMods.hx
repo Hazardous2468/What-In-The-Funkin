@@ -160,7 +160,7 @@ class WaveyAngleXMod extends WaveyModBase
     displayName = "WaveyAngleX";
   }
 
-  override function noteMath(data:NoteData, strumLine:Strumline, ?isHoldNote = false, ?isArrowPath:Bool = false):Void
+  override function noteMath(data:NoteData, strumLine:Strumline):Void
   {
     strumMath(data, strumLine);
   }
@@ -186,7 +186,7 @@ class WaveyAngleYMod extends WaveyModBase
     displayName = "WaveyAngleY";
   }
 
-  override function noteMath(data:NoteData, strumLine:Strumline, ?isHoldNote = false, ?isArrowPath:Bool = false):Void
+  override function noteMath(data:NoteData, strumLine:Strumline):Void
   {
     strumMath(data, strumLine);
   }
@@ -211,7 +211,7 @@ class WaveyScaleMod extends WaveyModBase
     displayName = "WaveyScale";
   }
 
-  override function noteMath(data:NoteData, strumLine:Strumline, ?isHoldNote = false, ?isArrowPath:Bool = false):Void
+  override function noteMath(data:NoteData, strumLine:Strumline):Void
   {
     strumMath(data, strumLine);
   }
@@ -240,7 +240,7 @@ class WaveySkewXMod extends WaveyModBase
     displayName = "WaveySkewX";
   }
 
-  override function noteMath(data:NoteData, strumLine:Strumline, ?isHoldNote = false, ?isArrowPath:Bool = false):Void
+  override function noteMath(data:NoteData, strumLine:Strumline):Void
   {
     strumMath(data, strumLine);
   }
@@ -266,7 +266,7 @@ class WaveySkewYMod extends WaveyModBase
     displayName = "WaveySkewY";
   }
 
-  override function noteMath(data:NoteData, strumLine:Strumline, ?isHoldNote = false, ?isArrowPath:Bool = false):Void
+  override function noteMath(data:NoteData, strumLine:Strumline):Void
   {
     strumMath(data, strumLine);
   }
@@ -291,7 +291,7 @@ class WaveyScaleXMod extends WaveyModBase
     displayName = "WaveyScaleX";
   }
 
-  override function noteMath(data:NoteData, strumLine:Strumline, ?isHoldNote = false, ?isArrowPath:Bool = false):Void
+  override function noteMath(data:NoteData, strumLine:Strumline):Void
   {
     strumMath(data, strumLine);
   }
@@ -316,7 +316,7 @@ class WaveyScaleYMod extends WaveyModBase
     displayName = "WaveyScaleY";
   }
 
-  override function noteMath(data:NoteData, strumLine:Strumline, ?isHoldNote = false, ?isArrowPath:Bool = false):Void
+  override function noteMath(data:NoteData, strumLine:Strumline):Void
   {
     strumMath(data, strumLine);
   }
@@ -412,7 +412,7 @@ class TanWaveyAngleXMod extends WaveyModBase
     displayName = "TanWaveyAngleX";
   }
 
-  override function noteMath(data:NoteData, strumLine:Strumline, ?isHoldNote = false, ?isArrowPath:Bool = false):Void
+  override function noteMath(data:NoteData, strumLine:Strumline):Void
   {
     if (data.inOrientPass || currentValue == 0 || data.noteType == "receptor") return;
     data.angleX += tanWaveyMath(data.direction, data.curPos);
@@ -439,7 +439,7 @@ class TanWaveyAngleYMod extends WaveyModBase
     displayName = "TanWaveyAngleY";
   }
 
-  override function noteMath(data:NoteData, strumLine:Strumline, ?isHoldNote = false, ?isArrowPath:Bool = false):Void
+  override function noteMath(data:NoteData, strumLine:Strumline):Void
   {
     if (data.inOrientPass || currentValue == 0 || data.noteType == "receptor") return;
     data.angleY += tanWaveyMath(data.direction, data.curPos);
@@ -465,7 +465,7 @@ class TanWaveyScaleMod extends WaveyModBase
     displayName = "TanWaveyScale";
   }
 
-  override function noteMath(data:NoteData, strumLine:Strumline, ?isHoldNote = false, ?isArrowPath:Bool = false):Void
+  override function noteMath(data:NoteData, strumLine:Strumline):Void
   {
     if (data.inOrientPass || currentValue == 0 || data.noteType == "receptor") return;
     final s:Float = tanWaveyMath(data.direction, data.curPos);
@@ -497,7 +497,7 @@ class TanWaveyScaleXMod extends WaveyModBase
     displayName = "TanWaveyScaleX";
   }
 
-  override function noteMath(data:NoteData, strumLine:Strumline, ?isHoldNote = false, ?isArrowPath:Bool = false):Void
+  override function noteMath(data:NoteData, strumLine:Strumline):Void
   {
     if (data.inOrientPass || currentValue == 0 || data.noteType == "receptor") return;
     data.scaleX += tanWaveyMath(data.direction, data.curPos) * 0.01;
@@ -523,7 +523,7 @@ class TanWaveyScaleYMod extends WaveyModBase
     displayName = "TanWaveyScaleY";
   }
 
-  override function noteMath(data:NoteData, strumLine:Strumline, ?isHoldNote = false, ?isArrowPath:Bool = false):Void
+  override function noteMath(data:NoteData, strumLine:Strumline):Void
   {
     if (data.inOrientPass || currentValue == 0 || data.noteType == "receptor") return;
     data.scaleY += tanWaveyMath(data.direction, data.curPos) * 0.01;
@@ -550,7 +550,7 @@ class TanWaveySkewXMod extends WaveyModBase
     invertForDad = true;
   }
 
-  override function noteMath(data:NoteData, strumLine:Strumline, ?isHoldNote = false, ?isArrowPath:Bool = false):Void
+  override function noteMath(data:NoteData, strumLine:Strumline):Void
   {
     if (data.inOrientPass || currentValue == 0 || data.noteType == "receptor") return;
     data.skewX += tanWaveyMath(data.direction, data.curPos);
@@ -577,7 +577,7 @@ class TanWaveySkewYMod extends WaveyModBase
     invertForDad = true;
   }
 
-  override function noteMath(data:NoteData, strumLine:Strumline, ?isHoldNote = false, ?isArrowPath:Bool = false):Void
+  override function noteMath(data:NoteData, strumLine:Strumline):Void
   {
     if (data.inOrientPass || currentValue == 0 || data.noteType == "receptor") return;
     data.skewY += tanWaveyMath(data.direction, data.curPos);

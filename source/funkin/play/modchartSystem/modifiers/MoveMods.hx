@@ -296,7 +296,7 @@ class CenteredNotesMod extends Modifier
     this.skipIfBaseValue = true;
   }
 
-  override function noteMath(data:NoteData, strumLine:Strumline, ?isHoldNote = false, ?isArrowPath:Bool = false):Void
+  override function noteMath(data:NoteData, strumLine:Strumline):Void
   {
     if (currentValue == 0) return; // skip math if mod is 0
     final screenCenter:Float = (FlxG.height / 2) - (ModConstants.strumSize / 2) - Strumline.INITIAL_OFFSET;

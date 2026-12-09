@@ -48,7 +48,7 @@ class SawtoothXMod extends SawtoothModBase
     displayName = "Sawtooth";
   }
 
-  override function noteMath(data:NoteData, strumLine:Strumline, ?isHoldNote = false, ?isArrowPath:Bool = false):Void
+  override function noteMath(data:NoteData, strumLine:Strumline):Void
   {
     if (currentValue == 0 || data.noteType == "receptor") return;
     data.x -= strumResult[data.direction];
@@ -77,7 +77,7 @@ class SawtoothYMod extends SawtoothModBase
     displayName = "SawtoothY";
   }
 
-  override function noteMath(data:NoteData, strumLine:Strumline, ?isHoldNote = false, ?isArrowPath:Bool = false):Void
+  override function noteMath(data:NoteData, strumLine:Strumline):Void
   {
     if (currentValue == 0 || data.noteType == "receptor") return;
     data.y -= strumResult[data.direction];
@@ -106,7 +106,7 @@ class SawtoothZMod extends SawtoothModBase
     displayName = "SawtoothZ";
   }
 
-  override function noteMath(data:NoteData, strumLine:Strumline, ?isHoldNote = false, ?isArrowPath:Bool = false):Void
+  override function noteMath(data:NoteData, strumLine:Strumline):Void
   {
     if (currentValue == 0 || data.noteType == "receptor") return;
     data.z -= strumResult[data.direction];
@@ -141,7 +141,7 @@ class SawtoothAngleMod extends SawtoothModBase
     invertForDad = true;
   }
 
-  override function noteMath(data:NoteData, strumLine:Strumline, ?isHoldNote = false, ?isArrowPath:Bool = false):Void
+  override function noteMath(data:NoteData, strumLine:Strumline):Void
   {
     if (currentValue == 0 || data.noteType == "receptor" || data.inOrientPass) return;
     data.angleZ -= strumResult[data.direction];
@@ -175,7 +175,7 @@ class SawtoothAngleXMod extends SawtoothModBase
     displayName = "SawtoothAngleX";
   }
 
-  override function noteMath(data:NoteData, strumLine:Strumline, ?isHoldNote = false, ?isArrowPath:Bool = false):Void
+  override function noteMath(data:NoteData, strumLine:Strumline):Void
   {
     if (currentValue == 0 || data.noteType == "receptor" || data.inOrientPass) return;
     data.angleX += FlxMath.mod(data.curPos + offset, mult) * currentValue;
@@ -209,7 +209,7 @@ class SawtoothAngleYMod extends SawtoothModBase
     displayName = "SawtoothAngleY";
   }
 
-  override function noteMath(data:NoteData, strumLine:Strumline, ?isHoldNote = false, ?isArrowPath:Bool = false):Void
+  override function noteMath(data:NoteData, strumLine:Strumline):Void
   {
     if (currentValue == 0 || data.noteType == "receptor" || data.inOrientPass) return;
     data.angleY += FlxMath.mod(data.curPos + offset, mult) * currentValue;
@@ -242,7 +242,7 @@ class SawtoothScaleMod extends SawtoothModBase
     displayName = "SawtoothScale";
   }
 
-  override function noteMath(data:NoteData, strumLine:Strumline, ?isHoldNote = false, ?isArrowPath:Bool = false):Void
+  override function noteMath(data:NoteData, strumLine:Strumline):Void
   {
     if (currentValue == 0 || data.noteType == "receptor" || data.inOrientPass) return;
     final result:Float = FlxMath.mod(data.curPos + offset, mult) * currentValue * -1 * 0.01;
@@ -280,7 +280,7 @@ class SawtoothScaleXMod extends SawtoothModBase
     displayName = "SawtoothScaleX";
   }
 
-  override function noteMath(data:NoteData, strumLine:Strumline, ?isHoldNote = false, ?isArrowPath:Bool = false):Void
+  override function noteMath(data:NoteData, strumLine:Strumline):Void
   {
     if (currentValue == 0 || data.noteType == "receptor" || data.inOrientPass) return;
     data.scaleX += FlxMath.mod(data.curPos + offset, mult) * currentValue * -1 * 0.01;
@@ -313,7 +313,7 @@ class SawtoothScaleYMod extends SawtoothModBase
     strumsMod = true;
   }
 
-  override function noteMath(data:NoteData, strumLine:Strumline, ?isHoldNote = false, ?isArrowPath:Bool = false):Void
+  override function noteMath(data:NoteData, strumLine:Strumline):Void
   {
     if (currentValue == 0 || data.noteType == "receptor" || data.inOrientPass) return;
     data.scaleY += FlxMath.mod(data.curPos + offset, mult) * currentValue * -1 * 0.01;
@@ -347,7 +347,7 @@ class SawtoothSkewXMod extends SawtoothModBase
     invertForDad = true;
   }
 
-  override function noteMath(data:NoteData, strumLine:Strumline, ?isHoldNote = false, ?isArrowPath:Bool = false):Void
+  override function noteMath(data:NoteData, strumLine:Strumline):Void
   {
     if (currentValue == 0 || data.noteType == "receptor" || data.inOrientPass) return;
     data.skewX += FlxMath.mod(data.curPos + offset, mult) * currentValue;
@@ -381,7 +381,7 @@ class SawtoothSkewYMod extends SawtoothModBase
     displayName = "SawtoothSkewY";
   }
 
-  override function noteMath(data:NoteData, strumLine:Strumline, ?isHoldNote = false, ?isArrowPath:Bool = false):Void
+  override function noteMath(data:NoteData, strumLine:Strumline):Void
   {
     if (currentValue == 0 || data.noteType == "receptor" || data.inOrientPass) return;
     var result:Float = FlxMath.mod(data.curPos + offset, mult) * currentValue * -1;

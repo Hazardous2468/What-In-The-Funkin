@@ -26,7 +26,7 @@ class PerspectiveCenterOffsetXModifier extends Modifier
     data.perspectiveOffset.x = currentValue;
   }
 
-  override function noteMath(data:NoteData, strumLine:Strumline, ?isHoldNote = false, ?isArrowPath:Bool = false):Void
+  override function noteMath(data:NoteData, strumLine:Strumline):Void
   {
     applyThing(data);
   }
@@ -57,7 +57,7 @@ class PerspectiveCenterOffsetYModifier extends Modifier
     data.perspectiveOffset.y = currentValue;
   }
 
-  override function noteMath(data:NoteData, strumLine:Strumline, ?isHoldNote = false, ?isArrowPath:Bool = false):Void
+  override function noteMath(data:NoteData, strumLine:Strumline):Void
   {
     applyThing(data);
   }
@@ -79,8 +79,9 @@ class NoteOffsetXMod extends Modifier
     this.skipIfBaseValue = true;
   }
 
-  override function noteMath(data:NoteData, strumLine:Strumline, ?isHoldNote = false, ?isArrowPath:Bool = false):Void
+  override function noteMath(data:NoteData, strumLine:Strumline):Void
   {
+    if (data.noteType == "receptor") return;
     data.x += currentValue;
   }
 }
@@ -96,8 +97,9 @@ class NoteOffsetYMod extends Modifier
     this.skipIfBaseValue = true;
   }
 
-  override function noteMath(data:NoteData, strumLine:Strumline, ?isHoldNote = false, ?isArrowPath:Bool = false):Void
+  override function noteMath(data:NoteData, strumLine:Strumline):Void
   {
+    if (data.noteType == "receptor") return;
     data.y += currentValue;
   }
 }
@@ -113,8 +115,9 @@ class NoteOffsetZMod extends Modifier
     notPercentage = true;
   }
 
-  override function noteMath(data:NoteData, strumLine:Strumline, ?isHoldNote = false, ?isArrowPath:Bool = false):Void
+  override function noteMath(data:NoteData, strumLine:Strumline):Void
   {
+    if (data.noteType == "receptor") return;
     data.z += currentValue;
   }
 }
@@ -130,9 +133,9 @@ class HoldOffsetXMod extends Modifier
     this.skipIfBaseValue = true;
   }
 
-  override function noteMath(data:NoteData, strumLine:Strumline, ?isHoldNote = false, ?isArrowPath:Bool = false):Void
+  override function noteMath(data:NoteData, strumLine:Strumline):Void
   {
-    if (isHoldNote) data.x += currentValue;
+    if (data.noteType == "hold") data.x += currentValue;
   }
 }
 
@@ -147,9 +150,9 @@ class HoldOffsetYMod extends Modifier
     this.skipIfBaseValue = true;
   }
 
-  override function noteMath(data:NoteData, strumLine:Strumline, ?isHoldNote = false, ?isArrowPath:Bool = false):Void
+  override function noteMath(data:NoteData, strumLine:Strumline):Void
   {
-    if (isHoldNote) data.y += currentValue;
+    if (data.noteType == "hold") data.y += currentValue;
   }
 }
 
@@ -164,9 +167,9 @@ class HoldOffsetZMod extends Modifier
     this.skipIfBaseValue = true;
   }
 
-  override function noteMath(data:NoteData, strumLine:Strumline, ?isHoldNote = false, ?isArrowPath:Bool = false):Void
+  override function noteMath(data:NoteData, strumLine:Strumline):Void
   {
-    if (isHoldNote) data.z += currentValue;
+    if (data.noteType == "hold") data.z += currentValue;
   }
 }
 
@@ -181,8 +184,9 @@ class StrumOffsetXMod extends Modifier
     this.skipIfBaseValue = true;
   }
 
-  override function noteMath(data:NoteData, strumLine:Strumline, ?isHoldNote = false, ?isArrowPath:Bool = false):Void
+  override function noteMath(data:NoteData, strumLine:Strumline):Void
   {
+    if (data.noteType == "receptor") return;
     data.x -= currentValue;
   }
 
@@ -203,8 +207,9 @@ class StrumOffsetYMod extends Modifier
     displayName = "OffsetStrumsY";
   }
 
-  override function noteMath(data:NoteData, strumLine:Strumline, ?isHoldNote = false, ?isArrowPath:Bool = false):Void
+  override function noteMath(data:NoteData, strumLine:Strumline):Void
   {
+    if (data.noteType == "receptor") return;
     data.y -= currentValue;
   }
 
@@ -225,8 +230,9 @@ class StrumOffsetZMod extends Modifier
     this.skipIfBaseValue = true;
   }
 
-  override function noteMath(data:NoteData, strumLine:Strumline, ?isHoldNote = false, ?isArrowPath:Bool = false):Void
+  override function noteMath(data:NoteData, strumLine:Strumline):Void
   {
+    if (data.noteType == "receptor") return;
     data.z -= currentValue;
   }
 
@@ -247,9 +253,9 @@ class ArrowPathOffsetXMod extends Modifier
     this.skipIfBaseValue = true;
   }
 
-  override function noteMath(data:NoteData, strumLine:Strumline, ?isHoldNote = false, ?isArrowPath:Bool = false):Void
+  override function noteMath(data:NoteData, strumLine:Strumline):Void
   {
-    if (isArrowPath) data.x += currentValue;
+    if (data.noteType == "path") data.x += currentValue;
   }
 }
 
@@ -264,9 +270,9 @@ class ArrowPathOffsetYMod extends Modifier
     displayName = "OffsetPathY";
   }
 
-  override function noteMath(data:NoteData, strumLine:Strumline, ?isHoldNote = false, ?isArrowPath:Bool = false):Void
+  override function noteMath(data:NoteData, strumLine:Strumline):Void
   {
-    if (isArrowPath) data.y += currentValue;
+    if (data.noteType == "path") data.y += currentValue;
   }
 }
 
@@ -281,9 +287,9 @@ class ArrowPathOffsetZMod extends Modifier
     this.skipIfBaseValue = true;
   }
 
-  override function noteMath(data:NoteData, strumLine:Strumline, ?isHoldNote = false, ?isArrowPath:Bool = false):Void
+  override function noteMath(data:NoteData, strumLine:Strumline):Void
   {
-    if (isArrowPath) data.z += currentValue;
+    if (data.noteType == "path") data.z += currentValue;
   }
 }
 
@@ -303,7 +309,7 @@ class MeshSkewOffsetX extends Modifier
     displayName = "MeshSkewOffsetX";
   }
 
-  override function noteMath(data:NoteData, strumLine:Strumline, ?isHoldNote = false, ?isArrowPath:Bool = false):Void
+  override function noteMath(data:NoteData, strumLine:Strumline):Void
   {
     data.meshOffsets_SkewX += currentValue;
   }
@@ -330,7 +336,7 @@ class MeshSkewOffsetY extends Modifier
     displayName = "MeshSkewOffsetY";
   }
 
-  override function noteMath(data:NoteData, strumLine:Strumline, ?isHoldNote = false, ?isArrowPath:Bool = false):Void
+  override function noteMath(data:NoteData, strumLine:Strumline):Void
   {
     data.meshOffsets_SkewY += currentValue;
   }
@@ -357,7 +363,7 @@ class MeshSkewOffsetZ extends Modifier
     displayName = "MeshSkewOffsetZ";
   }
 
-  override function noteMath(data:NoteData, strumLine:Strumline, ?isHoldNote = false, ?isArrowPath:Bool = false):Void
+  override function noteMath(data:NoteData, strumLine:Strumline):Void
   {
     data.meshOffsets_SkewZ += currentValue;
   }
@@ -384,7 +390,7 @@ class MeshPivotOffsetX extends Modifier
     displayName = "MeshPivotOffsetX";
   }
 
-  override function noteMath(data:NoteData, strumLine:Strumline, ?isHoldNote = false, ?isArrowPath:Bool = false):Void
+  override function noteMath(data:NoteData, strumLine:Strumline):Void
   {
     data.meshOffsets_PivotX += currentValue;
   }
@@ -411,7 +417,7 @@ class MeshPivotOffsetY extends Modifier
     displayName = "MeshPivotOffsetY";
   }
 
-  override function noteMath(data:NoteData, strumLine:Strumline, ?isHoldNote = false, ?isArrowPath:Bool = false):Void
+  override function noteMath(data:NoteData, strumLine:Strumline):Void
   {
     data.meshOffsets_PivotY += currentValue;
   }
@@ -438,7 +444,7 @@ class MeshPivotOffsetZ extends Modifier
     displayName = "MeshPivotOffsetZ";
   }
 
-  override function noteMath(data:NoteData, strumLine:Strumline, ?isHoldNote = false, ?isArrowPath:Bool = false):Void
+  override function noteMath(data:NoteData, strumLine:Strumline):Void
   {
     data.meshOffsets_PivotZ += currentValue;
   }

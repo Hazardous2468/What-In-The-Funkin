@@ -37,9 +37,9 @@ class AngleXOffsetMod extends Modifier
     this.skipIfBaseValue = true;
   }
 
-  override function noteMath(data:NoteData, strumLine:Strumline, ?isHoldNote = false, ?isArrowPath:Bool = false):Void
+  override function noteMath(data:NoteData, strumLine:Strumline):Void
   {
-    if (isArrowPath || data.noteType == "receptor" || data.inOrientPass) return;
+    if (data.noteType == "path" || data.noteType == "receptor" || data.inOrientPass) return;
     data.angleX += currentValue;
   }
 
@@ -61,9 +61,9 @@ class AngleYOffsetMod extends Modifier
     this.skipIfBaseValue = true;
   }
 
-  override function noteMath(data:NoteData, strumLine:Strumline, ?isHoldNote = false, ?isArrowPath:Bool = false):Void
+  override function noteMath(data:NoteData, strumLine:Strumline):Void
   {
-    if (isArrowPath || data.noteType == "receptor" || data.inOrientPass) return;
+    if (data.noteType == "path" || data.noteType == "receptor" || data.inOrientPass) return;
     data.angleY += currentValue;
   }
 
@@ -86,9 +86,9 @@ class NotesAngleZOffsetMod extends Modifier
     displayName = "NotesAngle";
   }
 
-  override function noteMath(data:NoteData, strumLine:Strumline, ?isHoldNote = false, ?isArrowPath:Bool = false):Void
+  override function noteMath(data:NoteData, strumLine:Strumline):Void
   {
-    if (isArrowPath || data.noteType == "receptor" || data.inOrientPass) return;
+    if (data.noteType == "path" || data.noteType == "receptor" || data.inOrientPass) return;
     data.angleZ += currentValue;
   }
 }
@@ -105,9 +105,9 @@ class NotesAngleXOffsetMod extends Modifier
     this.skipIfBaseValue = true;
   }
 
-  override function noteMath(data:NoteData, strumLine:Strumline, ?isHoldNote = false, ?isArrowPath:Bool = false):Void
+  override function noteMath(data:NoteData, strumLine:Strumline):Void
   {
-    if (isArrowPath || data.noteType == "receptor" || data.inOrientPass) return;
+    if (data.noteType == "path" || data.noteType == "receptor" || data.inOrientPass) return;
     data.angleX += currentValue;
   }
 }
@@ -124,9 +124,9 @@ class NotesAngleYOffsetMod extends Modifier
     displayName = "NotesAngleY";
   }
 
-  override function noteMath(data:NoteData, strumLine:Strumline, ?isHoldNote = false, ?isArrowPath:Bool = false):Void
+  override function noteMath(data:NoteData, strumLine:Strumline):Void
   {
-    if (isArrowPath || data.noteType == "receptor" || data.inOrientPass) return;
+    if (data.noteType == "path" || data.noteType == "receptor" || data.inOrientPass) return;
     data.angleY += currentValue;
   }
 }
@@ -143,9 +143,9 @@ class HoldsAngleZOffsetMod extends Modifier
     displayName = "HoldsAngle";
   }
 
-  override function noteMath(data:NoteData, strumLine:Strumline, ?isHoldNote = false, ?isArrowPath:Bool = false):Void
+  override function noteMath(data:NoteData, strumLine:Strumline):Void
   {
-    if (isHoldNote) data.angleZ += currentValue;
+    if (data.noteType == "path" || data.noteType == "hold") data.angleZ += currentValue;
   }
 }
 
@@ -161,9 +161,9 @@ class HoldsAngleXOffsetMod extends Modifier
     displayName = "HoldsAngleX";
   }
 
-  override function noteMath(data:NoteData, strumLine:Strumline, ?isHoldNote = false, ?isArrowPath:Bool = false):Void
+  override function noteMath(data:NoteData, strumLine:Strumline):Void
   {
-    if (isHoldNote) data.angleX += currentValue;
+    if (data.noteType == "path" || data.noteType == "hold") data.angleX += currentValue;
   }
 }
 
@@ -179,8 +179,8 @@ class HoldsAngleYOffsetMod extends Modifier
     displayName = "HoldsAngleY";
   }
 
-  override function noteMath(data:NoteData, strumLine:Strumline, ?isHoldNote = false, ?isArrowPath:Bool = false):Void
+  override function noteMath(data:NoteData, strumLine:Strumline):Void
   {
-    if (isHoldNote) data.angleY += currentValue;
+    if (data.noteType == "path" || data.noteType == "hold") data.angleY += currentValue;
   }
 }

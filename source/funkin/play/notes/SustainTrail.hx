@@ -293,10 +293,10 @@ class SustainTrail extends ZSprite
       }
     }
 
-    flipY = Preferences.downscroll #if mobile || (
-      Preferences.controlsScheme == FunkinHitboxControlSchemes.Arrows
-      && !funkin.mobile.input.ControlsHandler.hasExternalInputDevice
-    ) #end;
+    flipY = Preferences.downscroll
+    #if mobile
+    || (Preferences.controlsScheme == FunkinHitboxControlSchemes.Arrows && !funkin.mobile.input.ControlsHandler.hasExternalInputDevice)
+    #end;
 
     // alpha = 0.6;
     alpha = 1.0;
@@ -656,14 +656,14 @@ class SustainTrail extends ZSprite
     {
       if (mod.skipIfBaseValue && mod.currentValue == mod.defaultBaseValue) continue;
       if (mod.targetLane != -1 && noteModData.direction != mod.targetLane) continue;
-      mod.noteMath(noteModData, parentStrumline, true, isArrowPath);
+      mod.noteMath(noteModData, parentStrumline);
     }
 
     for (mod in noteModData.noteMods)
     {
       if (mod.skipIfBaseValue && mod.currentValue == mod.defaultBaseValue) continue;
       if (mod.targetLane != -1 && noteModData.direction != mod.targetLane) continue;
-      mod.noteMath(noteModData, parentStrumline, true, isArrowPath);
+      mod.noteMath(noteModData, parentStrumline);
     }
 
     noteModData.funnyOffMyself();

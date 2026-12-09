@@ -69,7 +69,7 @@ class TornadoXMod extends TornadoModBase
     displayName = "Tornado";
   }
 
-  override function noteMath(data:NoteData, strumLine:Strumline, ?isHoldNote = false, ?isArrowPath:Bool = false):Void
+  override function noteMath(data:NoteData, strumLine:Strumline):Void
   {
     if (currentValue == 0) return; // skip math if mod is 0
     data.x -= strumResult[data.direction];
@@ -106,7 +106,7 @@ class TornadoYMod extends TornadoModBase
     displayName = "TornadoY";
   }
 
-  override function noteMath(data:NoteData, strumLine:Strumline, ?isHoldNote = false, ?isArrowPath:Bool = false):Void
+  override function noteMath(data:NoteData, strumLine:Strumline):Void
   {
     if (currentValue == 0) return; // skip math if mod is 0
     data.y -= strumResult[data.direction];
@@ -143,7 +143,7 @@ class TornadoZMod extends TornadoModBase
     displayName = "TornadoZ";
   }
 
-  override function noteMath(data:NoteData, strumLine:Strumline, ?isHoldNote = false, ?isArrowPath:Bool = false):Void
+  override function noteMath(data:NoteData, strumLine:Strumline):Void
   {
     if (currentValue == 0) return; // skip math if mod is 0
     data.z -= strumResult[data.direction];
@@ -180,7 +180,7 @@ class TornadoAngleMod extends TornadoModBase
     displayName = "TornadoAngle";
   }
 
-  override function noteMath(data:NoteData, strumLine:Strumline, ?isHoldNote = false, ?isArrowPath:Bool = false):Void
+  override function noteMath(data:NoteData, strumLine:Strumline):Void
   {
     if (data.inOrientPass || currentValue == 0 || data.noteType == "receptor") return;
     data.angleZ -= strumResult[data.direction];
@@ -217,7 +217,7 @@ class TornadoAngleXMod extends TornadoModBase
     displayName = "TornadoAngleX";
   }
 
-  override function noteMath(data:NoteData, strumLine:Strumline, ?isHoldNote = false, ?isArrowPath:Bool = false):Void
+  override function noteMath(data:NoteData, strumLine:Strumline):Void
   {
     if (data.inOrientPass || currentValue == 0 || data.noteType == "receptor") return;
     data.angleX += tornadoMath(data.direction, data.curPos) * currentValue;
@@ -253,7 +253,7 @@ class TornadoAngleYMod extends TornadoModBase
     displayName = "TornadoAngleY";
   }
 
-  override function noteMath(data:NoteData, strumLine:Strumline, ?isHoldNote = false, ?isArrowPath:Bool = false):Void
+  override function noteMath(data:NoteData, strumLine:Strumline):Void
   {
     if (data.inOrientPass || currentValue == 0 || data.noteType == "receptor") return;
     data.angleY += tornadoMath(data.direction, data.curPos) * currentValue;
@@ -289,7 +289,7 @@ class TornadoScaleMod extends TornadoModBase
     displayName = "TornadoScale";
   }
 
-  override function noteMath(data:NoteData, strumLine:Strumline, ?isHoldNote = false, ?isArrowPath:Bool = false):Void
+  override function noteMath(data:NoteData, strumLine:Strumline):Void
   {
     if (currentValue == 0) return; // skip math if mod is 0
     final r:Float = tornadoMath(data.direction, data.curPos) * currentValue * 0.01;
@@ -330,7 +330,7 @@ class TornadoScaleXMod extends TornadoModBase
     displayName = "TornadoScaleX";
   }
 
-  override function noteMath(data:NoteData, strumLine:Strumline, ?isHoldNote = false, ?isArrowPath:Bool = false):Void
+  override function noteMath(data:NoteData, strumLine:Strumline):Void
   {
     if (currentValue == 0) return; // skip math if mod is 0
     final r:Float = tornadoMath(data.direction, data.curPos) * currentValue;
@@ -367,7 +367,7 @@ class TornadoScaleYMod extends TornadoModBase
     displayName = "TornadoScaleY";
   }
 
-  override function noteMath(data:NoteData, strumLine:Strumline, ?isHoldNote = false, ?isArrowPath:Bool = false):Void
+  override function noteMath(data:NoteData, strumLine:Strumline):Void
   {
     if (currentValue == 0) return; // skip math if mod is 0
     final r:Float = tornadoMath(data.direction, data.curPos) * currentValue;
@@ -404,7 +404,7 @@ class TornadoSkewXMod extends TornadoModBase
     displayName = "TornadoSkewX";
   }
 
-  override function noteMath(data:NoteData, strumLine:Strumline, ?isHoldNote = false, ?isArrowPath:Bool = false):Void
+  override function noteMath(data:NoteData, strumLine:Strumline):Void
   {
     if (currentValue == 0) return; // skip math if mod is 0
     data.skewX += tornadoMath(data.direction, data.curPos) * currentValue;
@@ -440,7 +440,7 @@ class TornadoSkewYMod extends TornadoModBase
     speedMod = false;
   }
 
-  override function noteMath(data:NoteData, strumLine:Strumline, ?isHoldNote = false, ?isArrowPath:Bool = false):Void
+  override function noteMath(data:NoteData, strumLine:Strumline):Void
   {
     if (currentValue == 0) return; // skip math if mod is 0
     data.skewY += tornadoMath(data.direction, data.curPos) * currentValue;
@@ -476,7 +476,7 @@ class TanTornadoXMod extends TornadoModBase
     displayName = "TanTornado";
   }
 
-  override function noteMath(data:NoteData, strumLine:Strumline, ?isHoldNote = false, ?isArrowPath:Bool = false):Void
+  override function noteMath(data:NoteData, strumLine:Strumline):Void
   {
     if (currentValue == 0) return; // skip math if mod is 0
     data.x -= strumResult[data.direction]; // undo the strum  movement.
@@ -513,7 +513,7 @@ class TanTornadoYMod extends TornadoModBase
     displayName = "TanTornadoY";
   }
 
-  override function noteMath(data:NoteData, strumLine:Strumline, ?isHoldNote = false, ?isArrowPath:Bool = false):Void
+  override function noteMath(data:NoteData, strumLine:Strumline):Void
   {
     if (currentValue == 0) return; // skip math if mod is 0
     data.y -= strumResult[data.direction];
@@ -550,7 +550,7 @@ class TanTornadoZMod extends TornadoModBase
     displayName = "TanTornadoZ";
   }
 
-  override function noteMath(data:NoteData, strumLine:Strumline, ?isHoldNote = false, ?isArrowPath:Bool = false):Void
+  override function noteMath(data:NoteData, strumLine:Strumline):Void
   {
     if (currentValue == 0) return; // skip math if mod is 0
     data.z -= strumResult[data.direction];
@@ -587,7 +587,7 @@ class TanTornadoAngleMod extends TornadoModBase
     displayName = "TanTornadoAngle";
   }
 
-  override function noteMath(data:NoteData, strumLine:Strumline, ?isHoldNote = false, ?isArrowPath:Bool = false):Void
+  override function noteMath(data:NoteData, strumLine:Strumline):Void
   {
     if (currentValue == 0) return; // skip math if mod is 0
     data.angleZ -= strumResult[data.direction];
@@ -624,7 +624,7 @@ class TanTornadoScaleMod extends TornadoModBase
     speedMod = false;
   }
 
-  override function noteMath(data:NoteData, strumLine:Strumline, ?isHoldNote = false, ?isArrowPath:Bool = false):Void
+  override function noteMath(data:NoteData, strumLine:Strumline):Void
   {
     if (currentValue == 0) return; // skip math if mod is 0
     final r:Float = tanTornadoMath(data.direction, data.curPos) * currentValue;

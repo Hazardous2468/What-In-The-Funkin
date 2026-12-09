@@ -62,7 +62,7 @@ class ZigZagXMod extends ZigZagBaseMod
     displayName = "Zigzag";
   }
 
-  override function noteMath(data:NoteData, strumLine:Strumline, ?isHoldNote = false, ?isArrowPath:Bool = false):Void
+  override function noteMath(data:NoteData, strumLine:Strumline):Void
   {
     if (currentValue == 0 || data.noteType == "receptor") return;
     data.x -= strumResult[data.direction];
@@ -91,7 +91,7 @@ class ZigZagYMod extends ZigZagBaseMod
     displayName = "ZigzagY";
   }
 
-  override function noteMath(data:NoteData, strumLine:Strumline, ?isHoldNote = false, ?isArrowPath:Bool = false):Void
+  override function noteMath(data:NoteData, strumLine:Strumline):Void
   {
     if (currentValue == 0 || data.noteType == "receptor") return;
     data.y -= strumResult[data.direction];
@@ -120,7 +120,7 @@ class ZigZagZMod extends ZigZagBaseMod
     displayName = "ZigzagZ";
   }
 
-  override function noteMath(data:NoteData, strumLine:Strumline, ?isHoldNote = false, ?isArrowPath:Bool = false):Void
+  override function noteMath(data:NoteData, strumLine:Strumline):Void
   {
     if (currentValue == 0 || data.noteType == "receptor") return;
     data.z -= strumResult[data.direction];
@@ -150,7 +150,7 @@ class ZigZagAngleMod extends ZigZagBaseMod
     displayName = "ZigzagAngle";
   }
 
-  override function noteMath(data:NoteData, strumLine:Strumline, ?isHoldNote = false, ?isArrowPath:Bool = false):Void
+  override function noteMath(data:NoteData, strumLine:Strumline):Void
   {
     if (data.inOrientPass || currentValue == 0 || data.noteType == "receptor") return;
     data.angleZ -= strumResult[data.direction];
@@ -179,7 +179,7 @@ class ZigZagAngleXMod extends ZigZagBaseMod
     displayName = "ZigzagAngleX";
   }
 
-  override function noteMath(data:NoteData, strumLine:Strumline, ?isHoldNote = false, ?isArrowPath:Bool = false):Void
+  override function noteMath(data:NoteData, strumLine:Strumline):Void
   {
     if (data.inOrientPass || currentValue == 0 || data.noteType == "receptor") return;
     data.angleX += ziggyMath(data.curPos) * currentValue;
@@ -207,7 +207,7 @@ class ZigZagAngleYMod extends ZigZagBaseMod
     displayName = "ZigzagAngleY";
   }
 
-  override function noteMath(data:NoteData, strumLine:Strumline, ?isHoldNote = false, ?isArrowPath:Bool = false):Void
+  override function noteMath(data:NoteData, strumLine:Strumline):Void
   {
     if (data.inOrientPass || currentValue == 0 || data.noteType == "receptor") return;
     data.angleY += ziggyMath(data.curPos) * currentValue;
@@ -235,7 +235,7 @@ class ZigZagScaleMod extends ZigZagBaseMod
     displayName = "ZigzagScale";
   }
 
-  override function noteMath(data:NoteData, strumLine:Strumline, ?isHoldNote = false, ?isArrowPath:Bool = false):Void
+  override function noteMath(data:NoteData, strumLine:Strumline):Void
   {
     if (data.inOrientPass || currentValue == 0 || data.noteType == "receptor") return;
     final r:Float = ziggyMath(data.curPos) * currentValue * 0.01;
@@ -268,7 +268,7 @@ class ZigZagScaleXMod extends ZigZagBaseMod
     displayName = "ZigzagScaleX";
   }
 
-  override function noteMath(data:NoteData, strumLine:Strumline, ?isHoldNote = false, ?isArrowPath:Bool = false):Void
+  override function noteMath(data:NoteData, strumLine:Strumline):Void
   {
     if (data.inOrientPass || currentValue == 0 || data.noteType == "receptor") return;
     data.scaleX += ziggyMath(data.curPos) * currentValue * 0.01;
@@ -296,7 +296,7 @@ class ZigZagScaleYMod extends ZigZagBaseMod
     displayName = "ZigzagScaleY";
   }
 
-  override function noteMath(data:NoteData, strumLine:Strumline, ?isHoldNote = false, ?isArrowPath:Bool = false):Void
+  override function noteMath(data:NoteData, strumLine:Strumline):Void
   {
     if (data.inOrientPass || currentValue == 0 || data.noteType == "receptor") return;
     data.scaleY += ziggyMath(data.curPos) * currentValue * 0.01;
@@ -325,7 +325,7 @@ class ZigZagSkewXMod extends ZigZagBaseMod
     displayName = "ZigzagSkewX";
   }
 
-  override function noteMath(data:NoteData, strumLine:Strumline, ?isHoldNote = false, ?isArrowPath:Bool = false):Void
+  override function noteMath(data:NoteData, strumLine:Strumline):Void
   {
     if (data.inOrientPass || currentValue == 0 || data.noteType == "receptor") return;
     data.skewX += ziggyMath(data.curPos) * currentValue;
@@ -354,7 +354,7 @@ class ZigZagSkewYMod extends ZigZagBaseMod
     displayName = "ZigzagSkewY";
   }
 
-  override function noteMath(data:NoteData, strumLine:Strumline, ?isHoldNote = false, ?isArrowPath:Bool = false):Void
+  override function noteMath(data:NoteData, strumLine:Strumline):Void
   {
     if (data.inOrientPass || currentValue == 0 || data.noteType == "receptor") return;
     data.skewY += ziggyMath(data.curPos) * currentValue;

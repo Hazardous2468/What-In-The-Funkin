@@ -15,13 +15,10 @@ class RedNotesColMod extends Modifier
     this.currentValue = 1;
   }
 
-  override function noteMath(data:NoteData, strumLine:Strumline, ?isHoldNote = false, ?isArrowPath:Bool = false):Void
+  override function noteMath(data:NoteData, strumLine:Strumline):Void
   {
-    if (data.inOrientPass) return;
-    if (!isArrowPath)
-    {
-      data.red = currentValue;
-    }
+    if (data.inOrientPass || data.noteType == "path" || data.noteType == "receptor") return;
+    data.red = currentValue;
   }
 }
 
@@ -36,13 +33,10 @@ class GreenNotesColMod extends Modifier
     this.currentValue = 1;
   }
 
-  override function noteMath(data:NoteData, strumLine:Strumline, ?isHoldNote = false, ?isArrowPath:Bool = false):Void
+  override function noteMath(data:NoteData, strumLine:Strumline):Void
   {
-    if (data.inOrientPass) return;
-    if (!isArrowPath)
-    {
-      data.green = currentValue;
-    }
+    if (data.inOrientPass || data.noteType == "path" || data.noteType == "receptor") return;
+    data.green = currentValue;
   }
 }
 
@@ -57,13 +51,10 @@ class BlueNotesColMod extends Modifier
     displayName = "TintNotesBlue";
   }
 
-  override function noteMath(data:NoteData, strumLine:Strumline, ?isHoldNote = false, ?isArrowPath:Bool = false):Void
+  override function noteMath(data:NoteData, strumLine:Strumline):Void
   {
-    if (data.inOrientPass) return;
-    if (!isArrowPath)
-    {
-      data.blue = currentValue;
-    }
+    if (data.inOrientPass || data.noteType == "path" || data.noteType == "receptor") return;
+    data.blue = currentValue;
   }
 }
 

@@ -55,7 +55,7 @@ class AttenuateXMod extends AttenuateModBase
     displayName = "Attenuate";
   }
 
-  override function noteMath(data:NoteData, strumLine:Strumline, ?isHoldNote = false, ?isArrowPath:Bool = false):Void
+  override function noteMath(data:NoteData, strumLine:Strumline):Void
   {
     data.x -= strumResult[data.direction];
     data.x += daMath(data);
@@ -76,7 +76,7 @@ class AttenuateYMod extends AttenuateModBase
     displayName = "AttenuateY";
   }
 
-  override function noteMath(data:NoteData, strumLine:Strumline, ?isHoldNote = false, ?isArrowPath:Bool = false):Void
+  override function noteMath(data:NoteData, strumLine:Strumline):Void
   {
     data.y -= strumResult[data.direction];
     data.y += daMath(data);
@@ -97,7 +97,7 @@ class AttenuateZMod extends AttenuateModBase
     displayName = "AttenuateZ";
   }
 
-  override function noteMath(data:NoteData, strumLine:Strumline, ?isHoldNote = false, ?isArrowPath:Bool = false):Void
+  override function noteMath(data:NoteData, strumLine:Strumline):Void
   {
     data.z -= strumResult[data.direction];
     data.z += daMath(data);
@@ -118,7 +118,7 @@ class AttenuateAngleMod extends AttenuateModBase
     displayName = "AttenuateAngle";
   }
 
-  override function noteMath(data:NoteData, strumLine:Strumline, ?isHoldNote = false, ?isArrowPath:Bool = false):Void
+  override function noteMath(data:NoteData, strumLine:Strumline):Void
   {
     if (data.inOrientPass) return;
     data.angleZ -= strumResult[data.direction];
@@ -141,7 +141,7 @@ class AttenuateAngleXMod extends AttenuateModBase
     displayName = "AttenuateAngleX";
   }
 
-  override function noteMath(data:NoteData, strumLine:Strumline, ?isHoldNote = false, ?isArrowPath:Bool = false):Void
+  override function noteMath(data:NoteData, strumLine:Strumline):Void
   {
     if (data.inOrientPass) return;
     data.angleX += daMath(data);
@@ -163,7 +163,7 @@ class AttenuateAngleYMod extends AttenuateModBase
     displayName = "AttenuateAngleY";
   }
 
-  override function noteMath(data:NoteData, strumLine:Strumline, ?isHoldNote = false, ?isArrowPath:Bool = false):Void
+  override function noteMath(data:NoteData, strumLine:Strumline):Void
   {
     if (data.inOrientPass) return;
     data.angleY += daMath(data);
@@ -185,7 +185,7 @@ class AttenuateSkewXMod extends AttenuateModBase
     displayName = "AttenuateSkewX";
   }
 
-  override function noteMath(data:NoteData, strumLine:Strumline, ?isHoldNote = false, ?isArrowPath:Bool = false):Void
+  override function noteMath(data:NoteData, strumLine:Strumline):Void
   {
     if (data.inOrientPass) return;
     data.skewX += daMath(data);
@@ -207,7 +207,7 @@ class AttenuateSkewYMod extends AttenuateModBase
     displayName = "AttenuateSkewY";
   }
 
-  override function noteMath(data:NoteData, strumLine:Strumline, ?isHoldNote = false, ?isArrowPath:Bool = false):Void
+  override function noteMath(data:NoteData, strumLine:Strumline):Void
   {
     if (data.inOrientPass) return;
     data.skewY += daMath(data);
@@ -229,7 +229,7 @@ class AttenuateScaleMod extends AttenuateModBase
     displayName = "AttenuateScale";
   }
 
-  override function noteMath(data:NoteData, strumLine:Strumline, ?isHoldNote = false, ?isArrowPath:Bool = false):Void
+  override function noteMath(data:NoteData, strumLine:Strumline):Void
   {
     if (data.inOrientPass) return;
     final daResult:Float = daMath(data) * 0.01;
@@ -256,7 +256,7 @@ class AttenuateScaleXMod extends AttenuateModBase
     displayName = "AttenuateScaleX";
   }
 
-  override function noteMath(data:NoteData, strumLine:Strumline, ?isHoldNote = false, ?isArrowPath:Bool = false):Void
+  override function noteMath(data:NoteData, strumLine:Strumline):Void
   {
     if (data.inOrientPass) return;
     data.scaleX += daMath(data) * 0.01;
@@ -278,7 +278,7 @@ class AttenuateScaleYMod extends AttenuateModBase
     displayName = "AttenuateScaleY";
   }
 
-  override function noteMath(data:NoteData, strumLine:Strumline, ?isHoldNote = false, ?isArrowPath:Bool = false):Void
+  override function noteMath(data:NoteData, strumLine:Strumline):Void
   {
     if (data.inOrientPass) return;
     data.scaleY += daMath(data) * 0.01;

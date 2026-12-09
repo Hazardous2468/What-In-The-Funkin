@@ -1,5 +1,10 @@
 v1.2.0:
 
+This version changes some modifier logic! Check and update your modcharts if needed!
+The following modifiers are affected: zoom, mini, scale, tiny, rotate, cull, 
+and any custom mods that use the old 'isHold' or 'isArrowPath' parameter in noteMath.
+
+
 Added a new modchart tutorial week for WITF.
 Removed Mirin Template song.
 Added TornadoAngleX, TornadoAngleY, TanBumpyAngleY, TanBumpyAngleX, TanDrunkScaleX, TanDrunkScaleY, TanDrunkAngleX, TanDrunkAngleY, TanTipsyAngleX, TanTipsyAngleY, TanTipsyScaleX, TanTipsyScaleY, TanDrunkSkewX, TanDrunkSkewY.
@@ -29,6 +34,9 @@ Fixed vanish modifier being wrong for holds.
 Updated the rotate modifier to be more accurate. If any inaccuracies remain for your notestyle, you can edit the notestyle.json to include a 'rotateModOffsetX' float value.
 Removed the 'rotateModNoteStyleFix.hxc' script from Essentials as it is no longer required. If you still need to change the rotate offset values, do it directly with the mod for your modchart, or in the notestyle.json.
 Speaking about offsets, 'noteStrumline' animations now support offsets in the same way character animations support them.
+Fixed zoom modifier offsetting the notes.
+Removed 'isHoldNote' and 'isArrowPath' parameters for noteMath() as they are obsolete (use data.noteType).
+Updated scale modifiers. Arrowpath should no longer be affected by them (with the exception of zoom and mini). Use 'tinyPath' or 'scalePath' if you want to use tiny or scale with arrowpaths.
 
 
 

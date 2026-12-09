@@ -247,7 +247,7 @@ class RotateXModifier extends RotateModBase
     displayName = "RotateX";
   }
 
-  override function noteMath(data:NoteData, strumLine:Strumline, ?isHoldNote = false, ?isArrowPath:Bool = false):Void
+  override function noteMath(data:NoteData, strumLine:Strumline):Void
   {
     noteRotateFunc(data, strumLine, "x");
   }
@@ -268,7 +268,7 @@ class RotateYModifier extends RotateModBase
     invertForDad = true;
   }
 
-  override function noteMath(data:NoteData, strumLine:Strumline, ?isHoldNote = false, ?isArrowPath:Bool = false):Void
+  override function noteMath(data:NoteData, strumLine:Strumline):Void
   {
     noteRotateFunc(data, strumLine, "y");
   }
@@ -289,7 +289,7 @@ class RotateZModifier extends RotateModBase
     invertForDad = true;
   }
 
-  override function noteMath(data:NoteData, strumLine:Strumline, ?isHoldNote = false, ?isArrowPath:Bool = false):Void
+  override function noteMath(data:NoteData, strumLine:Strumline):Void
   {
     noteRotateFunc(data, strumLine, "z");
   }
@@ -376,7 +376,7 @@ class NotesRotateXModifier extends RotateModBase
     displayName = "NotesRotateX";
   }
 
-  override function noteMath(data:NoteData, strumLine:Strumline, ?isHoldNote = false, ?isArrowPath:Bool = false):Void
+  override function noteMath(data:NoteData, strumLine:Strumline):Void
   {
     noteRotateFunc(data, strumLine, "x");
   }
@@ -397,7 +397,7 @@ class NotesRotateYModifier extends RotateModBase
     displayName = "NotesRotateY";
   }
 
-  override function noteMath(data:NoteData, strumLine:Strumline, ?isHoldNote = false, ?isArrowPath:Bool = false):Void
+  override function noteMath(data:NoteData, strumLine:Strumline):Void
   {
     noteRotateFunc(data, strumLine, "y");
   }
@@ -418,7 +418,7 @@ class NotesRotateZModifier extends RotateModBase
     displayName = "NotesRotateZ";
   }
 
-  override function noteMath(data:NoteData, strumLine:Strumline, ?isHoldNote = false, ?isArrowPath:Bool = false):Void
+  override function noteMath(data:NoteData, strumLine:Strumline):Void
   {
     noteRotateFunc(data, strumLine, "z");
   }
@@ -448,7 +448,7 @@ class RotatingXModifier extends RotateModBase
     displayName = "RotatingX";
   }
 
-  override function noteMath(data:NoteData, strumLine:Strumline, ?isHoldNote = false, ?isArrowPath:Bool = false):Void
+  override function noteMath(data:NoteData, strumLine:Strumline):Void
   {
     final curVal:Float = currentValue * data.curPos / 180;
     noteRotateFunc(data, strumLine, "x", curVal);
@@ -487,7 +487,7 @@ class RotatingYModifier extends RotateModBase
     displayName = "RotatingY";
   }
 
-  override function noteMath(data:NoteData, strumLine:Strumline, ?isHoldNote = false, ?isArrowPath:Bool = false):Void
+  override function noteMath(data:NoteData, strumLine:Strumline):Void
   {
     final curVal:Float = currentValue * data.curPos / 180;
     noteRotateFunc(data, strumLine, "y", curVal);
@@ -526,7 +526,7 @@ class RotatingZModifier extends RotateModBase
     displayName = "RotatingZ";
   }
 
-  override function noteMath(data:NoteData, strumLine:Strumline, ?isHoldNote = false, ?isArrowPath:Bool = false):Void
+  override function noteMath(data:NoteData, strumLine:Strumline):Void
   {
     final curVal:Float = currentValue * data.curPos / 180;
     noteRotateFunc(data, strumLine, "z", curVal);

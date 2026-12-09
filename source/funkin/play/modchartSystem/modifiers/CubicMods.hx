@@ -44,7 +44,7 @@ class CubicXMod extends CubicModBase
     displayName = "CubicX";
   }
 
-  override function noteMath(data:NoteData, strumLine:Strumline, ?isHoldNote = false, ?isArrowPath:Bool = false):Void
+  override function noteMath(data:NoteData, strumLine:Strumline):Void
   {
     if (currentValue == 0 || data.noteType == "receptor") return; // skip math if mod is 0
     data.x -= strumResult[data.direction];
@@ -73,7 +73,7 @@ class CubicYMod extends CubicModBase
     displayName = "CubicY";
   }
 
-  override function noteMath(data:NoteData, strumLine:Strumline, ?isHoldNote = false, ?isArrowPath:Bool = false):Void
+  override function noteMath(data:NoteData, strumLine:Strumline):Void
   {
     if (currentValue == 0 || data.noteType == "receptor") return; // skip math if mod is 0
     data.y -= strumResult[data.direction];
@@ -102,7 +102,7 @@ class CubicZMod extends CubicModBase
     displayName = "CubicZ";
   }
 
-  override function noteMath(data:NoteData, strumLine:Strumline, ?isHoldNote = false, ?isArrowPath:Bool = false):Void
+  override function noteMath(data:NoteData, strumLine:Strumline):Void
   {
     if (currentValue == 0 || data.noteType == "receptor") return;
     data.z -= strumResult[data.direction];
@@ -137,7 +137,7 @@ class CubicAngleZMod extends CubicModBase
     displayName = "CubicAngle";
   }
 
-  override function noteMath(data:NoteData, strumLine:Strumline, ?isHoldNote = false, ?isArrowPath:Bool = false):Void
+  override function noteMath(data:NoteData, strumLine:Strumline):Void
   {
     if (data.inOrientPass || currentValue == 0 || data.noteType == "receptor") return;
     data.angleZ -= strumResult[data.direction];
@@ -171,7 +171,7 @@ class CubicAngleXMod extends CubicModBase
     displayName = "CubicAngleX";
   }
 
-  override function noteMath(data:NoteData, strumLine:Strumline, ?isHoldNote = false, ?isArrowPath:Bool = false):Void
+  override function noteMath(data:NoteData, strumLine:Strumline):Void
   {
     if (currentValue == 0 || data.noteType == "receptor" || data.inOrientPass) return; // skip math if mod is 0
     data.angleX += daMath(useUnscaledCurpos ? data.curPos_unscaled : data.curPos);
@@ -205,7 +205,7 @@ class CubicAngleYMod extends CubicModBase
     displayName = "CubicAngleY";
   }
 
-  override function noteMath(data:NoteData, strumLine:Strumline, ?isHoldNote = false, ?isArrowPath:Bool = false):Void
+  override function noteMath(data:NoteData, strumLine:Strumline):Void
   {
     if (currentValue == 0 || data.noteType == "receptor" || data.inOrientPass) return; // skip math if mod is 0
     data.angleY += daMath(useUnscaledCurpos ? data.curPos_unscaled : data.curPos);
@@ -238,7 +238,7 @@ class CubicScaleXMod extends CubicModBase
     displayName = "CubicScaleX";
   }
 
-  override function noteMath(data:NoteData, strumLine:Strumline, ?isHoldNote = false, ?isArrowPath:Bool = false):Void
+  override function noteMath(data:NoteData, strumLine:Strumline):Void
   {
     if (currentValue == 0 || data.noteType == "receptor" || data.inOrientPass) return; // skip math if mod is 0
     data.scaleX += daMath(useUnscaledCurpos ? data.curPos_unscaled : data.curPos);
@@ -271,7 +271,7 @@ class CubicScaleYMod extends CubicModBase
     displayName = "CubicScaleY";
   }
 
-  override function noteMath(data:NoteData, strumLine:Strumline, ?isHoldNote = false, ?isArrowPath:Bool = false):Void
+  override function noteMath(data:NoteData, strumLine:Strumline):Void
   {
     if (currentValue == 0 || data.noteType == "receptor" || data.inOrientPass) return; // skip math if mod is 0
     data.scaleY += daMath(useUnscaledCurpos ? data.curPos_unscaled : data.curPos);
@@ -304,7 +304,7 @@ class CubicScaleMod extends CubicModBase
     displayName = "CubicScale";
   }
 
-  override function noteMath(data:NoteData, strumLine:Strumline, ?isHoldNote = false, ?isArrowPath:Bool = false):Void
+  override function noteMath(data:NoteData, strumLine:Strumline):Void
   {
     if (currentValue == 0 || data.noteType == "receptor" || data.inOrientPass) return; // skip math if mod is 0
     final s = daMath(useUnscaledCurpos ? data.curPos_unscaled : data.curPos);
@@ -343,7 +343,7 @@ class CubicSkewXMod extends CubicModBase
     displayName = "CubicSkewX";
   }
 
-  override function noteMath(data:NoteData, strumLine:Strumline, ?isHoldNote = false, ?isArrowPath:Bool = false):Void
+  override function noteMath(data:NoteData, strumLine:Strumline):Void
   {
     if (currentValue == 0 || data.noteType == "receptor" || data.inOrientPass) return; // skip math if mod is 0
     data.skewX += daMath(useUnscaledCurpos ? data.curPos_unscaled : data.curPos);
@@ -377,7 +377,7 @@ class CubicSkewYMod extends CubicModBase
     displayName = "CubicSkewY";
   }
 
-  override function noteMath(data:NoteData, strumLine:Strumline, ?isHoldNote = false, ?isArrowPath:Bool = false):Void
+  override function noteMath(data:NoteData, strumLine:Strumline):Void
   {
     if (currentValue == 0 || data.noteType == "receptor" || data.inOrientPass) return; // skip math if mod is 0
     data.skewY += daMath(useUnscaledCurpos ? data.curPos_unscaled : data.curPos);

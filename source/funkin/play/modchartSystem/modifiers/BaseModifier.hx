@@ -97,7 +97,7 @@ class CustomModifier extends Modifier
     }
   }
 
-  override function noteMath(data:NoteData, strumLine:Strumline, ?isHoldNote = false, ?isArrowPath:Bool = false):Void
+  override function noteMath(data:NoteData, strumLine:Strumline):Void
   {
     if (noteMathFunc != null && !noteMathBroke)
     {
@@ -113,7 +113,7 @@ class CustomModifier extends Modifier
     }
   }
 
-  override function speedMath(lane:Int, curPos:Float, strumLine, isHoldNote = false):Float
+  override function speedMath(lane:Int, curPos:Float, strumLine:Strumline, isHoldNote = false):Float
   {
     if (speedMathBroke || speedMathFunc == null) return 1;
 
@@ -538,7 +538,7 @@ class Modifier
     return 1.0;
   }
 
-  public dynamic function noteMath(data:NoteData, strumLine:Strumline, ?isHoldNote = false, ?isArrowPath:Bool = false):Void
+  public dynamic function noteMath(data:NoteData, strumLine:Strumline):Void
   {
   }
 
