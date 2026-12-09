@@ -37,6 +37,7 @@ Speaking about offsets, 'noteStrumline' animations now support offsets in the sa
 Fixed zoom modifier offsetting the notes.
 Removed 'isHoldNote' and 'isArrowPath' parameters for noteMath() as they are obsolete (use data.noteType).
 Updated scale modifiers. Arrowpath should no longer be affected by them (with the exception of zoom and mini). Use 'tinyPath' or 'scalePath' if you want to use tiny or scale with arrowpaths.
+Updated hold UV's to now be the same as base game (texture starts at the end hold cap and gets dragged out to match the sustain length).
 
 
 

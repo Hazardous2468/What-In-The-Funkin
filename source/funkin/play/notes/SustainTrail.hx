@@ -476,9 +476,20 @@ class SustainTrail extends ZSprite
      * Make sure this bitmap data is on another separate channel to avoid overwriting our base graphic.
      */
 
+    final texPixelsPerV:Float = graphic.height * zoom;
+    final scroll:Float = parentStrumline?.scrollSpeed ?? 1.0;
+    final remainingBodyPx:Float = bodyLength * Constants.PIXELS_PER_MS * scroll;
+    final vHead:Float = -remainingBodyPx / texPixelsPerV;
+    final vCap:Float = 0.0;
+
+    var hH:Float = holdResolution;
+
+    final vSpan = remainingBodyPx / texPixelsPerV; // == -vHead
+    hH = vSpan > 0 ? vSpan : 1.0;
+
     if (isArrowPath)
     {
-      this.hsvShader.setFloat('_holdHeight', holdResolution);
+      this.hsvShader.setFloat('_holdHeight', hH);
       return;
     }
 
@@ -508,7 +519,7 @@ class SustainTrail extends ZSprite
     this.hsvShader.setFloat('_stealthSustainVanishAmount', whichStrumNote?.strumExtraModData?.vanishModAmount ?? 0.0);
 
     this.hsvShader.setBool('_isHold', true);
-    this.hsvShader.setFloat('_holdHeight', holdResolution);
+    this.hsvShader.setFloat('_holdHeight', hH);
 
     final holdPosFromReceptor:Float = (distanceFromReceptor_unscaledpos - (whichStrumNote?.noteModData?.curPos_unscaled ?? 0)) * (flipY ? -1 : 1);
 
@@ -993,21 +1004,22 @@ class SustainTrail extends ZSprite
     var holdRightSide = widthScaled - (scaleChange / 2);
 
     // ===HOLD VERTICES==
-    // V0.7.4a -> Updated UV textures to not be stupid anymore. (0 -> 1 -> 2 -> 3) since we can just use the repeating texture power of drawTriangles.
+    // v0.7.4a -> Updated UV textures to not be stupid anymore. (0 -> 1 -> 2 -> 3) since we can just use the repeating texture power of drawTriangles.
+    // v1.2.0 -> Updated UV textures to match base game. The above change was stupid in the end after all lmao.
 
-    var uvClip:Float = 0.0;
-    if (hitNote && !missedNote && (sussyLength * longHolds) > 0)
-    {
-      // Fraction of the (possibly lengthened) hold that has been clipped, in UV units
-      uvClip = (clippingTimeOffset / (sussyLength * longHolds)) * holdResolution;
-      uvClip = Math.max(0, uvClip);
-    }
+    final texPixelsPerV:Float = graphic.height * zoom;
+    final remainingBodyPx:Float = bodyLength * Constants.PIXELS_PER_MS * scroll;
+    final vHead:Float = -remainingBodyPx / texPixelsPerV;
+    final vCap:Float = 0.0;
+
     if (uvSetup)
     {
+      // First verts (head end)
+      uvtData[0 * 2 + 1] = vHead;
+      uvtData[1 * 2 + 1] = vHead;
+
       uvtData[0 * 2] = (1 / 4) * (noteDirection % 4); // 0%/25%/50%/75% of the way through the image
-      uvtData[0 * 2 + 1] = uvClip;
       uvtData[1 * 2] = uvtData[0 * 2] + (1 / 8); // 12.5%/37.5%/62.5%/87.5% of the way through the image (1/8th past the top left)
-      uvtData[1 * 2 + 1] = uvClip;
     }
 
     // grab left vert
@@ -1054,10 +1066,10 @@ class SustainTrail extends ZSprite
     var rightSideOffX:Float = 0;
     var rightSideOffY:Float = 0;
 
-    // THE REST, HOWEVER...
+    // THE REST...
     for (k in 0...holdResolution)
     {
-      var i:Int = (k + 1) * 2;
+      final i:Int = (k + 1) * 2;
 
       holdPieceStrumTime = this.strumTime + ((sussyLength / holdResolution) * (k + 1) * longHolds);
       var tm:Float = holdPieceStrumTime;
@@ -1191,14 +1203,16 @@ class SustainTrail extends ZSprite
       {
         final i = (k + 1) * 2;
 
-        // Bottom left
-        uvtData[i * 2] = uvtData[0 * 2]; // 0%/25%/50%/75% of the way through the image
-        final originalV:Float = 1 * (k + 1);
-        uvtData[i * 2 + 1] = Math.max(originalV, uvClip);
+        // 0 at head sample after clip, 1 at cap
+        final t:Float = (k + 1) / holdResolution;
 
-        // Bottom right
-        uvtData[(i + 1) * 2] = uvtData[1 * 2]; // 12.5%/37.5%/62.5%/87.5% of the way through the image (1/8th past the top left)
-        uvtData[(i + 1) * 2 + 1] = uvtData[i * 2 + 1]; // bottom bound
+        // lerp from head → cap in V (still anchored at 0 on the cap)
+        final v:Float = vHead + (vCap - vHead) * t;
+
+        uvtData[i * 2] = uvtData[0 * 2];
+        uvtData[i * 2 + 1] = v;
+        uvtData[(i + 1) * 2] = uvtData[1 * 2];
+        uvtData[(i + 1) * 2 + 1] = v;
       }
     }
 

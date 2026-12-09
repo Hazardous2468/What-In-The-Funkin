@@ -13,6 +13,8 @@ import flixel.math.FlxMath;
  * trail at a certain time.
  * The whole `FlxGraphic` is used as a texture map. See the `NOTE_hold_assets.fla` file for specifics
  * on how it should be constructed.
+ * 
+ * This class is seperated so that the 'ChartEditorHoldNoteSprite' class can safely extend from here without anything breaking - Hazard24
  *
  * @author MtH
  */
