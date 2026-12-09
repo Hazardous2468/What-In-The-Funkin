@@ -1,0 +1,11 @@
+AI was used ONLY for the following:
+
+Fixing UV's for the sustain end caps and segments to be the same as base game (I'm tired of this SustainTrail class, let me have this).
+
+WITF support for .zip mods (so .lua files and custom paths can be read from .zip mods).
+
+Finding a replacement for the linc_luajit lib that is mobile friendly.
+
+Fix for lua functions to work properly (llua/Convert.hx). Done so lua Aux mods to work properly. (this is, like, the only change I have no idea what is going on but it works so whatever)
+
+Non-case sensitive reflect for getEaseFromString (to make getEaseFromString not case-sensitive). Could've avoided AI here but I would've ended up making another massive switch case for each ease.
