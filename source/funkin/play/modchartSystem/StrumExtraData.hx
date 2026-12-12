@@ -76,6 +76,40 @@ class StrumExtraData
     return this.cullModeArrowpath;
   }
 
+  public var cullModeNoteSplash(default, set):String = "none";
+
+  function set_cullModeNoteSplash(value:String):String
+  {
+    // if value changed...
+    if (value != this.cullModeNoteSplash && whichStrumNote != null)
+    {
+      this.cullModeNoteSplash = value;
+      whichStrumNote.weBelongTo.requestMeshCullUpdateForNoteSplashes(false);
+    }
+    else
+    {
+      this.cullModeNoteSplash = value;
+    }
+    return this.cullModeNoteSplash;
+  }
+
+  public var cullModeHoldCover(default, set):String = "none";
+
+  function set_cullModeHoldCover(value:String):String
+  {
+    // if value changed...
+    if (value != this.cullModeHoldCover && whichStrumNote != null)
+    {
+      this.cullModeHoldCover = value;
+      whichStrumNote.weBelongTo.requestMeshCullUpdateForNoteSplashes(true);
+    }
+    else
+    {
+      this.cullModeHoldCover = value;
+    }
+    return this.cullModeHoldCover;
+  }
+
   public var inDrive2Pass:Bool = false;
   public var noteStyleOffsetX:Float = 0.0;
   public var noteStyleOffsetY:Float = 0.0;
@@ -130,9 +164,19 @@ class StrumExtraData
   public var playfieldX:Float = 0;
   public var playfieldY:Float = 0;
   public var playfieldZ:Float = 0;
-  // scaleChange memory to be applied to noteSplashes and hold covers
+  // Note splash variables
   public var splashCopyStrumScale:Bool = true;
+  public var splashCopyStrumSkew:Bool = true;
+  public var splashCopyStrumAngleX:Bool = true;
+  public var splashCopyStrumAngleY:Bool = true;
+  public var splashCopyStrumAngleZ:Bool = false;
+  // Hold cover variables
   public var holdCoverCopyStrumScale:Bool = true;
+  public var holdCoverCopyStrumSkew:Bool = true;
+  public var holdCoverCopyStrumAngleX:Bool = true;
+  public var holdCoverCopyStrumAngleY:Bool = true;
+  public var holdCoverCopyStrumAngleZ:Bool = false;
+  // scaleChange memory to be applied to noteSplashes and hold covers
   public var strumScaleDifX:Float = 0;
   public var strumScaleDifY:Float = 0;
   // For hold hidden / sudden shader to work
@@ -168,7 +212,17 @@ class StrumExtraData
     cullModeArrowpath = "none";
 
     splashCopyStrumScale = true;
+    splashCopyStrumSkew = true;
+    splashCopyStrumAngleX = true;
+    splashCopyStrumAngleY = true;
+    splashCopyStrumAngleZ = false;
+
     holdCoverCopyStrumScale = true;
+    holdCoverCopyStrumSkew = true;
+    holdCoverCopyStrumAngleX = true;
+    holdCoverCopyStrumAngleY = true;
+    holdCoverCopyStrumAngleZ = false;
+
     strumScaleDifX = 0;
     strumScaleDifY = 0;
 

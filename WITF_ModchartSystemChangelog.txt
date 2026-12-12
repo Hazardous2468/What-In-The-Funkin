@@ -38,6 +38,8 @@ Fixed zoom modifier offsetting the notes.
 Removed 'isHoldNote' and 'isArrowPath' parameters for noteMath() as they are obsolete (use data.noteType).
 Updated scale modifiers. Arrowpath should no longer be affected by them (with the exception of zoom and mini). Use 'tinyPath' or 'scalePath' if you want to use tiny or scale with arrowpaths.
 Updated hold UV's to now be the same as base game (texture starts at the end hold cap and gets dragged out to match the sustain length).
+Updated how NoteSplashes and HoldCovers are handled - they now have noteModData like the strumNotes and notes. They also now use ZSpriteProjected like notes so they can use angleX, angleY, etc. This also means that the following modifiers have been added:
+NoteSplashX, NoteSplashY, NoteSplashZ, NoteSplashAngle, NoteSplashAngleX, NoteSplashAngleY, NoteSplashScaleX, NoteSplashScaleY, NoteSplashScale, NoteSplashSkewX, NoteSplashSkewY, TinySplash, NoteSplashCopySkew, NoteSplashCopyAngleX, NoteSplashCopyAngleY, NoteSplashCopyAngleZ, NoteSplashCopyScale (renamed from NoteSplashScaleCopy but should otherwise have the same behaviour), NoteSplashAlpha (alias for alphaSplash mod).
 
 
 

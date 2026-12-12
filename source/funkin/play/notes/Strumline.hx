@@ -164,6 +164,30 @@ class Strumline extends FlxSpriteGroup
     }
   }
 
+  public function requestMeshCullUpdateForNoteSplashes(holdCovers:Bool = false):Void
+  {
+    if (holdCovers)
+    {
+      for (cover in noteHoldCovers)
+      {
+        if (cover != null && cover.alive && cover.glow != null)
+        {
+          cover.glow.cullMode = cover.noteModData?.whichStrumNote?.strumExtraModData?.cullModeHoldCover ?? "none";
+        }
+      }
+    }
+    else
+    {
+      for (splash in noteSplashes)
+      {
+        if (splash != null && splash.alive)
+        {
+          splash.cullMode = splash.noteModData?.whichStrumNote?.strumExtraModData?.cullModeNoteSplash ?? "none";
+        }
+      }
+    }
+  }
+
   public var arrowPaths:FlxTypedSpriteGroup<SustainTrail>;
 
   var notitgPaths:Array<HazardArrowpath> = [];
@@ -648,14 +672,14 @@ class Strumline extends FlxSpriteGroup
       updateModDebug();
       for (cover in noteHoldCovers)
       {
-        if (cover.alive)
+        if (cover != null && cover.alive)
         {
           noteCoverSetPos(cover);
         }
       }
       for (splash in noteSplashes)
       {
-        if (splash.alive)
+        if (splash != null && splash.alive)
         {
           noteSplashSetPos(splash, splash.DIRECTION);
         }
@@ -1810,8 +1834,8 @@ class Strumline extends FlxSpriteGroup
   {
     if (cover.glow == null) return;
 
-    var noteStyleScale:Float = noteStyle.getHoldCoverScale();
-    var whichStrumNote:StrumlineNote = getByIndex(cover.holdNoteDir % KEY_COUNT);
+    final noteStyleScale:Float = noteStyle.getHoldCoverScale();
+    final whichStrumNote:StrumlineNote = getByIndex(cover.holdNoteDir % KEY_COUNT);
 
     if (cover.holdNote?.alive ?? null != null)
     {
@@ -1970,58 +1994,8 @@ class Strumline extends FlxSpriteGroup
 
   function noteSplashSetPos(splash:NoteSplash, direction:Int):Void
   {
-    splash.scale.set(noteStyle.getSplashScale(), noteStyle.getSplashScale());
-
-    // default notesplash positioning
-    splash.x = this.x;
-    splash.x += getXPos(direction);
-    splash.x += INITIAL_OFFSET;
-
-    splash.y = this.y;
-    splash.y -= INITIAL_OFFSET;
-
-    splash.x += noteStyle.getSplashOffsets()[0] * splash.scale.x;
-    splash.y += noteStyle.getSplashOffsets()[1] * splash.scale.y;
-
-    var whichStrumNote:StrumlineNote = getByIndex(direction % KEY_COUNT);
-    if (whichStrumNote.strumExtraModData.splashCopyStrumScale)
-    {
-      splash.scale.x += whichStrumNote.strumExtraModData.strumScaleDifX;
-      splash.scale.y += whichStrumNote.strumExtraModData.strumScaleDifY;
-    }
-
-    // Move the splash to where the strum is
-    var strumStartX:Float = INITIAL_OFFSET + this.x + getXPos(direction) + noteStyle.getStrumlineOffsets()[0];
-    var strumStartY:Float = this.y + noteStyle.getStrumlineOffsets()[1];
-    splash.x += (whichStrumNote.x - strumStartX);
-    splash.y += (whichStrumNote.y - strumStartY);
-
-    splash.z = whichStrumNote.z; // copy Z!
-
-    var ay:Float = whichStrumNote.alpha;
-    ay -= whichStrumNote.strumExtraModData.alphaSplashMod;
-    splash.alpha = ay * (noteStyle._data.assets.noteSplash?.alpha ?? 1.0);
-
-    splash.skew.x = whichStrumNote.skew.x;
-    splash.skew.y = whichStrumNote.skew.y;
-    // attempt to position when skewing in 3D
-    if (whichStrumNote.strumExtraModData.threeD)
-    {
-      ModConstants.playfieldSkew(
-        splash,
-        whichStrumNote.noteModData.skewX_playfield,
-        whichStrumNote.noteModData.skewY_playfield,
-        whichStrumNote.strumExtraModData.playfieldX,
-        whichStrumNote.strumExtraModData.playfieldY,
-        splash.frameWidth * 0.3,
-        splash.frameHeight * 0.3
-      );
-
-      splash.skew.x += whichStrumNote.noteModData.skewX_playfield;
-      splash.skew.y += whichStrumNote.noteModData.skewY_playfield;
-    }
-
-    splash.perspectiveCenterOffset = whichStrumNote.noteModData.perspectiveOffset;
+    splash.DIRECTION = direction;
+    mods.setNoteSplashPos(splash);
   }
 
   /**

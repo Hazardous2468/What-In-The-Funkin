@@ -610,6 +610,11 @@ class AlphaModifier extends Modifier
       data.alpha -= currentValue;
     }
   }
+
+  override function splashMath(data:NoteData, strumLine:Strumline):Void
+  {
+    data.alpha -= currentValue;
+  }
 }
 
 class AlphaNotesModifier extends Modifier
@@ -663,8 +668,9 @@ class AlphaStrumModifier extends Modifier
   }
 }
 
-class AlphaNoteSplashModifier extends Modifier
-{
+/*
+  class AlphaNoteSplashModifier extends Modifier
+  {
   public function new(name:String)
   {
     super(name, 0);
@@ -680,8 +686,8 @@ class AlphaNoteSplashModifier extends Modifier
     whichStrum.strumExtraModData.alphaSplashMod = currentValue;
     // strumLine.alphaSplashMod[lane] = currentValue;
   }
-}
-
+  }
+ */
 class AlphaHoldCoverModifier extends Modifier
 {
   public function new(name:String)

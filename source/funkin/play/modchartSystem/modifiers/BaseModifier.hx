@@ -52,6 +52,7 @@ class CustomModifier extends Modifier
     newShit.pathMod = this.pathMod;
     newShit.specialMod = this.specialMod;
     newShit.speedMod = this.speedMod;
+    newShit.splashMod = this.splashMod;
 
     newShit.notPercentage = this.notPercentage;
 
@@ -71,6 +72,7 @@ class CustomModifier extends Modifier
       pathMod = true;
       specialMod = true;
       speedMod = true;
+      splashMod = true;
      */
 
     notPercentage = true; // default to not using %
@@ -266,6 +268,12 @@ class Modifier
    * If true, this modifier will be placed into the 'speed' modifiers array.
    */
   public var speedMod:Bool = false;
+
+  /**
+   * If true, this modifier will be placed into the 'noteSplash' modifiers array.
+   * Note that this array is for both holdCover AND note splashes!
+   */
+  public var splashMod:Bool = false;
 
   /**
    * If true, then the mod value for this modifier will be multiplied by -1 for the opponent IF invert mode is on for the modchart.
@@ -542,11 +550,15 @@ class Modifier
   {
   }
 
+  public dynamic function strumMath(data:NoteData, strumLine:Strumline):Void
+  {
+  }
+
   public dynamic function specialMath(lane:Int, strumLine:Strumline):Void
   {
   }
 
-  public dynamic function strumMath(data:NoteData, strumLine:Strumline):Void
+  public dynamic function splashMath(data:NoteData, strumLine:Strumline):Void
   {
   }
 
@@ -564,6 +576,7 @@ class Modifier
     newShit.pathMod = this.pathMod;
     newShit.specialMod = this.specialMod;
     newShit.speedMod = this.speedMod;
+    newShit.splashMod = this.splashMod;
 
     newShit.notPercentage = this.notPercentage;
     newShit.invertForDad = this.invertForDad;

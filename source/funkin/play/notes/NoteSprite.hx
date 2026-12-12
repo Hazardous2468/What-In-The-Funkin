@@ -8,7 +8,6 @@ import funkin.data.song.SongData.NoteParamData;
 import funkin.data.song.SongData.SongNoteData;
 import funkin.graphics.FunkinSprite;
 import funkin.graphics.ZSpriteProjected;
-import funkin.graphics.ZSprite;
 import funkin.graphics.shaders.HSVNotesShader;
 import funkin.play.modchartSystem.NoteData;
 import funkin.play.notes.notestyle.NoteStyle;

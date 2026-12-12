@@ -3,31 +3,30 @@ package funkin.play.notes;
 import flixel.FlxSprite;
 import flixel.graphics.frames.FlxFramesCollection;
 import flixel.group.FlxSpriteGroup.FlxTypedSpriteGroup;
-import funkin.graphics.ZSprite;
+import funkin.graphics.ZSpriteProjected;
 import funkin.play.modchartSystem.ModConstants;
 import funkin.play.notes.notestyle.NoteStyle;
 import funkin.util.assets.FlxAnimationUtil;
 import funkin.graphics.shaders.HSVNotesShader;
+import funkin.play.modchartSystem.NoteData;
 
-class NoteHoldCover extends FlxTypedSpriteGroup<ZSprite>
+// This class is so weird -Hazard24
+class NoteHoldCover extends FlxTypedSpriteGroup<ZSpriteProjected>
 {
   static final FRAMERATE_DEFAULT:Int = 24;
 
   public var holdNote:SustainTrail;
-
-  public var glow:ZSprite;
-
+  public var glow:ZSpriteProjected;
   public var holdNoteDir:Int = 0;
 
   var hsvShader:HSVNotesShader;
 
-  var noteStyle:NoteStyle;
-
+  public var noteStyle:NoteStyle;
   // true if using spiral hold, false if not. Done this way so when the hold is finished, it keeps its angle.
   public var isSpiralHold:Bool = false;
-
   // Custom position logic added by WITF that positions holdCovers at the ends of holds (where they get clipped) instead of at the strumNote.
   public var holdPositioned(default, set):Bool;
+  public var noteModData:NoteData;
 
   function set_holdPositioned(value:Bool):Bool
   {
@@ -54,6 +53,8 @@ class NoteHoldCover extends FlxTypedSpriteGroup<ZSprite>
     }
   }
 
+  public var targetScale:Float = 1.0;
+
   /**
    * Add ALL the animations to this sprite. We will recycle and reuse the FlxSprite multiple times.
    */
@@ -61,7 +62,7 @@ class NoteHoldCover extends FlxTypedSpriteGroup<ZSprite>
   {
     this.noteStyle = noteStyle;
 
-    glow = new ZSprite();
+    glow = new ZSpriteProjected();
     glow.isHoldCover = true;
     glow.coverBehindStrums = noteStyle.holdCoversBehindStrums();
     add(glow);
@@ -69,7 +70,7 @@ class NoteHoldCover extends FlxTypedSpriteGroup<ZSprite>
 
     // TODO: null check here like how NoteSplash does
     noteStyle.buildHoldCoverSprite(this);
-
+    targetScale = this.scale.x;
     glow.animation.onFinish.add(this.onAnimationFinished);
 
     if (glow.animation.getAnimationList().length < 3 * 4)

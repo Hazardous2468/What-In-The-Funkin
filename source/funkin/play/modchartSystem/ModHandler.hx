@@ -9,6 +9,8 @@ import funkin.Preferences;
 import funkin.util.Constants;
 import funkin.play.notes.Strumline;
 import funkin.Paths;
+import funkin.play.notes.NoteHoldCover;
+import funkin.play.notes.NoteSplash;
 import funkin.play.notes.NoteSprite;
 import funkin.play.notes.StrumlineNote;
 import funkin.play.modchartSystem.ModConstants;
@@ -30,6 +32,7 @@ import flixel.text.FlxText;
 import funkin.audio.FunkinSound; // used for debugging stuff lol
 import funkin.play.modchartSystem.modifiers.BaseModifier;
 import funkin.graphics.ZSprite;
+import funkin.graphics.ZSpriteProjected;
 import flixel.util.FlxColor;
 import funkin.util.GRhythmUtil;
 
@@ -51,6 +54,7 @@ class ModHandler
   public var mods_notes:Array<Modifier> = [];
   public var mods_speed:Array<Modifier> = [];
   public var mods_special:Array<Modifier> = [];
+  public var mods_splash:Array<Modifier> = [];
   // The prefix added to every tween name associated with this ModHandler.
   public var customTweenerName:String = "???";
   // The strumline this modHandler is tied to
@@ -183,6 +187,9 @@ class ModHandler
 
     while (mods_special.length > 0)
       mods_special.pop();
+
+    while (mods_splash.length > 0)
+      mods_splash.pop();
   }
 
   /**
@@ -451,6 +458,8 @@ class ModHandler
 
     switch (type)
     {
+      case "notesplash":
+        if (!m.unknown) return m.splashMod;
       case "strum":
         if (!m.unknown) return m.strumsMod;
         for (n in specialModCases)
@@ -541,6 +550,7 @@ class ModHandler
       mods_speed = [];
       mods_arrowpath = [];
       mods_special = [];
+      mods_splash = [];
 
       for (m in modifiers)
       {
@@ -569,6 +579,10 @@ class ModHandler
         {
           mods_arrowpath.push(m);
         }
+        if (propeModMath(m, "notesplash"))
+        {
+          mods_splash.push(m);
+        }
         if (isSpecialMod(m)) mods_special.push(m);
       }
     }
@@ -584,6 +598,14 @@ class ModHandler
     });
 
     mods_strums.sort(function(a, b)
+    {
+      if (a.modPriority + a.modPriority_additive < b.modPriority + b.modPriority_additive) return 1;
+      else if (a.modPriority + a.modPriority_additive > b.modPriority + b.modPriority_additive) return -1;
+      else
+        return 0;
+    });
+
+    mods_splash.sort(function(a, b)
     {
       if (a.modPriority + a.modPriority_additive < b.modPriority + b.modPriority_additive) return 1;
       else if (a.modPriority + a.modPriority_additive > b.modPriority + b.modPriority_additive) return -1;
@@ -651,13 +673,25 @@ class ModHandler
       {
         trace(m.tag);
       }
+
+      trace("\nNoteSplash Mods:");
+      for (m in mods_splash)
+      {
+        trace(m.tag);
+      }
+
+      trace("\nSpecial Mods:");
+      for (m in mods_special)
+      {
+        trace(m.tag);
+      }
+
       trace("\n------------------------------\n");
     }
   }
 
   // if true, will do all the traces above ^
-  final traceDebug:Bool = false;
-
+  public var traceDebug:Bool = true;
   public var holdMagicNumber:Float = 28;
   public var pathMagicNumber:Float = 10;
 
@@ -739,6 +773,157 @@ class ModHandler
     if (Preferences.downscroll) susFakeNote.y += 27; // fix gap for downscroll lol Moved from verts so it is applied before perspective fucks it up!
 
     ModConstants.applyPerspective(susFakeNote, fakeNoteWidth, fakeNoteHeight);
+  }
+
+  /**
+   * Input a noteSprite into this function to set it's position, applying this ModHandler's Mods Array
+   * @param splash The noteSplash to be set.
+   */
+  public function setNoteSplashPos(splash:NoteSplash):Void
+  {
+    // Note Splash copies Strum X, Y, Z, SkewX, SkewY.
+    // Will also copy it's Scale and Angle if enabled (scale enabled & angle disabled by default)
+
+    final whichStrumNote = strum.getByIndex(splash.noteModData.direction);
+
+    var copyStrumScale:Bool = whichStrumNote?.strumExtraModData?.splashCopyStrumScale ?? true;
+    var copyStrumSkew:Bool = whichStrumNote?.strumExtraModData?.splashCopyStrumSkew ?? true;
+    var copyStrumAngleX:Bool = whichStrumNote?.strumExtraModData?.splashCopyStrumAngleX ?? true;
+    var copyStrumAngleY:Bool = whichStrumNote?.strumExtraModData?.splashCopyStrumAngleY ?? true;
+    var copyStrumAngleZ:Bool = whichStrumNote?.strumExtraModData?.splashCopyStrumAngleZ ?? false;
+
+    splash.noteModData.defaultValues();
+    splash.noteModData.width = splash.width;
+    splash.noteModData.height = splash.height;
+    splash.noteModData.strumTime = 0;
+    splash.noteModData.curPos = 0;
+    splash.noteModData.curPos_unscaled = 0;
+    splash.noteModData.noteType = "splash";
+    splash.noteModData.noteStyleName = splash.noteStyle.id;
+    splash.noteModData.rotateNotestyleOffsetX = 0;
+    splash.noteModData.noteStyleOffsets = splash.noteStyle.getSplashOffsets();
+    splash.noteModData.direction = splash.DIRECTION;
+    splash.noteModData.whichStrumNote = whichStrumNote;
+
+    splash.scale.set(splash.targetScale, splash.targetScale);
+    if (copyStrumScale)
+    {
+      final strumSizeMultiplierX:Float = FlxMath.remapToRange(whichStrumNote.scale.x, 0, whichStrumNote.targetScale, 0, 1);
+      final strumSizeMultiplierY:Float = FlxMath.remapToRange(whichStrumNote.scale.y, 0, whichStrumNote.targetScale, 0, 1);
+      splash.scale.x *= strumSizeMultiplierX;
+      splash.scale.y *= strumSizeMultiplierY;
+    }
+
+    // default notesplash positioning
+    splash.x = strum.x;
+    splash.x += strum.getXPos(splash.noteModData.direction);
+    splash.x += Strumline.INITIAL_OFFSET;
+
+    splash.y = strum.y;
+    splash.y -= Strumline.INITIAL_OFFSET;
+
+    splash.x += splash.noteStyle.getSplashOffsets()[0] * splash.scale.x;
+    splash.y += splash.noteStyle.getSplashOffsets()[1] * splash.scale.y;
+
+    // Move the splash to where the strum is
+    final defaultPosition:Array<Float> = getDefaultStrumPos(splash.noteModData.direction);
+    splash.x += (whichStrumNote.x - defaultPosition[0]);
+    splash.y += (whichStrumNote.y - defaultPosition[1]);
+    splash.z = whichStrumNote.z;
+
+    // splash.updateHitbox();
+    splash.noteModData.scaleX = splash.scale.x;
+    splash.noteModData.scaleY = splash.scale.y;
+    splash.color = FlxColor.WHITE;
+    // splash.alpha = splash.noteStyle?._data?.assets?.noteSplash?.alpha ?? 1.0;
+
+    splash.noteModData.alpha = splash.alpha;
+
+    splash.skew.x = copyStrumSkew ? whichStrumNote.skew.x : 0;
+    splash.skew.y = copyStrumSkew ? whichStrumNote.skew.y : 0;
+
+    splash.noteModData.angleX = copyStrumAngleX ? whichStrumNote.angleX : 0;
+    splash.noteModData.angleY = copyStrumAngleY ? whichStrumNote.angleY : 0;
+    splash.noteModData.angleZ = copyStrumAngleZ ? whichStrumNote.angle : 0;
+
+    splash.noteModData.x = splash.x;
+    splash.noteModData.y = splash.y;
+    splash.noteModData.z = whichStrumNote.z;
+
+    for (mod in this.mods_splash)
+    {
+      if (mod.skipIfBaseValue && mod.currentValue == mod.defaultBaseValue) continue;
+      if (mod.targetLane != -1 && splash.noteModData.direction != mod.targetLane) continue;
+      mod.splashMath(splash.noteModData, strum);
+    }
+
+    for (mod in splash.noteModData.noteMods)
+    {
+      if (mod.skipIfBaseValue && mod.currentValue == mod.defaultBaseValue) continue;
+      if (mod.targetLane != -1 && splash.noteModData.direction != mod.targetLane) continue;
+      mod.splashMath(splash.noteModData, strum);
+    }
+
+    splash.noteModData.funnyOffMyself();
+
+    splash.applyNoteData(splash.noteModData);
+
+    splash.alpha *= strum.alpha;
+    splash.alpha *= splash.noteStyle?._data?.assets?.noteSplash?.alpha ?? 1.0;
+
+    splash.updateLastKnownPos();
+    splash.noteModData.lastKnownPosition = splash.lastKnownPosition;
+
+    if (!(splash.noteModData?.whichStrumNote?.strumExtraModData?.threeD ?? false))
+    {
+      ModConstants.playfieldSkew(
+        splash,
+        splash.noteModData.skewX_playfield,
+        splash.noteModData.skewY_playfield,
+        splash.noteModData.whichStrumNote.strumExtraModData.playfieldX,
+        splash.noteModData.whichStrumNote.strumExtraModData.playfieldY,
+        splash.width / 2,
+        splash.height / 2
+      );
+      // undo the strum skew
+      splash.x -= splash.noteModData.whichStrumNote.strumExtraModData.skewMovedX;
+      splash.y -= splash.noteModData.whichStrumNote.strumExtraModData.skewMovedY;
+      splash.skew.x += splash.noteModData.skewX_playfield;
+      splash.skew.y += splash.noteModData.skewY_playfield;
+    }
+
+    splash.pivotOffsetX = splash.noteModData.meshOffsets_PivotX;
+    splash.pivotOffsetY = splash.noteModData.meshOffsets_PivotY;
+    splash.pivotOffsetZ = splash.noteModData.meshOffsets_PivotZ;
+    splash.skewX_offset = splash.noteModData.meshOffsets_SkewX;
+    splash.skewY_offset = splash.noteModData.meshOffsets_SkewY;
+    splash.skewZ_offset = splash.noteModData.meshOffsets_SkewZ;
+
+    // splash.updateStealthGlow();
+  }
+
+  /**
+   * Input a noteSprite into this function to set it's position, applying this ModHandler's Mods Array
+   * @param cover The noteSplash to be set.
+   */
+  public function setHoldCoverPos(cover:NoteHoldCover):Void
+  {
+    if (cover.glow == null) return;
+
+    final whichStrumNote:StrumlineNote = strum.getByIndex(cover.holdNoteDir % Strumline.KEY_COUNT);
+
+    cover.noteModData.defaultValues();
+    cover.noteModData.width = cover.width;
+    cover.noteModData.height = cover.height;
+    cover.noteModData.strumTime = 0;
+    cover.noteModData.curPos = 0;
+    cover.noteModData.curPos_unscaled = 0;
+    cover.noteModData.noteType = "cover";
+    cover.noteModData.noteStyleName = cover.noteStyle.id;
+    cover.noteModData.rotateNotestyleOffsetX = 0;
+    cover.noteModData.noteStyleOffsets = cover.noteStyle.getHoldCoverOffsets();
+    cover.noteModData.direction = cover.holdNoteDir % Strumline.KEY_COUNT;
+    cover.color = FlxColor.WHITE;
   }
 
   /**

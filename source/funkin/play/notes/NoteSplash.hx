@@ -3,11 +3,12 @@ package funkin.play.notes;
 import flixel.FlxG;
 import flixel.FlxSprite;
 import flixel.graphics.frames.FlxFramesCollection;
-import funkin.graphics.ZSprite;
+import funkin.graphics.ZSpriteProjected;
 import funkin.play.notes.notestyle.NoteStyle;
 import funkin.graphics.shaders.HSVNotesShader;
+import funkin.play.modchartSystem.NoteData;
 
-class NoteSplash extends ZSprite
+class NoteSplash extends ZSpriteProjected
 {
   public var splashFramerate:Int = 24;
   public var splashFramerateVariance:Int = 2;
@@ -19,11 +20,14 @@ class NoteSplash extends ZSprite
   public var copyHSV:Bool = false;
 
   var hsvShader:HSVNotesShader;
-  var noteStyle:NoteStyle = null;
+
+  public var noteStyle:NoteStyle = null;
+  public var noteModData:NoteData;
 
   public function new(noteStyle:NoteStyle)
   {
     super(0, 0);
+    noteModData = new NoteData();
     this.noteStyle = noteStyle;
 
     setupSplashGraphic(noteStyle);
@@ -53,12 +57,15 @@ class NoteSplash extends ZSprite
     }
   }
 
+  public var targetScale:Float = 1.0;
+
   /**
    * Add ALL the animations to this sprite. We will recycle and reuse the FlxSprite multiple times.
    */
   function setupSplashGraphic(noteStyle:NoteStyle):Void
   {
     if (frames == null) noteStyle.buildSplashSprite(this);
+    targetScale = this.scale.x;
 
     if (this.animation.getAnimationList().length < Strumline.KEY_COUNT)
     {

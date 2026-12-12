@@ -226,42 +226,6 @@ class MathCutOffMod extends Modifier
   }
 }
 
-class NoteSplashCopyStrumScaleMod extends Modifier
-{
-  public function new(name:String)
-  {
-    super(name, 1);
-    modPriority = 400;
-    unknown = false;
-    specialMod = true;
-    displayName = "NoteSplashCopiesStrumScale";
-  }
-
-  override function specialMath(lane:Int, strumLine:Strumline):Void
-  {
-    final whichStrum:StrumlineNote = strumLine.getByIndex(lane);
-    whichStrum.strumExtraModData.splashCopyStrumScale = currentValue >= 0.5;
-  }
-}
-
-class HoldCoverCopyStrumScaleMod extends Modifier
-{
-  public function new(name:String)
-  {
-    super(name, 1);
-    modPriority = 400;
-    unknown = false;
-    specialMod = true;
-    displayName = "HoldCoverCopiesStrumScale";
-  }
-
-  override function specialMath(lane:Int, strumLine:Strumline):Void
-  {
-    final whichStrum:StrumlineNote = strumLine.getByIndex(lane);
-    whichStrum.strumExtraModData.holdCoverCopyStrumScale = currentValue >= 0.5;
-  }
-}
-
 class DisableHoldMathShortCutMod extends Modifier
 {
   public function new(name:String)

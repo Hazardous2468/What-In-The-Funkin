@@ -293,10 +293,10 @@ class SustainTrail extends ZSprite
       }
     }
 
-    flipY = Preferences.downscroll
-    #if mobile
-    || (Preferences.controlsScheme == FunkinHitboxControlSchemes.Arrows && !funkin.mobile.input.ControlsHandler.hasExternalInputDevice)
-    #end;
+    flipY = Preferences.downscroll #if mobile || (
+      Preferences.controlsScheme == FunkinHitboxControlSchemes.Arrows
+      && !funkin.mobile.input.ControlsHandler.hasExternalInputDevice
+    ) #end;
 
     // alpha = 0.6;
     alpha = 1.0;
@@ -476,20 +476,22 @@ class SustainTrail extends ZSprite
      * Make sure this bitmap data is on another separate channel to avoid overwriting our base graphic.
      */
 
-    final texPixelsPerV:Float = graphic.height * zoom;
+    hsvShader.setFloat('_holdBottomClip', bottomClip);
+
     final scroll:Float = parentStrumline?.scrollSpeed ?? 1.0;
-    final remainingBodyPx:Float = bodyLength * Constants.PIXELS_PER_MS * scroll;
-    final vHead:Float = -remainingBodyPx / texPixelsPerV;
-    final vCap:Float = 0.0;
-
-    var hH:Float = holdResolution;
-
-    final vSpan = remainingBodyPx / texPixelsPerV; // == -vHead
-    hH = vSpan > 0 ? vSpan : 1.0;
+    final magicNumber:Float = Constants.PIXELS_PER_MS * scroll;
+    final texPixelsPerV:Float = graphic.height * zoom;
+    final bodyPx:Float = Math.max(bodyLength * magicNumber, 0.0);
+    final vSpan:Float = (texPixelsPerV > 0) ? (bodyPx / texPixelsPerV) : 0.0;
+    final hH:Float = vSpan > 0 ? vSpan : 1.0;
+    final endCapPx:Float = graphic.height * endOffset * zoom;
+    final totalPx:Float = bodyPx + Math.max(endCapPx, 0.0);
+    final bodyFrac:Float = (totalPx > 0) ? (bodyPx / totalPx) : 0.0;
 
     if (isArrowPath)
     {
-      this.hsvShader.setFloat('_holdHeight', hH);
+      hsvShader.setFloat('_holdHeight', hH);
+      hsvShader.setFloat('_holdBodyFrac', 1.0);
       return;
     }
 
@@ -518,14 +520,15 @@ class SustainTrail extends ZSprite
     this.hsvShader.setFloat('_stealthSustainHiddenAmount', whichStrumNote?.strumExtraModData?.hiddenModAmount ?? 0.0);
     this.hsvShader.setFloat('_stealthSustainVanishAmount', whichStrumNote?.strumExtraModData?.vanishModAmount ?? 0.0);
 
-    this.hsvShader.setBool('_isHold', true);
-    this.hsvShader.setFloat('_holdHeight', hH);
+    hsvShader.setBool('_isHold', true);
+    hsvShader.setFloat('_holdHeight', hH);
+    hsvShader.setFloat('_holdBodyFrac', bodyFrac);
 
     final holdPosFromReceptor:Float = (distanceFromReceptor_unscaledpos - (whichStrumNote?.noteModData?.curPos_unscaled ?? 0)) * (flipY ? -1 : 1);
 
     final magicNumber:Float = Constants.PIXELS_PER_MS * parentStrumline?.scrollSpeed ?? 1.0;
 
-    final spacingBetweenEachUVpiece:Float = /*this.fullSustainLength*/ this.bodyLength * magicNumber;
+    final spacingBetweenEachUVpiece:Float = Math.max(totalPx, 1.0);
 
     // Sudden math
     final holdPosFromSuddenStart:Float = holdPosFromReceptor - sStart;
@@ -951,7 +954,7 @@ class SustainTrail extends ZSprite
     final holdNoteJankX:Float = ModConstants.holdNoteJankX * -1;
     final holdNoteJankY:Float = ModConstants.holdNoteJankY * -1;
 
-    var testCol:Array<Int> = [];
+    var susCols:Array<Int> = [];
     var vertices:Array<Float> = [];
     var uvtData:Array<Float> = [];
     var noteIndices:Array<Int> = [];
@@ -1032,10 +1035,10 @@ class SustainTrail extends ZSprite
     vertices[0 * 2] = vert.x; // Inline with left side
     vertices[0 * 2 + 1] = vert.y;
 
-    testCol[0 * 2] = fakeNote.color;
-    testCol[0 * 2 + 1] = fakeNote.color;
-    testCol[1 * 2] = fakeNote.color;
-    testCol[1 * 2 + 1] = fakeNote.color;
+    susCols[0 * 2] = fakeNote.color;
+    susCols[0 * 2 + 1] = fakeNote.color;
+    susCols[1 * 2] = fakeNote.color;
+    susCols[1 * 2 + 1] = fakeNote.color;
 
     this.color = fakeNote.color;
     this.alpha = fakeNote.alpha;
@@ -1191,10 +1194,10 @@ class SustainTrail extends ZSprite
         vertices[(i + 1) * 2 + 1] = vert.y;
       }
 
-      testCol[i * 2] = fakeNote.color;
-      testCol[i * 2 + 1] = fakeNote.color;
-      testCol[(i + 1) * 2] = fakeNote.color;
-      testCol[(i + 1) * 2 + 1] = fakeNote.color;
+      susCols[i * 2] = fakeNote.color;
+      susCols[i * 2 + 1] = fakeNote.color;
+      susCols[(i + 1) * 2] = fakeNote.color;
+      susCols[(i + 1) * 2 + 1] = fakeNote.color;
     }
 
     if (uvSetup)
@@ -1225,15 +1228,15 @@ class SustainTrail extends ZSprite
       // Top left
       vertices[highestNumSoFar * 2] = vertices[endvertsoftrail * 2]; // Inline with bottom left vertex of hold
       vertices[highestNumSoFar * 2 + 1] = vertices[endvertsoftrail * 2 + 1]; // Inline with bottom left vertex of hold
-      testCol[highestNumSoFar * 2] = testCol[endvertsoftrail * 2];
-      testCol[highestNumSoFar * 2 + 1] = testCol[endvertsoftrail * 2 + 1];
+      susCols[highestNumSoFar * 2] = susCols[endvertsoftrail * 2];
+      susCols[highestNumSoFar * 2 + 1] = susCols[endvertsoftrail * 2 + 1];
 
       // Top right
       highestNumSoFar += 1;
       vertices[highestNumSoFar * 2] = vertices[(endvertsoftrail + 1) * 2]; // Inline with bottom right vertex of hold
       vertices[highestNumSoFar * 2 + 1] = vertices[(endvertsoftrail + 1) * 2 + 1]; // Inline with bottom right vertex of hold
-      testCol[highestNumSoFar * 2] = testCol[(endvertsoftrail + 1) * 2]; // Inline with bottom right vertex of hold
-      testCol[highestNumSoFar * 2 + 1] = testCol[(endvertsoftrail + 1) * 2 + 1]; // Inline with bottom right vertex of hold
+      susCols[highestNumSoFar * 2] = susCols[(endvertsoftrail + 1) * 2]; // Inline with bottom right vertex of hold
+      susCols[highestNumSoFar * 2 + 1] = susCols[(endvertsoftrail + 1) * 2 + 1]; // Inline with bottom right vertex of hold
 
       // The bottom verts needs to be sampled from time!
 
@@ -1263,16 +1266,16 @@ class SustainTrail extends ZSprite
       vert = applyPerspective(new Vector3D(fakeNote.x + holdLeftSide, fakeNote.y, fakeNote.z), rotateOrigin);
       vertices[highestNumSoFar * 2] = vert.x;
       vertices[highestNumSoFar * 2 + 1] = vert.y;
-      testCol[highestNumSoFar * 2] = fakeNote.color;
-      testCol[highestNumSoFar * 2 + 1] = fakeNote.color;
+      susCols[highestNumSoFar * 2] = fakeNote.color;
+      susCols[highestNumSoFar * 2 + 1] = fakeNote.color;
 
       // Bottom right
       highestNumSoFar += 1;
       vert = applyPerspective(new Vector3D(fakeNote.x + holdRightSide, fakeNote.y, fakeNote.z), rotateOrigin);
       vertices[highestNumSoFar * 2] = vert.x;
       vertices[highestNumSoFar * 2 + 1] = vert.y;
-      testCol[highestNumSoFar * 2] = fakeNote.color;
-      testCol[highestNumSoFar * 2 + 1] = fakeNote.color;
+      susCols[highestNumSoFar * 2] = fakeNote.color;
+      susCols[highestNumSoFar * 2 + 1] = fakeNote.color;
       if (spiralHolds && !spiralHoldOldMath)
       {
         var a:Float = (fakeNote.y - previousSampleY) * -1; // height
@@ -1381,7 +1384,7 @@ class SustainTrail extends ZSprite
     }
     setVerts(vertices);
     this.indices = new DrawData<Int>(noteIndices.length - 0, true, noteIndices);
-    this.colors = new DrawData<Int>(testCol.length - 0, true, testCol);
+    this.colors = new DrawData<Int>(susCols.length - 0, true, susCols);
 
     if (uvSetup)
     {
@@ -1407,7 +1410,7 @@ class SustainTrail extends ZSprite
       this.uvtData = new DrawData<Float>(uvtData.length, true, uvtData);
       uvtData = null;
     }
-    testCol = null;
+    susCols = null;
     noteIndices = null;
     vertices = null;
     waitTillModUpdate = false;
