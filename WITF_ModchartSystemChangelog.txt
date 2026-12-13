@@ -42,6 +42,7 @@ Updated hold UV's to now be the same as base game (texture starts at the end hol
 
 
 
+
 v1.1.2:
 
 Fixed modchart files not loading when mods are in a .zip file.

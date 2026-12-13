@@ -111,7 +111,7 @@ class NoteData
   public var noteMods:Array<Modifier> = [];
   /*
    * What type of note is this?
-   * Valid types: "note", "hold", "path", "receptor"
+   * Valid types: "note", "hold", "path", "receptor", "splash", "cover"
    */
   public var noteType:String = "note";
   /*
