@@ -28,8 +28,6 @@ class CullAllModifier extends Modifier
       data.whichStrumNote.strumExtraModData.cullMode = "always_negative";
       data.whichStrumNote.strumExtraModData.cullModeSustain = Preferences.downscroll ? "always_negative" : "always_positive";
       data.whichStrumNote.strumExtraModData.cullModeNotes = "always_negative";
-      data.whichStrumNote.strumExtraModData.cullModeNoteSplash = "always_negative";
-      data.whichStrumNote.strumExtraModData.cullModeHoldCover = "always_negative";
       return;
     }
     else if (currentValue < -2)
@@ -37,8 +35,6 @@ class CullAllModifier extends Modifier
       data.whichStrumNote.strumExtraModData.cullMode = "always_positive";
       data.whichStrumNote.strumExtraModData.cullModeSustain = Preferences.downscroll ? "always_positive" : "always_negative";
       data.whichStrumNote.strumExtraModData.cullModeNotes = "always_positive";
-      data.whichStrumNote.strumExtraModData.cullModeNoteSplash = "always_positive";
-      data.whichStrumNote.strumExtraModData.cullModeHoldCover = "always_positive";
       return;
     }
     else if (currentValue > 0)
@@ -46,8 +42,6 @@ class CullAllModifier extends Modifier
       data.whichStrumNote.strumExtraModData.cullMode = "negative";
       data.whichStrumNote.strumExtraModData.cullModeSustain = Preferences.downscroll ? "negative" : "positive";
       data.whichStrumNote.strumExtraModData.cullModeNotes = "negative";
-      data.whichStrumNote.strumExtraModData.cullModeNoteSplash = "negative";
-      data.whichStrumNote.strumExtraModData.cullModeHoldCover = "negative";
       return;
     }
     else if (currentValue < 0)
@@ -55,8 +49,6 @@ class CullAllModifier extends Modifier
       data.whichStrumNote.strumExtraModData.cullMode = "positive";
       data.whichStrumNote.strumExtraModData.cullModeSustain = Preferences.downscroll ? "positive" : "negative";
       data.whichStrumNote.strumExtraModData.cullModeNotes = "positive";
-      data.whichStrumNote.strumExtraModData.cullModeNoteSplash = "positive";
-      data.whichStrumNote.strumExtraModData.cullModeHoldCover = "positive";
       return;
     }
     else
@@ -64,8 +56,6 @@ class CullAllModifier extends Modifier
       data.whichStrumNote.strumExtraModData.cullMode = "none";
       data.whichStrumNote.strumExtraModData.cullModeSustain = "none";
       data.whichStrumNote.strumExtraModData.cullModeNotes = "none";
-      data.whichStrumNote.strumExtraModData.cullModeNoteSplash = "none";
-      data.whichStrumNote.strumExtraModData.cullModeHoldCover = "none";
       return;
     }
   }
@@ -230,88 +220,6 @@ class CullStrumModifier extends Modifier
     else
     {
       data.whichStrumNote.strumExtraModData.cullMode = "none";
-      return;
-    }
-  }
-}
-
-class CullNoteSplashModifier extends Modifier
-{
-  public function new(name:String)
-  {
-    super(name, 0);
-    unknown = false;
-    strumsMod = true;
-    modPriority = -1;
-    displayName = "CullNoteSplashes";
-  }
-
-  override function strumMath(data:NoteData, strumLine:Strumline):Void
-  {
-    if (currentValue > 2)
-    {
-      data.whichStrumNote.strumExtraModData.cullModeNoteSplash = "always_negative";
-      return;
-    }
-    else if (currentValue < -2)
-    {
-      data.whichStrumNote.strumExtraModData.cullModeNoteSplash = "always_positive";
-      return;
-    }
-    else if (currentValue > 0)
-    {
-      data.whichStrumNote.strumExtraModData.cullModeNoteSplash = "negative";
-      return;
-    }
-    else if (currentValue < 0)
-    {
-      data.whichStrumNote.strumExtraModData.cullModeNoteSplash = "positive";
-      return;
-    }
-    else
-    {
-      data.whichStrumNote.strumExtraModData.cullModeNoteSplash = "none";
-      return;
-    }
-  }
-}
-
-class CullHoldCoverModifier extends Modifier
-{
-  public function new(name:String)
-  {
-    super(name, 0);
-    unknown = false;
-    strumsMod = true;
-    modPriority = -1;
-    displayName = "CullHoldCovers";
-  }
-
-  override function strumMath(data:NoteData, strumLine:Strumline):Void
-  {
-    if (currentValue > 2)
-    {
-      data.whichStrumNote.strumExtraModData.cullModeHoldCover = "always_negative";
-      return;
-    }
-    else if (currentValue < -2)
-    {
-      data.whichStrumNote.strumExtraModData.cullModeHoldCover = "always_positive";
-      return;
-    }
-    else if (currentValue > 0)
-    {
-      data.whichStrumNote.strumExtraModData.cullModeHoldCover = "negative";
-      return;
-    }
-    else if (currentValue < 0)
-    {
-      data.whichStrumNote.strumExtraModData.cullModeHoldCover = "positive";
-      return;
-    }
-    else
-    {
-      data.whichStrumNote.strumExtraModData.cullModeHoldCover = "none";
       return;
     }
   }

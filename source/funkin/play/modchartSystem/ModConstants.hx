@@ -84,15 +84,13 @@ import funkin.play.modchartSystem.modifiers.AttenuateMods;
 import funkin.play.modchartSystem.modifiers.CubicMods;
 import funkin.play.modchartSystem.modifiers.ParabolaMods;
 import funkin.play.modchartSystem.modifiers.AsymptoteMods;
-import funkin.play.modchartSystem.modifiers.SplashMods;
-import funkin.play.modchartSystem.modifiers.SplashCopyStrumMods;
 import funkin.play.modchartSystem.modifiers.*; // if only you worked ;_;
 
 class ModConstants
 {
   public static var orientTimeOffset:Float = -2.0; // in ms
   public static final MODCHART_VERSION:String = "v1.2.0";
-  public static final defaultHoldGrain = 72;
+  public static final defaultHoldGrain = 75;
   public static final defaultPathGrain = defaultHoldGrain;
   public static var tooCloseToCameraFix:Float = 0.975; // dumb fix for preventing freak out on z math or something
   // Sets the REAL hold note to this position - X.
@@ -355,22 +353,9 @@ class ModConstants
     }
     modName = noLaneName + noLaneName_2;
 
-    // Note Splash mods
-    modName = StringTools.replace(modName, "notesplashes", "notesplash");
-    modName = StringTools.replace(modName, "notesplashs", "notesplash");
-
-    modName = StringTools.replace(modName, "notesplashskewcopy", "notesplashcopyskew");
-    modName = StringTools.replace(modName, "notesplashscalecopy", "notesplashcopyscale");
-    modName = StringTools.replace(modName, "notesplashanglezcopy", "notesplashcopyanglez");
-    modName = StringTools.replace(modName, "notesplashanglexcopy", "notesplashcopyanglex");
-    modName = StringTools.replace(modName, "notesplashangleycopy", "notesplashcopyangley");
-
-    modName = StringTools.replace(modName, "notesplashoffsetx", "notesplashx");
-    modName = StringTools.replace(modName, "notesplashoffsety", "notesplashy");
-    modName = StringTools.replace(modName, "notesplashoffsetz", "notesplashz");
-
-    // Hold cover mods
-
+    // NoteSplashCopy
+    modName = StringTools.replace(modName, "notesplashsscalecopy", "notesplashscalecopy");
+    modName = StringTools.replace(modName, "notesplashesscalecopy", "notesplashscalecopy");
     modName = StringTools.replace(modName, "holdcoversscalecopy", "holdcoverscalecopy");
     modName = StringTools.replace(modName, "coversscalecopy", "holdcoverscalecopy");
     modName = StringTools.replace(modName, "coverscalecopy", "holdcoverscalecopy");
@@ -1311,10 +1296,6 @@ class ModConstants
         newMod = new CullNotesModifier(tag);
       case "cullpath":
         newMod = new CullArrowPathModifier(tag);
-      case "cullnotesplash":
-        newMod = new CullNoteSplashModifier(tag);
-      case "cullholdcover":
-        newMod = new CullHoldCoverModifier(tag);
 
       case "antinegativescale":
         newMod = new AntiNegativeScaleMod(tag);
@@ -1634,34 +1615,12 @@ class ModConstants
       case "alphastrum":
         newMod = new AlphaStrumModifier(tag);
       case "alphasplash":
-        newMod = new NoteSplashAlpha(tag);
-      // newMod = new AlphaNoteSplashModifier(tag);
+        newMod = new AlphaNoteSplashModifier(tag);
       case "alphaholdcover":
         newMod = new AlphaHoldCoverModifier(tag);
 
-      case "notesplashcopyscale":
+      case "notesplashscalecopy":
         newMod = new NoteSplashCopyStrumScaleMod(tag);
-      case "notesplashcopyskew":
-        newMod = new NoteSplashCopyStrumSkewMod(tag);
-      case "notesplashcopyanglex":
-        newMod = new NoteSplashCopyStrumAngleXMod(tag);
-      case "notesplashcopyangley":
-        newMod = new NoteSplashCopyStrumAngleYMod(tag);
-      case "notesplashcopyanglez":
-        newMod = new NoteSplashCopyStrumAngleZMod(tag);
-      case "notesplashx":
-        newMod = new NoteSplashX(tag);
-      case "notesplashy":
-        newMod = new NoteSplashY(tag);
-      case "notesplashz":
-        newMod = new NoteSplashZ(tag);
-      case "notesplashangley":
-        newMod = new NoteSplashAngleY(tag);
-      case "notesplashanglex":
-        newMod = new NoteSplashAngleX(tag);
-      case "notesplashangle":
-        newMod = new NoteSplashAngleZ(tag);
-
       case "holdcoverscalecopy":
         newMod = new HoldCoverCopyStrumScaleMod(tag);
 
