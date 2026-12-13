@@ -921,7 +921,7 @@ class HazardModLuaTest
       }
       else
       {
-        var strummer:FlxSprite = ModConstants.grabStrumModTarget(playerTarget).strum;
+        final strummer:FlxSprite = ModConstants.grabStrumModTarget(playerTarget).strum;
         if (strummer != null)
         {
           strummer.x = (FlxG.width / 2 - strummer.width / 2);
